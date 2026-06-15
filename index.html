@@ -1,0 +1,2271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="theme-color" content="#7157d9">
+  <meta name="format-detection" content="telephone=no,email=no,address=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="学习大陆">
+  <meta name="description" content="面向家庭使用的三年级下册语文、数学、英语手机学习闯关游戏">
+  <title>学习大陆：家庭成长冒险</title>
+  <style>
+    :root{
+      --ink:#28304d;--muted:#727994;--purple:#7157d9;--purple2:#9b7cf2;
+      --pink:#ff7fa8;--yellow:#ffd45c;--green:#4fcf9b;--blue:#5eb8ff;
+      --red:#ff6b6b;--paper:#fff;--bg:#f4f1ff;--line:#e9e4fb;
+      --shadow:0 12px 28px rgba(79,61,145,.14);
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;min-height:100%;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:
+      radial-gradient(circle at 15% 8%,#fff4b8 0 9%,transparent 10%),
+      radial-gradient(circle at 85% 18%,#dff5ff 0 11%,transparent 12%),
+      linear-gradient(180deg,#eee9ff,#f8f6ff 45%,#effbff)}
+    html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#f4f1ff}
+    body{display:flex;justify-content:center;min-height:100vh;min-height:100dvh;overscroll-behavior-y:none}
+    button,input,select{font:inherit}
+    button{border:0;cursor:pointer;min-height:48px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+    button:active{transform:scale(.97)}
+    .app{width:100%;max-width:430px;min-height:100vh;min-height:100dvh;padding:max(env(safe-area-inset-top),0px) 14px calc(24px + env(safe-area-inset-bottom));position:relative;overflow:hidden}
+    .screen{display:none;animation:fade .28s ease}.screen.active{display:block}
+    @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .hero{text-align:center;padding:18px 8px 10px}
+    .logo{font-size:45px;filter:drop-shadow(0 5px 2px rgba(65,48,130,.13))}
+    h1{font-size:25px;line-height:1.25;margin:5px 0 7px;color:#5039a8}
+    .subtitle{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+    .card{background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+    .section-title{font-size:16px;font-weight:800;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between}
+    .balance{background:linear-gradient(135deg,#7259df,#a47ff5);color:#fff;position:relative;overflow:hidden}
+    .balance:after{content:"✦";position:absolute;right:15px;top:8px;font-size:66px;color:rgba(255,255,255,.12)}
+    .coin-big{font-size:32px;font-weight:900}.coin-label{font-size:13px;opacity:.9}
+    .today-row{display:flex;gap:8px;margin-top:12px;overflow:auto;padding-bottom:2px}
+    .today-chip{background:rgba(255,255,255,.18);border-radius:14px;padding:9px 11px;white-space:nowrap;font-size:12px;min-width:105px}
+    .tree-scene{text-align:center;background:linear-gradient(#e6f8ff,#f3ffe9);border-radius:18px;padding:12px}
+    .tree{font-size:70px;line-height:1;transition:.5s;filter:drop-shadow(0 6px 3px rgba(39,119,85,.16))}
+    .wish-name{font-weight:900;font-size:18px;margin:7px 0 3px}
+    .progress{height:15px;background:#eceaf5;border-radius:999px;overflow:hidden;box-shadow:inset 0 2px 4px rgba(36,31,71,.08)}
+    .progress>i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#4fd4a0,#8cdf62);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+    .progress.purple>i{background:linear-gradient(90deg,#765be1,#c083f5)}
+    .progress.red>i{background:linear-gradient(90deg,#ff8a7a,#ff5e73)}
+    .progress-text{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+    .profiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .profile{position:relative;background:#faf9ff;border:2px solid transparent;border-radius:18px;padding:12px 8px;text-align:center;min-height:126px}
+    .profile.selected{border-color:var(--purple);background:#f2edff}
+    .profile .avatar{font-size:40px}.profile strong{display:block;font-size:14px;margin:4px 0}.profile small{color:var(--muted)}
+    .add-profile{border:2px dashed #cfc6ed;background:transparent;color:#7d71a7}
+    .actions{display:grid;gap:10px}
+    .btn{border-radius:16px;padding:12px 16px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--purple),var(--purple2));box-shadow:0 7px 15px rgba(113,87,217,.2);transition:.15s}
+    .btn.yellow{background:linear-gradient(135deg,#ffb943,#ffd760);color:#604912}
+    .btn.green{background:linear-gradient(135deg,#2ebd87,#63dca9)}
+    .btn.pink{background:linear-gradient(135deg,#f36f9f,#ff9ab9)}
+    .btn.light{background:#f1eff9;color:#625b7a;box-shadow:none}
+    .btn.danger{background:#fff0f2;color:#d75163;box-shadow:none}
+    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .topbar{display:flex;align-items:center;gap:9px;margin:8px 0 12px}
+    .back{width:48px;min-width:48px;border-radius:15px;background:#fff;color:#5e537e;box-shadow:var(--shadow);font-size:19px}
+    .top-title{font-size:18px;font-weight:900;flex:1}.pill{background:#fff;border-radius:999px;padding:8px 11px;font-size:12px;font-weight:800;box-shadow:var(--shadow)}
+    .form label{font-size:13px;font-weight:800;display:block;margin:12px 0 6px}
+    .input{width:100%;min-height:50px;border:2px solid var(--line);background:#faf9ff;border-radius:14px;padding:10px 13px;color:var(--ink);outline:none;font-size:16px}
+    .input:focus{border-color:#9f89e9}
+    .role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .role{border:2px solid var(--line);background:#faf9ff;border-radius:15px;padding:8px 4px;text-align:center;min-height:88px;color:var(--ink)}
+    .role.selected{border-color:var(--purple);background:#f1edff}.role b{display:block;font-size:26px}.role span{font-size:11px}
+    .map-path{display:grid;gap:10px}
+    .level-node{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:12px;box-shadow:var(--shadow);text-align:left;color:var(--ink)}
+    .level-node.locked{opacity:.55;filter:grayscale(.5)}
+    .level-node.current{outline:3px solid #ffd45c}.node-icon{font-size:34px;width:48px;text-align:center}.node-info{flex:1}
+    .node-info b{display:block}.node-info small{color:var(--muted)}.stars{color:#f6b91e;font-size:12px}
+    .battle-head{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .fighter{background:#fff;border-radius:18px;padding:10px;box-shadow:var(--shadow);text-align:center}
+    .fighter-emoji{font-size:48px;height:58px;display:flex;align-items:center;justify-content:center}
+    .fighter-name{font-size:12px;font-weight:900;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .hp{height:12px;background:#eee;border-radius:10px;overflow:hidden}.hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#46c98d,#75e3a8);transition:width .35s}.monster-hp i{background:linear-gradient(90deg,#ff6479,#ff986c)}
+    .battle-meta{display:flex;justify-content:space-between;align-items:center;margin:12px 2px 8px;font-size:12px}
+    .subject{padding:7px 11px;border-radius:999px;color:#fff;background:var(--blue);font-weight:900}.combo{font-weight:900;color:#ef6b94}
+    .question-card{background:#fff;border-radius:22px;padding:17px;box-shadow:var(--shadow);min-height:118px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:17px;line-height:1.65}
+    .options{display:grid;gap:9px;margin:11px 0}
+    .option{background:#fff;color:var(--ink);border:2px solid #e9e5f7;border-radius:16px;padding:11px 13px;text-align:left;font-weight:700;display:flex;gap:10px;align-items:center}
+    .option .letter{width:30px;height:30px;min-width:30px;border-radius:10px;background:#eee9ff;display:flex;align-items:center;justify-content:center;color:#654dc8;font-weight:900}
+    .option.correct{border-color:#55ca91;background:#ecfff6}.option.wrong{border-color:#ff7886;background:#fff0f2}.option:disabled{opacity:1}
+    .explain{display:none;background:#fff9db;border-radius:15px;padding:12px;font-size:13px;line-height:1.6;margin:8px 0}.explain.show{display:block}
+    .feedback{height:28px;text-align:center;font-weight:900;color:#5943b0;font-size:16px}
+    .shake{animation:shake .35s}.hit{animation:hit .38s}.flash:before{content:"";position:fixed;inset:0;background:rgba(255,255,255,.55);z-index:50;pointer-events:none;animation:flash .25s forwards}
+    @keyframes shake{25%{transform:translateX(-7px) rotate(-3deg)}50%{transform:translateX(7px) rotate(3deg)}75%{transform:translateX(-4px)}}
+    @keyframes hit{50%{transform:scale(1.22);filter:brightness(1.4)}}
+    @keyframes flash{to{opacity:0}}
+    .float-text{position:fixed;z-index:60;left:50%;top:42%;transform:translate(-50%,-50%);font-size:28px;font-weight:1000;color:#ff5f87;text-shadow:0 3px #fff;animation:float 1s forwards;pointer-events:none;text-align:center}
+    @keyframes float{to{transform:translate(-50%,-130%);opacity:0}}
+    .modal-wrap{display:none;position:fixed;inset:0;background:rgba(37,30,65,.5);z-index:100;padding:18px;align-items:center;justify-content:center}.modal-wrap.show{display:flex}
+    .modal{width:100%;max-width:400px;max-height:88vh;overflow:auto;background:#fff;border-radius:25px;padding:20px;box-shadow:0 25px 60px rgba(30,20,69,.3);animation:pop .25s}
+    @keyframes pop{from{transform:scale(.9);opacity:0}}
+    .modal h2{text-align:center;margin:5px 0 14px;color:#5540ab}.modal-icon{text-align:center;font-size:56px}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#f7f5ff;border-radius:14px;padding:11px;text-align:center}.stat b{display:block;font-size:20px;color:#624ac5}.stat small{color:var(--muted)}
+    .badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.badge{text-align:center;background:#f8f6ff;border-radius:15px;padding:10px 4px;font-size:11px;min-height:92px}.badge i{display:block;font-style:normal;font-size:31px;margin-bottom:4px}.badge.locked{filter:grayscale(1);opacity:.38}
+    .toggle-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+    .switch{width:52px;height:30px;border-radius:99px;background:#d8d4e5;padding:3px;transition:.2s}.switch i{display:block;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}.switch.on{background:var(--green)}.switch.on i{transform:translateX(22px)}
+    .review-item{background:#f8f6ff;border-radius:14px;padding:11px;margin:8px 0;font-size:13px}.review-item b{display:block;margin-bottom:4px}.mastered{color:#2ca878;font-weight:800}
+    .pin-dots{display:flex;justify-content:center;gap:13px;margin:14px 0 18px}.pin-dot{width:17px;height:17px;border-radius:50%;background:#e1ddef;border:2px solid #c9c1e5}.pin-dot.filled{background:var(--purple);border-color:var(--purple)}
+    .pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:300px;margin:auto}.pin-key{border-radius:15px;background:#f3f0fc;color:#554a75;font-size:20px;font-weight:900}.pin-key.action{font-size:13px;color:#82799d}.profile-coin{display:inline-block;margin-top:5px;padding:4px 8px;border-radius:999px;background:#fff4cc;color:#8a6511;font-size:11px;font-weight:900}
+    .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(30px);background:#342c52;color:#fff;border-radius:999px;padding:11px 18px;font-size:13px;z-index:200;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}.toast.show{opacity:1;transform:translateX(-50%)}
+    .tiny{font-size:11px;color:var(--muted);line-height:1.6}.center{text-align:center}.hidden{display:none!important}
+    .levelup{animation:levelup .8s infinite alternate;color:#ff8a36}
+    .subject-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+    .subject-card{border-radius:20px;padding:17px 10px;text-align:center;color:#fff;min-height:135px;box-shadow:var(--shadow);font-weight:900}
+    .subject-card b{display:block;font-size:38px;margin-bottom:7px}.subject-card small{display:block;font-weight:500;opacity:.9;margin-top:5px;line-height:1.4}
+    .subject-card.chinese{background:linear-gradient(135deg,#ff7c91,#f0a55f)}
+    .subject-card.math{background:linear-gradient(135deg,#5a8df1,#62c2ef)}
+    .subject-card.english{background:linear-gradient(135deg,#35b889,#6ed29e)}
+    .subject-card.moral{background:linear-gradient(135deg,#9770df,#d27fca)}
+    .subject-card:disabled{filter:grayscale(.8);opacity:.5}
+    .mode-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+    .mode-tab{background:#f1eff9;color:#665d82;border-radius:13px;padding:8px 3px;font-size:12px;font-weight:800;min-height:44px}
+    .mode-tab.selected{background:var(--purple);color:#fff}
+    .unit-card{display:block;width:100%;background:#fff;color:var(--ink);border-radius:18px;padding:14px;margin:9px 0;text-align:left;box-shadow:var(--shadow)}
+    .unit-card .unit-top{display:flex;align-items:center;gap:10px}.unit-card .unit-num{width:38px;height:38px;min-width:38px;border-radius:13px;background:#eee9ff;color:#654dc8;display:flex;align-items:center;justify-content:center;font-weight:900}
+    .unit-card strong{display:block}.unit-card small{color:var(--muted);line-height:1.5}.unit-card .progress{margin-top:10px;height:10px}
+    .curriculum-tag{font-size:11px;color:#71678e;background:#f2effb;border-radius:10px;padding:7px 10px;margin-bottom:9px;line-height:1.5}
+    .daily-subjects{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.daily-subject{background:#f8f6ff;border-radius:13px;padding:9px;font-size:11px}.daily-subject b{display:block;font-size:15px;margin-top:3px}
+    .quality-row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.quality-tag{display:inline-flex;align-items:center;min-height:28px;padding:5px 9px;border-radius:999px;background:#f1eff9;color:#675c83;font-size:11px;font-weight:800}.quality-tag.verified{background:#e7fbf2;color:#25845f}.quality-tag.important{background:#fff1d2;color:#9a6400}.unit-card.locked-course{opacity:.62;box-shadow:none;border:1px dashed #cfc7e8}.audit-note{background:#fff8dc;border:1px solid #f4df8b;border-radius:14px;padding:10px 12px;color:#735817;font-size:12px;line-height:1.6;margin:10px 0}
+    @keyframes levelup{to{transform:scale(1.12);filter:drop-shadow(0 0 8px #ffd85f)}}
+    @media(min-width:431px){.app{margin:18px 0;border-radius:30px;min-height:calc(100vh - 36px);min-height:calc(100dvh - 36px);box-shadow:0 18px 50px rgba(64,49,117,.17)}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+<main class="app" id="app">
+  <section class="screen active" id="homeScreen">
+    <header class="hero">
+      <div class="logo">🏰🌈</div>
+      <h1>学习大陆：家庭成长冒险</h1>
+      <p class="subtitle">家庭一起成长，每个孩子拥有自己的进度与愿望</p>
+    </header>
+    <div class="card balance">
+      <div class="coin-label" id="balanceLabel">🪙 请选择小冒险家</div>
+      <div class="coin-big"><span id="balanceValue">0</span> 枚</div>
+      <div class="today-row" id="todayContrib"></div>
+    </div>
+    <div class="card">
+      <h2 class="section-title"><span>🌳 个人愿望树</span><small id="wishReached"></small></h2>
+      <div class="tree-scene">
+        <div class="tree" id="treeEmoji">🌱</div>
+        <div class="wish-name" id="wishName">周末去动物园</div>
+        <div class="progress"><i id="wishBar"></i></div>
+        <div class="progress-text"><span id="wishProgress">0 / 200</span><span id="wishPercent">0%</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 class="section-title"><span>🧒 选择小冒险家</span><button class="pill" onclick="requestProfileCreate()">＋ 建档</button></h2>
+      <div class="profiles" id="profileList"></div>
+    </div>
+    <div class="actions">
+      <button class="btn yellow" id="continueBtn" onclick="continueLearning()">▶️ 继续上次学习</button>
+      <button class="btn" id="startBtn" onclick="startAdventure()">📚 重新选择学习内容</button>
+      <button class="btn light" id="lockBtn" onclick="lockProfile()">🔒 退出并切换孩子</button>
+      <div class="grid2">
+        <button class="btn green" onclick="openReview()">📖 错题训练营</button>
+        <button class="btn pink" onclick="openBadges()">🏅 徽章收藏册</button>
+      </div>
+      <div class="grid2">
+        <button class="btn yellow" onclick="openSettlement()">📊 今日结算</button>
+        <button class="btn light" onclick="openSettings()">⚙️ 家长设置</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="subjectScreen">
+    <div class="topbar">
+      <button class="back" onclick="showScreen('homeScreen')">←</button>
+      <div class="top-title">选择学习大陆</div>
+      <div class="pill" id="subjectPlayer"></div>
+    </div>
+    <div class="card">
+      <div class="section-title"><span id="subjectGreeting"></span><span id="subjectGrade"></span></div>
+      <p class="tiny">进入孩子的独立学习空间后，会按其年级显示对应教材与学习记录。</p>
+      <div class="daily-subjects" id="dailySubjects"></div>
+    </div>
+    <div class="subject-grid">
+      <button class="subject-card chinese" onclick="chooseSubject('语文')"><b>📕</b>语文大陆<small>统编版 · 课文与语文园地</small></button>
+      <button class="subject-card math" onclick="chooseSubject('数学')"><b>🔢</b>数学大陆<small>人教版 · 概念计算与应用</small></button>
+      <button class="subject-card english" id="englishCard" onclick="chooseSubject('英语')"><b>🔤</b>英语大陆<small>人教PEP版 · 对应孩子年级</small></button>
+      <button class="subject-card moral" disabled><b>🌱</b>道法大陆<small>暂缓建设 · 后续开放</small></button>
+    </div>
+  </section>
+
+  <section class="screen" id="curriculumScreen">
+    <div class="topbar">
+      <button class="back" onclick="showScreen('subjectScreen')">←</button>
+      <div class="top-title" id="curriculumTitle">教材目录</div>
+      <div class="pill" id="curriculumVersion"></div>
+    </div>
+    <div class="card form">
+      <div class="mode-tabs" id="modeTabs"></div>
+      <div class="grid2">
+        <div><label>学习年级</label><select class="input" id="studyGrade" onchange="changeCurriculum()"></select></div>
+        <div><label>教材册别</label><select class="input" id="studyTerm" onchange="changeCurriculum()"><option value="下册">下册</option></select></div>
+      </div>
+      <p class="tiny" id="modeHint"></p>
+    </div>
+    <div id="unitList"></div>
+  </section>
+
+  <section class="screen" id="lessonScreen">
+    <div class="topbar">
+      <button class="back" onclick="renderCurriculum();showScreen('curriculumScreen')">←</button>
+      <div class="top-title" id="lessonTitle">课程目录</div>
+      <div class="pill" id="lessonBook"></div>
+    </div>
+    <div class="card">
+      <div class="section-title"><span id="lessonUnit"></span><span id="lessonDone"></span></div>
+      <p class="tiny">每课15道专属题，全部完成后记录学习进度。本单元全部课程完成后开放50题单元考试。</p>
+    </div>
+    <div id="lessonList"></div>
+    <button class="btn yellow" style="width:100%" id="unitExamBtn" onclick="startUnitExam()">📝 单元考试 · 50题</button>
+  </section>
+
+  <section class="screen" id="mapScreen">
+    <div class="topbar">
+      <button class="back" onclick="showScreen('homeScreen')">←</button>
+      <div class="top-title">冒险地图</div>
+      <div class="pill" id="mapPlayer"></div>
+    </div>
+    <div class="card">
+      <div class="section-title"><span id="mapRole"></span><span id="mapLevel"></span></div>
+      <div class="progress purple"><i id="xpBar"></i></div>
+      <div class="progress-text"><span id="xpText"></span><span id="mapCoins"></span></div>
+    </div>
+    <div class="map-path" id="mapPath"></div>
+  </section>
+
+  <section class="screen" id="battleScreen">
+    <div class="topbar">
+      <button class="back" onclick="confirmLeaveBattle()">←</button>
+      <div class="top-title" id="battleTitle">糖果森林</div>
+      <div class="pill" id="battleCoin">🪙 0</div>
+    </div>
+    <div class="battle-head">
+      <div class="fighter">
+        <div class="fighter-emoji" id="playerEmoji">🧙</div>
+        <div class="fighter-name" id="playerName">LV1 小冒险家</div>
+        <div class="hp"><i id="playerHp"></i></div>
+        <div class="tiny" id="playerHpText"></div>
+      </div>
+      <div class="fighter">
+        <div class="fighter-emoji" id="monsterEmoji">👾</div>
+        <div class="fighter-name" id="monsterName">果冻怪</div>
+        <div class="hp monster-hp"><i id="monsterHp"></i></div>
+        <div class="tiny" id="monsterHpText"></div>
+      </div>
+    </div>
+    <div class="battle-meta">
+      <span class="subject" id="subjectTag">数学</span>
+      <span id="questionCount">第 1 / 20 题</span>
+      <span class="combo" id="comboText">连对 0</span>
+    </div>
+    <div class="curriculum-tag" id="questionSource"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="question-card" id="questionText">准备题目...</div>
+    <div class="options" id="options"></div>
+    <div class="explain" id="explanation"></div>
+    <button class="btn hidden" id="nextBtn" style="width:100%" onclick="nextQuestion()">继续冒险 →</button>
+  </section>
+
+  <section class="screen" id="reviewScreen">
+    <div class="topbar">
+      <button class="back" onclick="showScreen('homeScreen')">←</button>
+      <div class="top-title">错题训练营</div>
+      <div class="pill" id="reviewCount"></div>
+    </div>
+    <div class="card center" id="reviewEmpty"></div>
+    <div id="reviewList"></div>
+    <button class="btn green" style="width:100%" id="reviewStart" onclick="startReviewBattle()">开始复习</button>
+  </section>
+</main>
+
+<div class="modal-wrap" id="modalWrap" onclick="backdropClose(event)">
+  <div class="modal" id="modal"></div>
+</div>
+<div class="toast" id="toast"></div>
+<input type="file" id="importFile" accept=".json,application/json" class="hidden">
+
+<script>
+(() => {
+  "use strict";
+  const KEY = "learningContinentFamily_v1";
+  const runtimeStore = {};
+  const storage = {
+    get(key){
+      try{return window.localStorage.getItem(key);}
+      catch(e){return runtimeStore[key]||null;}
+    },
+    set(key,value){
+      runtimeStore[key]=value;
+      try{window.localStorage.setItem(key,value);return true;}
+      catch(e){return false;}
+    }
+  };
+  const todayKey = () => new Date().toLocaleDateString("zh-CN");
+  const roles = [
+    {id:"sword",name:"星星剑士",emoji:"🧑‍🚀",skill:"星光斩"},
+    {id:"mage",name:"云朵法师",emoji:"🧙",skill:"彩虹魔法"},
+    {id:"archer",name:"森林弓手",emoji:"🧝",skill:"新芽箭"},
+    {id:"guard",name:"糖果守护者",emoji:"🦸",skill:"甜心冲击"},
+    {id:"healer",name:"月光治疗师",emoji:"🧚",skill:"月光波"},
+    {id:"doctor",name:"机械小博士",emoji:"🤖",skill:"知识电光"}
+  ];
+  const stages = [
+    ["新芽村","🌱","迷路团子","🟢","欢迎来到学习大陆，帮助团子找到回家的路。"],
+    ["糖果森林","🍭","果冻怪","👾","果冻怪藏起了糖果路标。"],
+    ["泡泡湖","🫧","泡泡章鱼","🐙","用知识能量穿过闪亮泡泡。"],
+    ["风车草原","🌾","呼呼鸟","🐦","大风吹乱了风车的魔法。"],
+    ["彩虹峡谷","🌈","彩虹石怪","🗿","点亮七色彩虹桥。"],
+    ["云朵山谷","☁️","瞌睡云","😴","叫醒贪睡的云朵守卫。"],
+    ["水晶洞穴","💎","水晶蝙蝠","🦇","寻找会发光的智慧水晶。"],
+    ["星光雪原","❄️","雪球王","⛄","融化挡路的大雪球。"],
+    ["月亮海湾","🌙","海浪精灵","🧜","乘月光小船渡过海湾。"],
+    ["智慧书城","📚","墨水怪","🖋️","修复被墨水弄乱的故事书。"],
+    ["梦想天空岛","🏝️","雷电小龙","🐲","登上最高的云端浮岛。"],
+    ["愿望城堡","🏰","暗影考验王","👑","最终考验：让家庭愿望闪闪发光！"]
+  ];
+  const subjectInfo = {
+    "语文":{icon:"📕",version:"统编版",color:"#ee7e95"},
+    "数学":{icon:"🔢",version:"人教版",color:"#5e91ed"},
+    "英语":{icon:"🔤",version:"人教PEP版",color:"#53b98e"},
+    "道德与法治":{icon:"🌱",version:"统编版",color:"#9270d9"}
+  };
+  const curriculum = {
+    "语文":{
+      "1上":[["识字与入学准备","天地人、金木水火土、口耳目、日月水火"],["汉语拼音","声母、韵母、整体认读音节与拼读"],["课文阅读（一）","秋天、小小的船、江南、四季"],["课文阅读（二）","影子、比尾巴、青蛙写诗、雨点儿"],["想象与童话","明天要远足、大还是小、项链"],["语文园地与积累","字词句运用、日积月累、口语交际"]],
+      "1下":[["识字单元","春夏秋冬、姓氏歌、小青蛙、猜字谜"],["心愿与伙伴","吃水不忘挖井人、我多想去看看、一个接一个"],["家人与生活","静夜思、夜色、端午粽、彩虹"],["习惯与成长","文具的家、一分钟、动物王国开大会"],["夏天与自然","古诗二首、荷叶圆圆、要下雨了"],["识字与语文园地","动物儿歌、古对今、操场上、人之初"]],
+      "2上":[["自然与场景","小蝌蚪找妈妈、我是什么、植物妈妈有办法"],["儿童生活","曹冲称象、玲玲的画、一封信、妈妈睡了"],["家乡与风景","古诗二首、黄山奇石、日月潭、葡萄沟"],["童话与道理","坐井观天、寒号鸟、我要的是葫芦"],["想象与相处","大禹治水、朱德的扁担、难忘的泼水节"],["观察与表达","雾在哪里、雪孩子、语文园地"]],
+      "2下":[["春天与发现","古诗二首、找春天、开满鲜花的小路"],["关爱与劳动","雷锋叔叔你在哪里、千人糕、一匹出色的马"],["传统文化","神州谣、传统节日、贝的故事、中国美食"],["童话世界","彩色的梦、枫树上的喜鹊、沙滩上的童话"],["办法与思考","寓言二则、画杨桃、小马过河"],["自然奥秘","古诗二首、雷雨、要是你在野外迷了路、太空生活趣事多"]],
+      "3上":[["校园与成长","大青树下的小学、花的学校、不懂就要问"],["金秋与诗歌","古诗三首、铺满金色巴掌的水泥道、秋天的雨"],["童话与预测","卖火柴的小女孩、那一定会很好、在牛肚子里旅行"],["观察与发现","搭船的鸟、金色的草地"],["祖国山河","古诗三首、富饶的西沙群岛、海滨小城、美丽的小兴安岭"],["美好品质","司马光、灰雀、手术台就是阵地"]],
+      "3下":[["春天与自然","古诗三首、燕子、荷花、昆虫备忘录"],["寓言与道理","守株待兔、陶罐和铁罐、鹿角和鹿腿"],["传统文化","古诗三首、纸的发明、赵州桥、清明上河图"],["观察与实验","花钟、蜜蜂、小虾"],["大胆想象","宇宙的另一边、我变成了一棵树"],["人物与故事","慢性子裁缝和急性子顾客、漏、枣核"]],
+      "4上":[["自然奇观","观潮、走月亮、现代诗二首、繁星"],["提问与科学","一个豆荚里的五粒豆、蝙蝠和雷达、呼风唤雨的世纪"],["连续观察","古诗三首、爬山虎的脚、蟋蟀的住宅"],["神话故事","盘古开天地、精卫填海、普罗米修斯、女娲补天"],["家国与成长","古诗三首、为中华之崛起而读书、梅兰芳蓄须"],["历史故事","王戎不取道旁李、西门豹治邺、故事二则"]],
+      "4下":[["乡村生活","古诗词三首、乡下人家、天窗、三月桃花水"],["自然科学","琥珀、飞向蓝天的恐龙、纳米技术就在我们身边"],["现代诗歌","短诗三首、绿、白桦、在天晴了的时候"],["动物朋友","猫、母鸡、白鹅"],["游览与写景","海上日出、记金华的双龙洞"],["人物品质","小英雄雨来、我们家的男子汉、芦花鞋"]],
+      "5上":[["万物有灵","白鹭、落花生、桂花雨、珍珠鸟"],["阅读策略","搭石、将相和、什么比猎豹的速度更快"],["民间故事","猎人海力布、牛郎织女"],["家国情怀","古诗三首、少年中国说、圆明园的毁灭"],["说明性文章","太阳、松鼠"],["父母之爱","慈母情深、父爱之舟、精彩极了和糟糕透了"]],
+      "5下":[["童年往事","古诗三首、祖父的园子、月是故乡明、梅花魂"],["古典名著","草船借箭、景阳冈、猴王出世、红楼春趣"],["汉字文化","遨游汉字王国：字谜、演变与规范使用"],["家国人物","古诗三首、青山处处埋忠骨、军神、清贫"],["思维与幽默","自相矛盾、田忌赛马、跳水"],["人物描写","人物描写一组、刷子李"]],
+      "6上":[["触摸自然","草原、丁香结、古诗词三首、花之歌"],["革命岁月","七律长征、狼牙山五壮士、开国大典、灯光"],["阅读有目的","竹节人、宇宙生命之谜、故宫博物院"],["小说人物","桥、穷人、金色的鱼钩"],["说明与观点","夏天里的成长、盼"],["艺术之美","文言文二则、月光曲、京剧趣谈"]],
+      "6下":[["民俗文化","北京的春节、腊八粥、古诗三首、藏戏"],["外国名著","鲁滨逊漂流记、骑鹅旅行记、汤姆索亚历险记"],["真情流露","匆匆、那个星期天"],["理想信念","古诗三首、十六年前的回忆、为人民服务、金色的鱼钩"],["科学精神","文言文二则、真理诞生于一百个问号之后、表里的生物"],["综合性学习","难忘小学生活、回忆与成长纪念册"]]
+    },
+    "数学":{
+      "1上":[["准备课与位置","数一数、比多少、上下一前后左右"],["1—5的认识","数的顺序、比大小、分与合、加减法"],["6—10的认识","认识与分合、连加连减、加减混合"],["认识图形","长方体、正方体、圆柱和球"],["11—20各数","数位、组成与加减法"],["20以内进位加法","9加几、8至5加几、解决问题"]],
+      "1下":[["认识图形（二）","平面图形的特征、拼组与分类"],["20以内退位减法","十几减9、8、7、6及解决问题"],["100以内数的认识","数数、数位、大小比较、整十数加减"],["认识人民币","元角分换算与简单购物"],["100以内加减法","整十数、一位数加减及进退位"],["找规律与总复习","图形和数列规律、综合应用"]],
+      "2上":[["长度单位","厘米和米、线段、测量"],["100以内加减法（二）","两位数加减、连加连减、解决问题"],["角的初步认识","角、直角、锐角和钝角"],["表内乘法","乘法意义、2—9乘法口诀"],["观察物体","从不同方向观察简单物体"],["认识时间与数学广角","时分、搭配、综合应用"]],
+      "2下":[["数据收集与表内除法","分类统计、平均分、用口诀求商"],["图形运动","轴对称、平移和旋转"],["混合运算","同级、两级和带小括号运算"],["有余数的除法","余数含义、竖式与解决问题"],["万以内数与加减法","数位、近似数、口算与估算"],["克千克与推理","质量单位、简单推理"]],
+      "3上":[["时分秒与测量","时间计算、毫米分米千米、吨"],["万以内加减法","笔算、估算与验算"],["倍的认识","倍的含义与解决问题"],["多位数乘一位数","口算、笔算、含0乘法与估算"],["长方形和正方形","周长、特征与解决问题"],["分数初步认识","几分之一、几分之几、简单加减"]],
+      "3下":[["位置与方向","东南西北、路线图"],["除数是一位数的除法","口算、笔算、估算与应用"],["复式统计表","数据整理与比较"],["两位数乘两位数","口算、笔算与解决问题"],["面积","面积单位、长方形正方形面积"],["年、月、日与小数","日期计算、小数初步认识"]],
+      "4上":[["大数的认识","亿以内数、数位、改写与近似数"],["公顷和平方千米","较大面积单位及换算"],["角的度量","线段射线直线、量角与画角"],["三位数乘两位数","笔算、积的变化规律、单价速度"],["平行四边形和梯形","平行垂直、高、图形特征"],["除数两位数除法","口算、笔算、商的变化规律"]],
+      "4下":[["四则运算","运算顺序、括号与解决问题"],["观察物体（二）","从不同方向观察组合体"],["运算定律","加法和乘法定律、简便计算"],["小数的意义和性质","数位、大小、移动、近似数"],["三角形","特性、分类、内角和"],["小数加减与统计","笔算、复式条形统计图、平均数"]],
+      "5上":[["小数乘法","算理、积的近似数与解决问题"],["位置","用数对确定位置"],["小数除法","算理、循环小数、商的近似数"],["可能性","事件确定性与可能性大小"],["简易方程","用字母表示数、等式性质、解方程"],["多边形面积与植树问题","平行四边形三角形梯形面积"]],
+      "5下":[["观察物体（三）","根据三视图摆几何体"],["因数与倍数","质数合数、2/3/5倍数特征"],["长方体和正方体","表面积、体积、单位换算"],["分数的意义和性质","分数单位、真假分数、约分通分"],["图形运动（三）","旋转、平移与图形变换"],["分数加减与统计","同异分母加减、折线统计图"]],
+      "6上":[["分数乘法","意义、计算、解决问题"],["位置与方向（二）","方向、距离、路线图"],["分数除法","倒数、计算、数量关系"],["比","比的意义、基本性质与应用"],["圆","圆的认识、周长、面积、扇形"],["百分数与统计","百分数应用、扇形统计图、数与形"]],
+      "6下":[["负数","生活中的正负数、数轴"],["百分数（二）","折扣、成数、税率、利率"],["圆柱与圆锥","表面积、体积与综合应用"],["比例","比例性质、正反比例、比例尺"],["数学广角","鸽巢问题与推理"],["整理和复习","数与代数、图形、统计与综合应用"]]
+    },
+    "英语":{
+      "3上":[["Hello!","问候、姓名、文具词汇"],["Colours","颜色词汇与询问颜色"],["Look at me!","身体部位与描述"],["We love animals","动物词汇与介绍动物"],["Let's eat!","食物饮料与表达喜好"],["Happy birthday!","数字、年龄与生日祝福"]],
+      "3下":[["Welcome back to school","国家、人物身份与介绍"],["My family","家庭成员与询问人物"],["At the zoo","形容动物外形"],["Where is my car?","方位介词与询问位置"],["Do you like pears?","水果词汇与表达喜好"],["How many?","数字11—20与询问数量"]],
+      "4上":[["My classroom","教室物品、方位与描述"],["My schoolbag","学习用品与询问物品"],["My friends","外貌性格与朋友介绍"],["My home","房间、家具与询问位置"],["Dinner's ready","食物餐具与用餐表达"],["Meet my family","家庭成员与职业"]],
+      "4下":[["My school","学校场所与位置"],["What time is it?","时间与日常活动"],["Weather","天气、温度与建议"],["At the farm","农场动物与蔬菜"],["My clothes","衣物归属与描述"],["Shopping","价格、购物与评价"]],
+      "5上":[["What's he like?","人物外貌性格与be动词"],["My week","星期、课程与日常安排"],["What would you like?","食物、饮料与点餐"],["What can you do?","能力表达与can句型"],["There is a big bed","房间物品与there be"],["In a nature park","自然景物与there be问句"]],
+      "5下":[["My day","日常作息与频率"],["My favourite season","季节、天气与原因"],["My school calendar","月份、节日与日期"],["When is the art show?","序数词与具体日期"],["Whose dog is it?","名词性物主代词与现在进行时"],["Work quietly!","行为规则与祈使句"]],
+      "6上":[["How can I get there?","地点、方位与问路"],["Ways to go to school","交通方式与安全规则"],["My weekend plan","一般将来时与计划"],["I have a pen pal","爱好与一般现在时"],["What does he do?","职业与工作地点"],["How do you feel?","情绪、身体感受与建议"]],
+      "6下":[["How tall are you?","形容词比较级与身高体重"],["Last weekend","一般过去时与周末活动"],["Where did you go?","过去式、旅行与假期活动"],["Then and now","过去与现在的变化"],["Farewell party","小学阶段词汇句型综合复习"],["Review","阅读、听辨与综合语言运用"]]
+    },
+    "道德与法治":{
+      "1上":[["我是小学生啦","适应校园、认识伙伴、遵守作息"],["校园生活真快乐","课堂规则、课间安全、校园岗位"],["家中的安全与健康","饮食卫生、作息、居家安全"],["天气虽冷有温暖","冬季健康、传统节日、家人陪伴"]],
+      "1下":[["我的好习惯","整洁、礼貌、专心与不拖拉"],["我和大自然","花草动物、珍惜资源、亲近自然"],["我爱我家","家庭成员、家务、相互关心"],["我们在一起","分享合作、解决矛盾、公共生活"]],
+      "2上":[["我们的节假日","国庆、中秋、家乡节日与文化"],["我们的班级","班级规则、集体荣誉、值日合作"],["我们在公共场所","公共秩序、爱护设施、文明行为"],["我们生活的地方","家乡风貌、物产、变化与建设"]],
+      "2下":[["让我试试看","勇于尝试、应对困难、发现进步"],["我们好好玩","健康游戏、传统游戏、安全玩耍"],["绿色小卫士","水空气、节约纸张、环保行动"],["我会努力的","自信、坚持、方法与成长计划"]],
+      "3上":[["快乐学习","学习意义、克服困难、合理安排"],["我们的学校","了解校园、尊重老师、改进建议"],["安全护我成长","生命安全、交通、火灾与防骗"],["家是最温暖的地方","理解父母、家庭责任与沟通"]],
+      "3下":[["我和我的同伴","认识自己、诚实、相处与包容"],["我在这里长大","邻里、家乡变化与社区生活"],["我们的公共生活","公共设施、规则、关心帮助他人"],["多样的交通和通信","交通发展、通信礼仪与信息安全"]],
+      "4上":[["与班级共成长","班规、合作、竞争与集体责任"],["为父母分担","家务、沟通、体谅与家庭贡献"],["信息万花筒","电视网络选择、广告与网络安全"],["让生活多一些绿色","垃圾分类、低碳生活与环境保护"]],
+      "4下":[["同伴与交往","友谊、冲突处理与尊重他人"],["做聪明的消费者","合理消费、购物权益与勤俭节约"],["美好生活哪里来","劳动、各行各业与尊重劳动者"],["感受家乡文化","风俗、民间艺术与家乡发展"]],
+      "5上":[["面对成长中的新问题","自主选择、沟通方法、远离烟酒毒品"],["我们是班级的主人","协商决定、班委职责与集体规则"],["我们的国土我们的家园","疆域、民族、自然环境与文化"],["骄人祖先灿烂文化","汉字、科技、传统美德与爱国情怀"]],
+      "5下":[["我们一家人","家庭责任、家风与沟通"],["公共生活靠大家","公共空间、权利义务、公益参与"],["百年追梦复兴中华","近代历史、革命精神、国家发展"]],
+      "6上":[["我们的守护者","法律作用、宪法地位与依法生活"],["我们是公民","公民身份、权利义务与国家认同"],["我们的国家机构","人大、政府、司法机关与监督"],["法律保护我们健康成长","未成年人保护、校园欺凌与维权"]],
+      "6下":[["完善自我健康成长","尊重宽容、反思与情绪管理"],["爱护地球共同责任","环境问题、防灾减灾与可持续发展"],["多样文明多彩生活","世界文化、文明交流与科技发展"],["让世界更美好","国际组织、和平发展与中国担当"]]
+    }
+  };
+  const grade3Books = {
+    "语文":{
+      "上册":[
+        {name:"第一单元 校园生活",lessons:[
+          ["1 大青树下的小学","民族小学里不同民族的孩子一起学习、游戏；重点体会校园生活的欢乐和团结友爱","记叙文","绚丽多彩、敬爱、安静、好奇、招引"],
+          ["2 花的学校","雷云和阵雨到来时花儿放假，在草地跳舞，想象花孩子回到妈妈身边","散文诗","荒野、口笛、罚、放假、衣裳"],
+          ["3* 不懂就要问","孙中山小时候在私塾读书，为弄懂意思冒着被责罚的风险向先生提问","记叙文","背诵、照例、戒尺、糊里糊涂、壮着胆子"],
+          ["语文园地一","积累有新鲜感的词句，学习成语，进行暑假生活口语交流","综合学习","摇头晃脑、披头散发、提心吊胆、面红耳赤"]
+        ]},
+        {name:"第二单元 金秋时节",lessons:[
+          ["4 古诗三首","《山行》《赠刘景文》《夜书所见》描写秋景并寄托情感","古诗","寒山、霜叶、荷尽、橙黄橘绿、促织"],
+          ["5 铺满金色巴掌的水泥道","雨后水泥道上法国梧桐的落叶像金色巴掌，表现细致观察之美","散文","明朗、亮晶晶、湿漉漉、熨帖、凌乱"],
+          ["6 秋天的雨","以秋雨为线索，从颜色、气味和声音写秋天的缤纷与丰收","散文","清凉、颜料、五彩缤纷、香甜、丰收"],
+          ["7* 听听，秋的声音","用诗歌描写大树、蟋蟀、大雁和秋风的声音","现代诗","抖抖手臂、振动翅膀、叮咛、辽阔、匆匆"],
+          ["语文园地二","学习理解难懂词语的方法，积累描写秋天的词语","综合学习","查字典、联系上下文、近义词、秋高气爽、层林尽染"]
+        ]},
+        {name:"第三单元 童话世界",lessons:[
+          ["8 卖火柴的小女孩","小女孩在大年夜五次擦燃火柴产生美好幻象，最后冻死街头","童话","火炉、烤鹅、圣诞树、奶奶、幸福"],
+          ["9* 那一定会很好","一粒种子长成大树，先后变成手推车、椅子和木地板","童话","种子、大树、手推车、椅子、木地板"],
+          ["10 在牛肚子里旅行","红头被牛吞进肚子，青头用知识和勇气帮助它脱险","科学童话","蟋蟀、反刍、牛胃、细嚼慢咽、脱险"],
+          ["11* 一块奶酪","蚂蚁队长带领大家搬奶酪，自觉遵守不偷嘴的纪律","童话","蚂蚁队长、奶酪、拽着、纪律、毅力"],
+          ["语文园地三","感受童话丰富想象，修改病句，积累关于道理的俗语","综合学习","童话人物、想象、修改符号、灯不拨不亮"]
+        ]},
+        {name:"第四单元 预测故事",lessons:[
+          ["12 总也倒不了的老屋","老屋一次次答应小猫、老母鸡和小蜘蛛的请求，因此一直没有倒下","童话","老屋、小猫、老母鸡、小蜘蛛、乐于助人"],
+          ["13* 胡萝卜先生的长胡子","胡萝卜先生漏刮的胡子吸收果酱后不断变长，帮助了别人","童话","胡萝卜、果酱、长胡子、风筝线、帮助"],
+          ["14* 小狗学叫","不会叫的小狗向公鸡、杜鹃学习叫声，故事有多个可能结局","童话","小狗、公鸡、杜鹃、狐狸、结局"],
+          ["语文园地四","边读边预测，认识口字旁字的特点，积累数字俗语","综合学习","预测、依据、续编、百发百中、四面八方"]
+        ]},
+        {name:"第五单元 留心观察",lessons:[
+          ["15 搭船的鸟","雨天搭船时观察到一只色彩鲜艳、动作敏捷的翠鸟捕鱼","记叙文","翠鸟、彩色、羽毛、船篷、捕鱼"],
+          ["16 金色的草地","蒲公英花瓣早晚开合，使草地颜色发生变化","记叙文","蒲公英、盛开、合拢、观察、喜爱"],
+          ["交流平台与习作例文","体会细致观察的方法，学习连续观察并写观察所得","习作单元","眼看、耳听、手摸、变化、观察记录"]
+        ]},
+        {name:"第六单元 祖国山河",lessons:[
+          ["17 古诗三首","《望天门山》《饮湖上初晴后雨》《望洞庭》描绘山水美景","古诗","天门山、楚江、西湖、淡妆浓抹、洞庭湖"],
+          ["18 富饶的西沙群岛","从海水、海底生物、海岛鸟类等方面介绍西沙群岛","说明文","五光十色、珊瑚、海参、大龙虾、鸟的天下"],
+          ["19 海滨小城","按照海上、沙滩、庭院、公园、街道的顺序描写小城","写景散文","海滨、沙滩、庭院、榕树、整洁"],
+          ["20 美丽的小兴安岭","按照四季顺序描写小兴安岭丰富物产和美丽景色","写景散文","春夏秋冬、积雪、浓雾、野花、宝库"],
+          ["语文园地六","借助关键句理解一段话，积累祖国风光谚语","综合学习","关键句、围绕意思写、上有天堂下有苏杭"]
+        ]},
+        {name:"第七单元 我与自然",lessons:[
+          ["21 大自然的声音","把风、水和动物写成大自然的音乐家，运用拟声词和比喻","散文","音乐家、演奏、轻轻柔柔、雄伟、叽叽喳喳"],
+          ["22 读不完的大书","大自然中动物、植物和万物变化像一本读不完的大书","散文","麻雀、老鹰、蚂蚁、花草、棕榈"],
+          ["23 父亲、树林和鸟","父亲熟悉树林和鸟，通过气味、动静判断鸟的活动","记叙文","黎明、幽深、凝神静气、舒畅、猎人"],
+          ["语文园地七","感受生动语言，学习摘抄，积累采莲诗句","综合学习","摘抄、分类、书写提示、采莲曲"]
+        ]},
+        {name:"第八单元 美好品质",lessons:[
+          ["24 司马光","司马光砸缸救出落水同伴，表现沉着机智","文言文","群儿戏于庭、瓮、足跌没水、持石击瓮、迸"],
+          ["25 灰雀","列宁用温和方式感化男孩，使灰雀重新回到公园","记叙文","列宁、灰雀、男孩、诚实、爱护"],
+          ["26 手术台就是阵地","白求恩在战斗中坚持为伤员做手术","记叙文","白求恩、硝烟、弹片、争分夺秒、阵地"],
+          ["27* 一个粗瓷大碗","赵一曼把搪瓷缸送给战士，自己长期使用粗瓷大碗","记叙文","赵一曼、通讯员、搪瓷缸、粗瓷大碗、关心战士"],
+          ["语文园地八","学习带着问题默读，按事情发展讲故事，积累名言","综合学习","默读、起因经过结果、爱人若爱其身"]
+        ]}
+      ],
+      "下册":[
+        {name:"第一单元 可爱的生灵",lessons:[
+          ["1 古诗三首","《绝句》《惠崇春江晚景》《三衢道中》描绘春日景物","古诗","迟日、江山、鸭先知、蒌蒿、绿阴"],
+          ["2 燕子","从外形、飞行、休息等方面写活泼可爱的燕子和春光","散文","乌黑、轻快有力、剪刀似的尾巴、飞倦、休憩"],
+          ["3 荷花","按闻到清香、观察荷花、产生想象的顺序写荷花之美","散文","挨挨挤挤、花瓣、莲蓬、破裂、翩翩起舞"],
+          ["4* 昆虫备忘录","用有趣语言介绍蜻蜓、瓢虫、独角仙和蚂蚱","说明性文章","复眼、花大姐、独角仙、蚂蚱、备忘录"],
+          ["语文园地一","体会优美生动语句，观察外形特点，积累《忆江南》","综合学习","想象画面、外形描写、词语运用、忆江南"]
+        ]},
+        {name:"第二单元 寓言故事",lessons:[
+          ["5 守株待兔","宋人偶然捡到撞死在树桩上的兔子，便放下农具等待，最终田地荒芜","文言寓言","耕者、株、走、折颈、冀复得兔"],
+          ["6 陶罐和铁罐","铁罐奚落陶罐，多年后陶罐成为文物而铁罐消失","寓言","国王御厨、奚落、谦虚、恼怒、价值"],
+          ["7 鹿角和鹿腿","鹿欣赏美丽的角、抱怨难看的腿，遇险时腿救了它而角险些害了它","寓言","池塘、倒影、匀称、珊瑚、狮子"],
+          ["8* 池子与河流","池子贪图安逸最终干枯，河流奔流不息受到尊敬","寓言诗","池子、河流、滚滚滔滔、安闲、遵循规律"],
+          ["语文园地二","交流寓言道理，认识通知格式，积累含动物的成语","综合学习","寓意、联系生活、通知、邯郸学步、滥竽充数"]
+        ]},
+        {name:"第三单元 中华传统文化",lessons:[
+          ["9 古诗三首","《元日》《清明》《九月九日忆山东兄弟》表现传统节日习俗与情感","古诗","爆竹、屠苏、清明、欲断魂、茱萸"],
+          ["10 纸的发明","介绍造纸术的发展过程和蔡伦改进造纸术的贡献","说明文","甲骨文、帛、麻纸、蔡伦、欧洲"],
+          ["11 赵州桥","从坚固和美观两方面介绍赵州桥及其历史价值","说明文","李春、石拱桥、横跨、创举、栏板"],
+          ["12* 一幅名扬中外的画","介绍张择端《清明上河图》中的人物、街市和桥北头场景","说明文","张择端、北宋、汴京、各行各业、传神"],
+          ["综合性学习：中华传统节日","搜集节日资料，交流习俗，写过节过程","综合学习","春节、元宵、端午、中秋、重阳"]
+        ]},
+        {name:"第四单元 观察与发现",lessons:[
+          ["13 花钟","不同植物开花时间不同，与温度、湿度、光照和昆虫活动有关","说明文","争奇斗艳、芬芳、暮色、干燥、吻合"],
+          ["14 蜜蜂","法布尔通过捉蜜蜂、做记号、放飞和检查蜂窝验证蜜蜂辨认方向能力","实验记录","法布尔、辨认、阻力、沿途、准确无误"],
+          ["15* 小虾","观察缸中小虾的外形、活动和脾气，表现喜爱之情","观察文章","透明、青苔、搏斗、掀开、追逐"],
+          ["语文园地四","借助关键句概括段意，学习观察记录和修改符号","综合学习","关键句、实验过程、调换符号、滁州西涧"]
+        ]},
+        {name:"第五单元 大胆想象",lessons:[
+          ["16 宇宙的另一边","想象宇宙另一边存在倒影世界，时间、自然和课堂都与这里相反","想象故事","倒影、星光、宇宙、相反、想象"],
+          ["17 我变成了一棵树","英英变成一棵长满鸟窝的树，妈妈用食物和关爱认出她","想象故事","鸟窝、狐狸、松鼠、香肠、口水"],
+          ["交流平台与习作例文","梳理想象方法，学习《一支铅笔的梦想》《尾巴它有一只猫》","习作单元","变形、反向想象、愿望、奇特、合理"]
+        ]},
+        {name:"第六单元 多彩童年",lessons:[
+          ["18 童年的水墨画","用溪边、江上、林中三幅画面表现儿童生活的快乐","儿童诗","垂柳、钓竿、浪花、葫芦、斗笠"],
+          ["19 剃头大师","我给表弟小沙剃头，虽自称大师却把头发剪得坑坑洼洼","记叙文","小沙、害怕剃头、老师傅、推剪、坑坑洼洼"],
+          ["20 肥皂泡","冰心写吹肥皂泡、扇送泡泡以及由泡泡产生的美好想象","散文","和弄、黏稠、轻清透明、玲珑娇软、颤巍巍"],
+          ["21* 我不能失信","宋庆龄为履行教小珍叠花篮的约定，放弃去伯伯家","记叙文","宋庆龄、小珍、花篮、守信、道歉"],
+          ["语文园地六","理解难懂句子，辨析多义词，围绕开头说话","综合学习","联系上下文、多义词、围绕中心、见善则迁"]
+        ]},
+        {name:"第七单元 奇妙世界",lessons:[
+          ["22 我们奇妙的世界","从天空和大地两方面写世界中普通而奇妙的事物","散文","日出、云彩、雨后水洼、落日、秋叶"],
+          ["23 海底世界","从光线、声音、动物活动、植物和矿产介绍海底","说明文","宁静、窃窃私语、梭子鱼、海藻、矿产"],
+          ["24 火烧云","描写火烧云颜色和形状变化多、变化快","散文","紫檀色、红彤彤、金灿灿、模糊、恍恍惚惚"],
+          ["语文园地七","学习从几个方面写事物，积累成语和《大林寺桃花》","综合学习","分方面、寻物启事、兵来将挡、大林寺桃花"]
+        ]},
+        {name:"第八单元 有趣故事",lessons:[
+          ["25 慢性子裁缝和急性子顾客","急性子顾客不断改变衣服要求，慢性子裁缝其实还没开始裁料","故事","冬装、秋装、夏装、春装、没裁料"],
+          ["26* 方帽子店","方帽子店拒绝改变，孩子们创造舒适的圆帽子并取代方帽子","童话","方帽子、圆筒形、橱窗、古董、改变"],
+          ["27 漏","老虎和贼误把对方当成可怕的漏，经历一连串误会","民间故事","老婆婆、胖驴、老虎、贼、漏雨"],
+          ["28* 枣核","枣核虽小却勤快聪明，智斗衙役并夺回牲口","民间故事","枣核、县衙、衙役、牲口、机智"],
+          ["语文园地八","复述故事，学习转述，积累关于错误的名言","综合学习","复述、时间顺序、转述、见善则迁、有过则改"]
+        ]}
+      ]
+    },
+    "数学":{
+      "上册":[
+        {name:"第一单元 时、分、秒",lessons:[["秒的认识","钟面秒针、1分=60秒、时间感受"],["时间的计算","结束时刻、开始时刻、经过时间"],["解决问题","时间估算、合理安排、时间单位选择"]]},
+        {name:"第二单元 万以内的加法和减法（一）",lessons:[["两位数加减两位数","口算方法、拆分与转化"],["几百几十加减几百几十","笔算、进位与退位"],["估算解决问题","接近整百数、选择估算策略"]]},
+        {name:"第三单元 测量",lessons:[["毫米、分米的认识","长度单位、测量与单位换算"],["千米的认识","路程估计、千米与米换算"],["吨的认识","质量估计、吨与千克换算"]]},
+        {name:"第四单元 万以内的加法和减法（二）",lessons:[["三位数加法","连续进位、验算"],["三位数减法","连续退位、被减数中间有0"],["加减法解决问题","数量关系、验算与多步骤应用"]]},
+        {name:"第五单元 倍的认识",lessons:[["倍的意义","几个几、圈一圈与画图"],["求一个数是另一个数的几倍","除法数量关系"],["求一个数的几倍是多少","乘法数量关系与应用"]]},
+        {name:"第六单元 多位数乘一位数",lessons:[["口算乘法","整十整百乘一位数"],["笔算乘法","不进位、进位、连续进位"],["一个因数中间或末尾有0","0的乘法、竖式简写"],["估算与解决问题","往大估往小估、归一问题"]]},
+        {name:"第七单元 长方形和正方形",lessons:[["四边形","四边形特征、长方形正方形特征"],["周长","封闭图形一周长度"],["长方形和正方形周长","公式、拼图与实际问题"]]},
+        {name:"第八单元 分数的初步认识",lessons:[["几分之一","平均分、分数各部分名称"],["几分之几","分数大小、涂色表示"],["分数简单计算","同分母加减、1减几分之几"],["分数解决问题","部分与整体、求部分数量"]]},
+        {name:"第九单元 数学广角",lessons:[["集合","重复问题、韦恩图、分类计数"]]}
+      ],
+      "下册":[
+        {name:"第一单元 位置与方向（一）",lessons:[["认识东、南、西、北","方向辨认、相对方向、地图规则"],["认识东北、东南、西北、西南","八个方向、方向板"],["描述简单路线图","起点、方向、终点与路线表达"]]},
+        {name:"第二单元 除数是一位数的除法",lessons:[["口算除法","整十整百数除一位数、估算"],["两位数除以一位数","首位能整除与有余数笔算"],["三位数除以一位数","商的位数、验算"],["商中间或末尾有0","0占位、除法竖式"],["解决问题","估算、够不够、最多与至少"]]},
+        {name:"第三单元 复式统计表",lessons:[["复式统计表","合并数据、读表比较、根据数据回答问题"]]},
+        {name:"第四单元 两位数乘两位数",lessons:[["口算乘法","整十数乘一位数和两位数"],["不进位笔算乘法","乘的顺序、部分积"],["进位笔算乘法","进位、验算与估算"],["解决问题","连乘、数量关系与多步骤应用"]]},
+        {name:"第五单元 面积",lessons:[["面积和面积单位","表面大小、平方厘米平方米平方分米"],["长方形和正方形面积","面积公式与周长辨析"],["面积单位间的进率","平方分米与平方厘米、平方米与平方分米"],["解决问题","铺砖、拼图与实际测量"]]},
+        {name:"第六单元 年、月、日",lessons:[["年、月、日","大小月、平年闰年、天数"],["24时计时法","普通计时法与24时计时法"],["经过时间","跨时段时间计算与生活应用"]]},
+        {name:"第七单元 小数的初步认识",lessons:[["认识小数","小数读写、元角分和米分米"],["小数大小比较","数轴、整数部分与小数部分"],["简单小数加减法","小数点对齐、生活应用"]]},
+        {name:"第八单元 数学广角",lessons:[["搭配（二）","有序排列、组合、路线搭配"]]}
+      ]
+    },
+    "英语":{
+      "上册":[
+        {name:"Unit 1 Making friends",lessons:[["Part A Greetings","Hello, Hi, Good morning, introduce names","hello,hi,name,morning","Hello! My name is ..."],["Part B Friends","ask and answer about friends, friendly behaviour","friend,nice,meet,too","Nice to meet you."],["Phonics and project","letter sounds, introduce a friend","Aa,Bb,Cc,Dd","This is my friend."]]},
+        {name:"Unit 2 Different families",lessons:[["Part A Family members","identify and introduce family members","father,mother,brother,sister","This is my ..."],["Part B Different families","ask who a person is and respect different families","family,grandfather,grandmother,baby","Who is he/she?"],["Phonics and project","letter sounds and family tree","Ee,Ff,Gg,Hh","This is my family."]]},
+        {name:"Unit 3 Amazing animals",lessons:[["Part A Animals around us","name common animals and describe them","cat,dog,bird,fish","It's a ..."],["Part B Amazing features","ask about animals and describe body features","tiger,panda,elephant,monkey","What is it?"],["Phonics and project","letter sounds and animal poster","Ii,Jj,Kk,Ll","I like animals."]]},
+        {name:"Unit 4 Plants around us",lessons:[["Part A Plants","name plant parts and common plants","tree,flower,grass,leaf","It's green."],["Part B Plants and us","talk about what plants need and give us","water,sun,fruit,seed","Plants need ..."],["Phonics and project","letter sounds and care for a plant","Mm,Nn,Oo,Pp","Let's water it."]]},
+        {name:"Unit 5 The colourful world",lessons:[["Part A Colours","identify and ask about colours","red,blue,yellow,green","What colour is it?"],["Part B Colourful things","describe colours in nature and life","black,white,brown,orange","It's ..."],["Phonics and project","letter sounds and colour creation","Qq,Rr,Ss,Tt","I see ..."]]},
+        {name:"Unit 6 Useful numbers",lessons:[["Part A Numbers in life","count and use numbers one to ten","one,two,three,four,five","How many ...?"],["Part B More numbers","use numbers in age, phone and daily situations","six,seven,eight,nine,ten","I'm ... years old."],["Phonics and project","letter sounds and number survey","Uu,Vv,Ww,Xx,Yy,Zz","How old are you?"]]}
+      ],
+      "下册":[
+        {name:"Unit 1 Welcome back to school",lessons:[["Part A Countries and introductions","introduce oneself and countries","China,UK,USA,Canada","I'm from ..."],["Part B New friends","introduce new classmates and ask identity","student,pupil,teacher,friend","This is ..."],["Letters and project","sounds and school welcome card","boy,girl,new,school","Welcome!"]]},
+        {name:"Unit 2 My family",lessons:[["Part A Family questions","ask and answer who family members are","father,mother,man,woman","Who's that man?"],["Part B Family members","introduce brothers, sisters and grandparents","brother,sister,grandfather,grandmother","This is my ..."],["Story and project","family tree and caring for family","family,love,photo,member","I love my family."]]},
+        {name:"Unit 3 At the zoo",lessons:[["Part A Animal size","use tall, short, fat and thin","tall,short,fat,thin","It's tall."],["Part B Body features","describe long, short, big and small features","long,small,big,tail","It has a long nose."],["Story and project","compare and describe zoo animals","giraffe,elephant,monkey,panda","Look at that ..."]]},
+        {name:"Unit 4 Where is my car?",lessons:[["Part A Position words","ask and answer with in, on, under","in,on,under,desk","Where is ...?"],["Part B Toys and location","name toys and find objects","car,boat,ball,map","Is it in/on/under ...?"],["Story and project","follow clues and organize belongings","toy,box,chair,cap","Yes, it is./No, it isn't."]]},
+        {name:"Unit 5 Do you like pears?",lessons:[["Part A Fruit and likes","name fruit and ask preferences","pear,apple,orange,banana","Do you like ...?"],["Part B More fruit","express likes and dislikes politely","watermelon,strawberry,grape,fruit","I like ... / I don't like ..."],["Story and project","offer food and make a fruit survey","some,have,taste,yummy","Can I have some ...?"]]},
+        {name:"Unit 6 How many?",lessons:[["Part A Numbers 11-15","count and ask quantities","eleven,twelve,thirteen,fourteen,fifteen","How many ... do you see?"],["Part B Numbers 16-20","use larger numbers in context","sixteen,seventeen,eighteen,nineteen,twenty","I see ..."],["Story and project","number survey and buying context","many,count,kite,crayon","How many ... do you have?"]]}
+      ]
+    }
+  };
+  grade3Books["语文"]["下册"].push({
+    name:"期末冲刺 全册综合",
+    lessons:[["期末高频考点","依据三年级下册期末卷，复习字词、句子、课内阅读和教材重点","综合复习","字词辨析、病句修改、课内阅读、内容理解、表达运用"]]
+  });
+  grade3Books["数学"]["下册"].push({
+    name:"期末冲刺 全册综合",
+    lessons:[["期末高频考点","依据人教版三年级下册期末卷，覆盖方向、除法、乘法、面积、日期、小数和搭配"]]
+  });
+  grade3Books["英语"]["下册"].push({
+    name:"Final Review 全册综合",
+    lessons:[["期末高频考点","review vocabulary, dialogues, grammar and reading from Units 1-6","country,family,animal,fruit","Use the right sentence in context."]]
+  });
+  const badgeDefs = [
+    ["firstCorrect","智慧火花","✨","第一次答对题目"],
+    ["firstWin","冒险启程","🚩","第一次通关"],
+    ["combo5","连击达人","🔥","连续答对5题"],
+    ["review1","错题猎手","🎯","掌握第一道错题"],
+    ["review10","复习之星","🌟","掌握10道错题"],
+    ["allSubjects","全科学者","🎓","每门学科答对10题"],
+    ["team","最佳搭档","🤝","同一天和家中另一位小冒险家都有贡献"],
+    ["boss","大陆勇士","🛡️","击败愿望城堡Boss"],
+    ["coins100","愿望守护者","🪙","累计贡献100愿望币"],
+    ["wish","愿望成真","🎉","达成并兑换一次个人愿望"],
+    ["level10","满级英雄","🏆","达到LV10"]
+  ];
+  const familyBadgeDefs = [];
+  const encouragement = {
+    right:["太棒了！","你真厉害！","学习能量 +1！","答对啦，继续加油！"],
+    wrong:["没关系，再试一次！","差一点点！","错题就是升级机会！","你可以的！"]
+  };
+  let state = loadState();
+  let selectedId = "";
+  let pinBuffer = "";
+  let pinAction = null;
+  let audioCtx = null;
+  let battle = null;
+  let questionSerial = 0;
+  let learningSelection = {subject:"语文",grade:1,term:"上册",mode:"同步学习",unit:0};
+  let selectedLesson = 0;
+  const verifiedCatalog = new Set([
+    "语文|下册|0|0","语文|下册|0|1","语文|下册|0|2","语文|下册|0|3","语文|下册|0|4",
+    "语文|下册|1|0","语文|下册|1|1","语文|下册|1|2","语文|下册|1|3","语文|下册|1|4",
+    "语文|下册|2|0","语文|下册|2|1","语文|下册|2|2","语文|下册|2|3","语文|下册|2|4",
+    "语文|下册|3|0","语文|下册|3|1","语文|下册|3|2","语文|下册|3|3",
+    "语文|下册|4|0","语文|下册|4|1","语文|下册|4|2",
+    "语文|下册|5|0","语文|下册|5|1","语文|下册|5|2","语文|下册|5|3","语文|下册|5|4",
+    "语文|下册|6|0","语文|下册|6|1","语文|下册|6|2","语文|下册|6|3",
+    "语文|下册|7|0","语文|下册|7|1","语文|下册|7|2","语文|下册|7|3","语文|下册|7|4",
+    "语文|下册|8|0",
+    "数学|下册|0|0","数学|下册|0|1","数学|下册|0|2",
+    "数学|下册|1|0","数学|下册|1|1","数学|下册|1|2","数学|下册|1|3","数学|下册|1|4",
+    "数学|下册|2|0",
+    "数学|下册|3|0","数学|下册|3|1","数学|下册|3|2","数学|下册|3|3",
+    "数学|下册|4|0","数学|下册|4|1","数学|下册|4|2","数学|下册|4|3",
+    "数学|下册|5|0","数学|下册|5|1","数学|下册|5|2",
+    "数学|下册|6|0","数学|下册|6|1","数学|下册|6|2",
+    "数学|下册|7|0",
+    "数学|下册|8|0",
+    "英语|下册|0|0","英语|下册|0|1","英语|下册|0|2",
+    "英语|下册|1|0","英语|下册|1|1","英语|下册|1|2",
+    "英语|下册|2|0","英语|下册|2|1","英语|下册|2|2",
+    "英语|下册|3|0","英语|下册|3|1","英语|下册|3|2",
+    "英语|下册|4|0","英语|下册|4|1","英语|下册|4|2",
+    "英语|下册|5|0","英语|下册|5|1","英语|下册|5|2",
+    "英语|下册|6|0"
+  ]);
+  function lessonAuditKey(unit,lesson){return `${learningSelection.subject}|${learningSelection.term}|${unit}|${lesson}`;}
+  function isLessonVerified(unit,lesson){return verifiedCatalog.has(lessonAuditKey(unit,lesson));}
+
+  function freshState(){
+    return {profiles:[],lastSelectedId:"",daily:{},familyBadges:[],settings:{voice:false,sound:true,reminder:true,parentPinHash:"",parentPinSalt:""},sessionStart:0,dataVersion:2};
+  }
+  function pinSalt(){return Math.random().toString(36).slice(2,10);}
+  function hashPin(pin,salt){
+    let h=2166136261;
+    const text=`${salt}|${pin}|学习大陆`;
+    for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}
+    return (h>>>0).toString(16).padStart(8,"0");
+  }
+  function initProfileData(p){
+    p.curriculumProgress=p.curriculumProgress||{};
+    p.questionHistory=p.questionHistory||{};
+    p.stats=p.stats||{};
+    p.stats.subjects=Object.assign({语文:0,数学:0,英语:0,"道德与法治":0},p.stats.subjects||{});
+    p.balance=Number.isFinite(p.balance)?p.balance:0;
+    p.totalEarned=Number.isFinite(p.totalEarned)?p.totalEarned:(p.contribution||0);
+    p.wish=p.wish||{name:"我的成长奖励",cost:200};
+    p.redemptions=p.redemptions||[];
+    p.pinHash=p.pinHash||"";
+    p.pinSalt=p.pinSalt||"";
+    p.failedPins=p.failedPins||0;
+    p.lockedUntil=p.lockedUntil||0;
+    p.lastLearning=p.lastLearning||null;
+    p.examHistory=p.examHistory||{};
+    return p;
+  }
+  function loadState(){
+    try{
+      const raw = JSON.parse(storage.get(KEY));
+      if(!raw) return freshState();
+      const merged=Object.assign(freshState(),raw,{settings:Object.assign(freshState().settings,raw.settings||{})});
+      (merged.profiles||[]).forEach(initProfileData);
+      if((raw.dataVersion||1)<2&&merged.profiles.length){
+        const owner=merged.profiles.find(p=>p.id===(raw.selectedId||raw.lastSelectedId))||merged.profiles[0];
+        owner.balance+=Number(raw.balance)||0;
+        owner.totalEarned+=Number(raw.totalEarned)||0;
+        if(raw.wish)owner.wish=raw.wish;
+        if(Array.isArray(raw.redemptions))owner.redemptions=raw.redemptions;
+        merged.lastSelectedId=owner.id;
+      }
+      merged.dataVersion=2;
+      return merged;
+    }catch(e){ return freshState(); }
+  }
+  function save(){
+    if(selectedId)state.lastSelectedId=selectedId;
+    storage.set(KEY,JSON.stringify(state));
+  }
+  function profile(){
+    return state.profiles.find(p=>p.id===selectedId);
+  }
+  function newProfile(name,grade,role,difficulty){
+    return initProfileData({id:"p"+Date.now()+Math.random().toString(36).slice(2,6),name,grade:+grade,role,difficulty,
+      level:1,xp:0,unlocked:1,cleared:[],badges:[],wrongBook:[],contribution:0,
+      curriculumProgress:{},stats:{answered:0,correct:0,subjects:{语文:0,数学:0,英语:0,"道德与法治":0},bestCombo:0,mastered:0,minutes:0},
+      questionHistory:{},dailyRewards:{},createdAt:Date.now()});
+  }
+  function ensureDaily(){
+    const d=todayKey();
+    if(!state.daily[d]) state.daily[d]={profiles:{},started:Date.now()};
+    state.profiles.forEach(p=>{
+      if(!state.daily[d].profiles[p.id]) state.daily[d].profiles[p.id]={coins:0,answered:0,correct:0,newWrong:0,mastered:0,levels:0,minutes:0,subjects:{}};
+      state.daily[d].profiles[p.id].subjects=state.daily[d].profiles[p.id].subjects||{};
+    });
+    return state.daily[d];
+  }
+  function todayFor(id){
+    return ensureDaily().profiles[id] || {coins:0,answered:0,correct:0,newWrong:0,mastered:0,levels:0,minutes:0,subjects:{}};
+  }
+  function showScreen(id){
+    document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active",x.id===id));
+    window.scrollTo({top:0,behavior:"smooth"});
+    if(id==="homeScreen") renderHome();
+  }
+  function openModal(html){
+    document.getElementById("modal").innerHTML=html;
+    document.getElementById("modalWrap").classList.add("show");
+  }
+  function closeModal(){ document.getElementById("modalWrap").classList.remove("show"); }
+  function backdropClose(e){ if(e.target.id==="modalWrap") closeModal(); }
+  function toast(msg){
+    const el=document.getElementById("toast"); el.textContent=msg; el.classList.add("show");
+    clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("show"),1800);
+  }
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function roleOf(p){return roles.find(r=>r.id===p.role)||roles[0];}
+  function gradeName(n){return "一二三四五六"[n-1]+"年级";}
+  function rand(a){return a[Math.floor(Math.random()*a.length)];}
+  function shuffle(a){return [...a].sort(()=>Math.random()-.5);}
+
+  function renderHome(){
+    ensureDaily();
+    const active=profile();
+    document.getElementById("balanceValue").textContent=active?active.balance:state.profiles.reduce((sum,p)=>sum+p.balance,0);
+    document.getElementById("balanceLabel").textContent=active?`🪙 ${active.name}的愿望币余额`:"🪙 全部孩子愿望币合计";
+    document.getElementById("todayContrib").innerHTML=state.profiles.length?state.profiles.map(p=>`<div class="today-chip">${escapeHtml(p.name)}今日<br><b>＋${todayFor(p.id).coins} 🪙</b></div>`).join(""):`<div class="today-chip">创建孩子档案<br>开始第一次冒险</div>`;
+    const wish=active?.wish||{name:"选择孩子后查看个人愿望",cost:200},balance=active?.balance||0;
+    const pct=active?Math.min(100,Math.round(balance/wish.cost*100)):0;
+    document.getElementById("wishName").textContent=wish.name;
+    document.getElementById("wishProgress").textContent=active?`${balance} / ${wish.cost} 愿望币`:"每个孩子拥有独立愿望与进度";
+    document.getElementById("wishPercent").textContent=pct+"%";
+    setTimeout(()=>document.getElementById("wishBar").style.width=pct+"%",30);
+    document.getElementById("treeEmoji").textContent=pct>=100?"🌳":pct>=70?"🌲":pct>=35?"🌿":"🌱";
+    document.getElementById("wishReached").textContent=pct>=100?"🎉 已达成":"";
+    document.getElementById("profileList").innerHTML=state.profiles.map(p=>{
+      const r=roleOf(p),sel=p.id===selectedId;
+      const last=p.lastLearning?`${p.lastLearning.subject} · ${p.lastLearning.term}`:"还未开始课程";
+      return `<button class="profile ${sel?"selected":""}" onclick="requestProfileUnlock('${p.id}')">
+        <div class="avatar">${r.emoji}</div><strong>${escapeHtml(p.name)} ${sel?"✓":""}</strong><small>${gradeName(p.grade)} · LV${p.level}<br>${escapeHtml(last)}</small><span class="profile-coin">🪙 ${p.balance}</span>
+      </button>`;
+    }).join("")+`<button class="profile add-profile" onclick="requestProfileCreate()"><div class="avatar">➕</div><strong>创建档案</strong><small>家长密码管理</small></button>`;
+    document.getElementById("startBtn").disabled=!profile();
+    document.getElementById("lockBtn").disabled=!active;
+    document.getElementById("continueBtn").disabled=!active?.lastLearning;
+    document.getElementById("continueBtn").textContent=active?.lastLearning?`▶️ 继续 ${active.lastLearning.subject} · ${active.lastLearning.label||"上次课程"}`:"▶️ 暂无上次学习记录";
+    checkFamilyBadges();
+  }
+  function pinMarkup(title,subtitle){
+    pinBuffer="";
+    return `<div class="modal-icon">🔐</div><h2>${escapeHtml(title)}</h2><p class="center tiny">${escapeHtml(subtitle)}</p>
+      <div class="pin-dots" id="pinDots">${[0,1,2,3].map(()=>'<i class="pin-dot"></i>').join("")}</div>
+      <div class="pin-pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="pin-key" onclick="pinPress('${n}')">${n}</button>`).join("")}
+      <button class="pin-key action" onclick="pinClear()">清空</button><button class="pin-key" onclick="pinPress('0')">0</button><button class="pin-key action" onclick="pinDelete()">删除</button></div>
+      <button class="btn light" style="width:100%;margin-top:12px" onclick="closeModal()">取消</button>`;
+  }
+  function refreshPinDots(){
+    document.querySelectorAll("#pinDots .pin-dot").forEach((dot,i)=>dot.classList.toggle("filled",i<pinBuffer.length));
+  }
+  window.pinPress=n=>{
+    if(pinBuffer.length>=4)return;
+    pinBuffer+=n;refreshPinDots();
+    if(pinBuffer.length===4&&pinAction)setTimeout(()=>pinAction(pinBuffer),120);
+  };
+  window.pinClear=()=>{pinBuffer="";refreshPinDots();};
+  window.pinDelete=()=>{pinBuffer=pinBuffer.slice(0,-1);refreshPinDots();};
+  window.requestProfileUnlock=id=>{
+    const p=state.profiles.find(x=>x.id===id);if(!p)return;
+    if(selectedId===p.id){toast(`当前已经进入 ${p.name} 的学习空间`);return;}
+    if(p.lockedUntil>Date.now()){toast(`请等待 ${Math.ceil((p.lockedUntil-Date.now())/1000)} 秒后再试`);return;}
+    if(!p.pinHash){openCreateChildPin(p);return;}
+    pinAction=pin=>{
+      if(hashPin(pin,p.pinSalt)!==p.pinHash){
+        p.failedPins=(p.failedPins||0)+1;
+        if(p.failedPins>=5){p.lockedUntil=Date.now()+30000;p.failedPins=0;closeModal();toast("密码错误5次，请30秒后再试");}
+        else{pinBuffer="";refreshPinDots();toast(`这是${p.name}的孩子密码，还可尝试 ${5-p.failedPins} 次`);}
+        save();return;
+      }
+      p.failedPins=0;p.lockedUntil=0;selectedId=p.id;state.lastSelectedId=p.id;save();closeModal();renderHome();toast(`已进入 ${p.name} 的学习空间`);
+    };
+    openModal(pinMarkup(`进入${p.name}的学习空间`,`请输入${p.name}自己的4位孩子密码，不是家长管理密码`)+
+      `<button class="btn light" style="width:100%;margin-top:8px" onclick="recoverChildPin('${p.id}')">忘记孩子密码？由家长重置</button>`);
+  };
+  function openCreateChildPin(p,activate=true,after=null){
+    let first="";
+    pinAction=pin=>{
+      if(!first){first=pin;pinBuffer="";refreshPinDots();document.querySelector("#modal h2").textContent="请再输入一次";toast("再次输入相同密码确认");return;}
+      if(pin!==first){first="";pinBuffer="";refreshPinDots();document.querySelector("#modal h2").textContent="两次不同，请重新设置";return;}
+      p.pinSalt=pinSalt();p.pinHash=hashPin(pin,p.pinSalt);
+      if(activate){selectedId=p.id;state.lastSelectedId=p.id;}
+      save();closeModal();if(after)after();else renderHome();toast("孩子密码设置成功");
+    };
+    openModal(pinMarkup(`为${p.name}设置孩子密码`,"请设置4位数字密码。以后点击这个孩子时输入，与家长管理密码分开"));
+  }
+  window.recoverChildPin=id=>{
+    const p=state.profiles.find(x=>x.id===id);if(!p)return;
+    requestParentAccess(()=>{
+      p.pinHash="";p.pinSalt="";p.failedPins=0;p.lockedUntil=0;save();
+      openCreateChildPin(p,true);
+    },`重置${p.name}的孩子密码`);
+  };
+  window.lockProfile=()=>{selectedId="";battle=null;save();showScreen("homeScreen");toast("已退出当前孩子");};
+
+  window.openProfileForm=(editId="")=>{
+    const p=state.profiles.find(x=>x.id===editId);
+    if(!p&&state.profiles.length>=6){toast("最多创建 6 位小冒险家");return;}
+    const chosen=p?.role||"sword";
+    openModal(`<h2>${p?"编辑":"创建"}小冒险家</h2>
+      <div class="form">
+        <label>孩子昵称</label><input class="input" id="pfName" maxlength="10" placeholder="例如：小星" value="${p?escapeHtml(p.name):""}">
+        <label>当前年级</label><select class="input" id="pfGrade">${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${p?.grade===n?"selected":""}>${gradeName(n)}</option>`).join("")}</select>
+        <label>答题难度</label><select class="input" id="pfDiff"><option value="easy" ${p?.difficulty==="easy"?"selected":""}>轻松模式</option><option value="normal" ${!p||p.difficulty==="normal"?"selected":""}>标准模式</option><option value="hard" ${p?.difficulty==="hard"?"selected":""}>挑战模式</option></select>
+        <label>选择冒险角色</label><div class="role-grid">${roles.map(r=>`<button class="role ${r.id===chosen?"selected":""}" data-role="${r.id}" onclick="pickRole(this)"><b>${r.emoji}</b><span>${r.name}</span></button>`).join("")}</div>
+        <input type="hidden" id="pfRole" value="${chosen}">
+      </div>
+      <button class="btn" style="width:100%;margin-top:16px" onclick="saveProfile('${editId}')">保存档案</button>
+      <button class="btn light" style="width:100%;margin-top:8px" onclick="closeModal()">取消</button>`);
+  };
+  window.requestProfileCreate=()=>requestParentAccess(()=>window.openProfileForm(),"创建新的孩子档案");
+  window.pickRole=el=>{
+    el.parentElement.querySelectorAll(".role").forEach(x=>x.classList.remove("selected"));
+    el.classList.add("selected");document.getElementById("pfRole").value=el.dataset.role;
+  };
+  window.saveProfile=id=>{
+    const name=document.getElementById("pfName").value.trim();
+    if(!name){toast("请填写孩子昵称");return;}
+    if(state.profiles.some(p=>p.id!==id&&p.name===name)){toast("这个昵称已经使用，请换一个容易区分的昵称");return;}
+    const grade=+document.getElementById("pfGrade").value,role=document.getElementById("pfRole").value,difficulty=document.getElementById("pfDiff").value;
+    if(id){
+      const p=state.profiles.find(x=>x.id===id),gradeChanged=p.grade!==grade;Object.assign(p,{name,grade,role,difficulty});if(gradeChanged)p.lastLearning=null;
+    }else{
+      const p=newProfile(name,grade,role,difficulty);state.profiles.push(p);
+      save();closeModal();renderHome();openCreateChildPin(p);return;
+    }
+    save();closeModal();renderHome();toast("档案保存好啦");
+  };
+
+  window.startAdventure=()=>{
+    if(!profile()) return;
+    initAudio();state.sessionStart=Date.now();save();renderSubjectScreen();showScreen("subjectScreen");
+  };
+  function renderSubjectScreen(){
+    const p=profile(),d=todayFor(p.id);
+    document.getElementById("subjectPlayer").textContent=p.name;
+    document.getElementById("subjectGreeting").textContent=`${roleOf(p).emoji} 今天想去哪里？`;
+    document.getElementById("subjectGrade").textContent=gradeName(p.grade);
+    document.getElementById("dailySubjects").innerHTML=Object.keys(subjectInfo).map(s=>{
+      const x=d.subjects?.[s]||{answered:0,correct:0};
+      return `<div class="daily-subject">${subjectInfo[s].icon} ${s}<b>${x.answered} 题 · ${x.answered?Math.round(x.correct/x.answered*100):0}%</b></div>`;
+    }).join("");
+    document.querySelector("#subjectScreen .tiny").textContent=`当前进入${p.name}的${gradeName(p.grade)}独立学习空间，课程进度、成绩、错题和愿望币均单独保存。`;
+    const e=document.getElementById("englishCard");
+    e.disabled=p.grade<3;e.querySelector("small").textContent=p.grade<3?"一、二年级暂不开放英语":`人教PEP版 · ${gradeName(p.grade)}`;
+  }
+  window.chooseSubject=subject=>{
+    const p=profile();
+    if(subject==="英语"&&p.grade<3){toast("英语从三年级开始开放");return;}
+    learningSelection={subject,grade:p.grade,term:"下册",mode:"课程学习",unit:0};
+    rememberLearning({subject,grade:p.grade,term:"下册",unit:0,lesson:0,view:"curriculum",label:"教材目录"});
+    renderCurriculum();showScreen("curriculumScreen");
+  };
+  function rememberLearning(data){
+    const p=profile();if(!p)return;
+    p.lastLearning=Object.assign({},p.lastLearning||{},data,{updatedAt:Date.now()});save();
+  }
+  window.continueLearning=()=>{
+    const p=profile();if(!p?.lastLearning){startAdventure();return;}
+    const last=p.lastLearning;
+    learningSelection={subject:last.subject||"语文",grade:p.grade,term:last.term||"下册",mode:"课程学习",unit:last.unit||0};
+    selectedLesson=last.lesson||0;
+    initAudio();state.sessionStart=Date.now();save();
+    if(p.grade!==3){renderCurriculum();showScreen("curriculumScreen");return;}
+    if(last.view==="lesson"||last.view==="battle"){renderLessons();showScreen("lessonScreen");}
+    else{renderCurriculum();showScreen("curriculumScreen");}
+  };
+  function curriculumKey(){return `${learningSelection.grade}${learningSelection.term[0]}`;}
+  function currentUnits(){return curriculum[learningSelection.subject]?.[curriculumKey()]||[];}
+  function progressKey(unit=learningSelection.unit){return `${learningSelection.subject}|${learningSelection.grade}|${learningSelection.term}|${unit}`;}
+  function unitProgress(unit){
+    const p=profile();return p.curriculumProgress?.[progressKey(unit)]||{attempts:0,best:0,passed:false,totalAnswered:0};
+  }
+  function renderCurriculum(){
+    const p=profile(),info=subjectInfo[learningSelection.subject];
+    document.getElementById("curriculumTitle").textContent=`${info.icon} ${learningSelection.subject}大陆`;
+    document.getElementById("curriculumVersion").textContent=info.version;
+    const gradeSelect=document.getElementById("studyGrade");
+    gradeSelect.innerHTML=`<option value="${p.grade}">${gradeName(p.grade)}</option>`;gradeSelect.disabled=true;
+    learningSelection.grade=p.grade;learningSelection.term="下册";
+    document.getElementById("studyTerm").value=learningSelection.term;
+    document.getElementById("modeTabs").innerHTML=["课程学习","错题巩固"].map(m=>`<button class="mode-tab ${m===learningSelection.mode?"selected":""}" onclick="setStudyMode('${m}')">${m}</button>`).join("");
+    document.getElementById("studyTerm").value="下册";document.getElementById("studyTerm").disabled=true;
+    const ready=learningSelection.grade===3;
+    document.getElementById("modeHint").textContent=ready?`${info.version}三年级下册：全部课程、单元考试与期末冲刺均已完成逐题审核并开放。`:`${info.version}${gradeName(p.grade)}下册：家庭账户框架已建立，教材题库正在按课审核。`;
+    const units=ready?(grade3Books[learningSelection.subject]?.[learningSelection.term]||[]):currentUnits();
+    document.getElementById("unitList").innerHTML=ready?units.map((u,i)=>{
+      const pr=unitProgress(i),pct=pr.passed?100:Math.min(95,pr.best);
+      const done=u.lessons.filter((_,li)=>lessonProgress(i,li).passed).length;
+      return `<button class="unit-card" onclick="openUnit(${i})"><span class="unit-top"><span class="unit-num">${i+1}</span><span><strong>${escapeHtml(u.name)}</strong><small>${u.lessons.map(x=>escapeHtml(x[0])).join(" · ")}</small></span></span><div class="progress"><i style="width:${u.lessons.length?done/u.lessons.length*100:0}%"></i></div><div class="progress-text"><span>课程 ${done}/${u.lessons.length}</span><span>${pr.passed?"单元考试已通过":"进入课程 ›"}</span></div></button>`;
+    }).join(""):units.map((u,i)=>`<button class="unit-card locked-course" onclick="showPendingCourse()"><span class="unit-top"><span class="unit-num">🔒</span><span><strong>${escapeHtml(u[0])}</strong><small>${escapeHtml(u[1])}</small></span></span><div class="progress-text"><span>教材目录已建立</span><span>题库审核中</span></div></button>`).join("");
+  }
+  window.showPendingCourse=()=>openModal(`<div class="modal-icon">📚</div><h2>${gradeName(profile().grade)}题库准备中</h2><p class="center">这个孩子的独立档案、愿望币和进度空间已经建立。课程题目会在完成教材核对后开放，不会使用其他年级题目代替。</p><button class="btn light" style="width:100%" onclick="closeModal()">知道了</button>`);
+  window.setStudyMode=mode=>{learningSelection.mode=mode;if(mode==="错题巩固"){openReview();return;}renderCurriculum();};
+  window.changeCurriculum=()=>{
+    learningSelection.grade=profile().grade;
+    learningSelection.term="下册";
+    renderCurriculum();
+  };
+  window.openUnit=i=>{
+    if(profile().grade!==3){showPendingCourse();return;}
+    learningSelection.unit=i;
+    rememberLearning({subject:learningSelection.subject,grade:profile().grade,term:learningSelection.term,unit:i,lesson:0,view:"lesson",label:selectedUnit().name});
+    renderLessons();showScreen("lessonScreen");
+  };
+  function lessonKey(unit,lesson){return `${learningSelection.subject}|${learningSelection.grade}|${learningSelection.term}|${unit}|lesson|${lesson}`;}
+  function lessonProgress(unit,lesson){return profile().curriculumProgress?.[lessonKey(unit,lesson)]||{attempts:0,best:0,passed:false,totalAnswered:0};}
+  function selectedUnit(){return grade3Books[learningSelection.subject][learningSelection.term][learningSelection.unit];}
+  function renderLessons(){
+    const u=selectedUnit(),done=u.lessons.filter((_,i)=>lessonProgress(learningSelection.unit,i).passed).length;
+    document.getElementById("lessonTitle").textContent=`${subjectInfo[learningSelection.subject].icon} ${learningSelection.subject}`;
+    document.getElementById("lessonBook").textContent=`${gradeName(learningSelection.grade)}${learningSelection.term}`;
+    document.getElementById("lessonUnit").textContent=u.name;document.getElementById("lessonDone").textContent=`${done}/${u.lessons.length}`;
+    document.getElementById("lessonList").innerHTML=`<div class="audit-note">本册课程已全部开放：每课均完成教材对应、答案复核、考点标注和重复检测。</div>`+u.lessons.map((l,i)=>{
+      const pr=lessonProgress(learningSelection.unit,i);
+      const verified=isLessonVerified(learningSelection.unit,i);
+      return `<button class="unit-card ${verified?"":"locked-course"}" onclick="openLesson(${i})"><span class="unit-top"><span class="unit-num">${pr.passed?"✓":verified?i+1:"🔒"}</span><span><strong>${escapeHtml(l[0])}</strong><small>${escapeHtml(l[1])}</small></span></span><div class="progress"><i style="width:${pr.passed?100:pr.best}%"></i></div><div class="progress-text"><span>${verified?(pr.passed?"已完成":pr.attempts?`最好 ${pr.best}%`:"✅ 已精校 · 15题"):"题库逐题审核中"}</span><span>${verified?"开始学习 ›":"暂未开放"}</span></div></button>`;
+    }).join("");
+    const verifiedCount=u.lessons.filter((_,i)=>isLessonVerified(learningSelection.unit,i)).length;
+    const isFinalSprint=/期末冲刺|Final Review/.test(u.name);
+    const bankReady=!isFinalSprint&&verifiedCount===u.lessons.length;
+    const exam=document.getElementById("unitExamBtn");exam.disabled=!bankReady||done<u.lessons.length;
+    exam.textContent=isFinalSprint?"✅ 本关就是全册综合冲刺":!bankReady?`🔒 单元考试题库审核中（${verifiedCount}/${u.lessons.length}课）`:done<u.lessons.length?`🔒 完成全部${u.lessons.length}课后开放单元考试`:"📝 单元考试 · 50题";
+  }
+  window.openLesson=i=>{
+    if(!isLessonVerified(learningSelection.unit,i)){
+      openModal(`<div class="modal-icon">🔎</div><h2>题库正在逐题审核</h2><p class="center">这门课的目录已经建立，但题目尚未全部通过教材对应、答案复核和重复检测，因此暂不让孩子练习。</p><button class="btn light" style="width:100%" onclick="closeModal()">知道了</button>`);
+      return;
+    }
+    selectedLesson=i;const l=selectedUnit().lessons[i],pr=lessonProgress(learningSelection.unit,i);
+    rememberLearning({subject:learningSelection.subject,grade:profile().grade,term:learningSelection.term,unit:learningSelection.unit,lesson:i,view:"lesson",label:l[0]});
+    openModal(`<div class="modal-icon">${subjectInfo[learningSelection.subject].icon}</div><h2>${escapeHtml(l[0])}</h2>
+      <div class="curriculum-tag">${subjectInfo[learningSelection.subject].version} · 三年级${learningSelection.term} · ${escapeHtml(selectedUnit().name)}<br>${escapeHtml(l[1])}</div>
+      <div class="quality-row"><span class="quality-tag verified">✓ 教材对应</span><span class="quality-tag verified">✓ 答案复核</span><span class="quality-tag verified">✓ 无重复题</span><span class="quality-tag important">核心必练优先</span></div>
+      <p class="center">本课15道题均为不同题目，按核心必练、易错重点和综合提高分配。</p>
+      <div class="stats"><div class="stat"><b>${pr.best}%</b><small>历史最好</small></div><div class="stat"><b>15</b><small>本课题量</small></div></div>
+      <button class="btn" style="width:100%;margin-top:14px" onclick="beginLessonBattle()">开始本课</button><button class="btn light" style="width:100%;margin-top:8px" onclick="closeModal()">返回</button>`);
+  };
+  window.beginLessonBattle=()=>{rememberLearning({view:"battle",lesson:selectedLesson,label:selectedUnit().lessons[selectedLesson][0]});closeModal();startBattle(learningSelection.unit+1,false,true,false);};
+  window.startUnitExam=()=>{rememberLearning({view:"battle",lesson:0,label:`${selectedUnit().name}单元考试`});startBattle(learningSelection.unit+1,false,true,true);};
+  function renderMap(){
+    const p=profile(),r=roleOf(p),need=xpNeed(p.level);
+    document.getElementById("mapPlayer").textContent=p.name;
+    document.getElementById("mapRole").textContent=`${r.emoji} ${r.name}`;
+    document.getElementById("mapLevel").textContent=`LV${p.level}`;
+    document.getElementById("xpText").textContent=p.level>=10?"已达到最高等级":`经验 ${p.xp} / ${need}`;
+    document.getElementById("xpBar").style.width=(p.level>=10?100:Math.min(100,p.xp/need*100))+"%";
+    document.getElementById("mapCoins").textContent=`个人贡献 ${p.contribution} 🪙`;
+    document.getElementById("mapPath").innerHTML=stages.map((s,i)=>{
+      const n=i+1,locked=n>p.unlocked,cleared=p.cleared.includes(n);
+      return `<button class="level-node ${locked?"locked":""} ${n===p.unlocked?"current":""}" ${locked?"disabled":""} onclick="startBattle(${n})">
+       <span class="node-icon">${locked?"🔒":s[1]}</span><span class="node-info"><b>${n}. ${s[0]} ${n===12?"· Boss":""}</b><small>${s[4]}</small><span class="stars">${cleared?"★★★":"☆☆☆"}</span></span>
+       <span>›</span></button>`;
+    }).join("");
+  }
+  function xpNeed(level){return 20+level*10;}
+  window.startBattle=(stageNo,review=false,curriculumBattle=false,unitExam=false)=>{
+    initAudio();
+    const p=profile(),s=stages[stageNo-1],boss=stageNo===12;
+    const reviewQueue=review?getReviewQueue():[],courseQueue=curriculumBattle?(unitExam?buildUnitExamQuestions():buildLessonQuestions()):[];
+    const target=review?Math.min(20,reviewQueue.length):curriculumBattle?courseQueue.length:Math.max(4,Math.ceil((boss?160:70+stageNo*6)/25));
+    const maxHp=100,monsterMax=Math.max(25,target*25),unit=curriculumBattle?selectedUnit():null;
+    battle={stageNo,review,curriculumBattle,unitExam,target,correct:0,playerHp:maxHp,playerMax:maxHp,monsterHp:monsterMax,monsterMax,combo:0,answered:0,locked:false,current:null,earned:0,queue:review?reviewQueue:courseQueue};
+    document.getElementById("battleTitle").textContent=review?"错题训练营":curriculumBattle?(unitExam?`${unit.name}考试`:unit.lessons[selectedLesson][0]):s[0];
+    document.getElementById("playerEmoji").textContent=roleOf(p).emoji;
+    document.getElementById("playerName").textContent=`LV${p.level} ${p.name}`;
+    document.getElementById("monsterEmoji").textContent=review?"📕":curriculumBattle?stages[learningSelection.unit%stages.length][3]:s[3];
+    document.getElementById("monsterName").textContent=review?"错题小怪":curriculumBattle?(unitExam?"单元考官":`${unit.lessons[selectedLesson][0]}守卫`):s[2]+(boss?" · Boss":"");
+    showScreen("battleScreen");updateBattleBars();nextQuestion();
+  };
+  function getReviewQueue(){
+    const p=profile();
+    return shuffle(p.wrongBook.filter(w=>!w.mastered&&(w.nextReviewAt||0)<=Date.now())).map(w=>Object.assign({},w.question,{wrongId:w.id,isReview:true}));
+  }
+  function nextQuestion(){
+    if(!battle)return;
+    if(battle.answered>=battle.target){finishQuestionChallenge();return;}
+    if(!battle.curriculumBattle&&battle.monsterHp<=0){winBattle();return;}
+    if(battle.playerHp<=0){loseBattle();return;}
+    battle.locked=false;
+    document.getElementById("nextBtn").classList.add("hidden");
+    document.getElementById("explanation").classList.remove("show");
+    document.getElementById("feedback").textContent="";
+    const p=profile();
+    let q=(battle.review||battle.curriculumBattle)&&battle.queue.length?battle.queue.shift():generateQuestion(p.grade,p.difficulty);
+    if(battle.review&&!q){winBattle();return;}
+    battle.current=q;battle.answered++;
+    renderQuestion(q);
+  }
+  window.nextQuestion=nextQuestion;
+  function renderQuestion(q){
+    const colors={数学:"#5e91ed",语文:"#ee7e95",英语:"#53b98e","道德与法治":"#9270d9"};
+    const tag=document.getElementById("subjectTag");tag.textContent=q.subject+(q.isReview?" · 复习":"");tag.style.background=colors[q.subject];
+    document.getElementById("questionCount").textContent=`第 ${battle.answered} / ${battle.target} 题`;
+    document.getElementById("comboText").textContent=`连对 ${battle.combo}`;
+    document.getElementById("questionText").textContent=q.question;
+    const meta=[q.importance,q.type,q.difficulty].filter(Boolean).join(" · ");
+    document.getElementById("questionSource").textContent=(q.source||`${q.subject} · ${gradeName(profile().grade)} · 基础知识`)+(meta?` · ${meta}`:"");
+    document.getElementById("options").innerHTML=q.options.map((o,i)=>`<button class="option" onclick="answerQuestion(${i},this)"><span class="letter">${"ABCD"[i]}</span><span>${escapeHtml(o)}</span></button>`).join("");
+  }
+  window.answerQuestion=(idx,el)=>{
+    if(!battle||battle.locked)return;
+    battle.locked=true;
+    const q=battle.current,p=profile(),correct=idx===q.answer;
+    document.querySelectorAll(".option").forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add("correct");});
+    p.stats.answered++;todayFor(p.id).answered++;
+    const subjectDaily=todayFor(p.id).subjects[q.subject]||(todayFor(p.id).subjects[q.subject]={answered:0,correct:0});
+    subjectDaily.answered++;
+    const exp=document.getElementById("explanation");
+    exp.innerHTML=`<b>${correct?"回答正确！":"正确答案："+q.options[q.answer]}</b><br>${escapeHtml(q.explanation)}`;exp.classList.add("show");
+    if(correct){
+      p.stats.correct++;todayFor(p.id).correct++;subjectDaily.correct++;p.stats.subjects[q.subject]=(p.stats.subjects[q.subject]||0)+1;
+      battle.combo++;battle.correct++;p.stats.bestCombo=Math.max(p.stats.bestCombo,battle.combo);
+      const critical=Math.random()<.15,damage=critical?40:25;
+      battle.monsterHp=Math.max(0,battle.monsterHp-damage);
+      addCoins(1,p);
+      addXp(2,p);
+      if(q.isReview) markReviewCorrect(q.wrongId,p);
+      document.getElementById("feedback").textContent=rand(encouragement.right)+" 攻击成功 +1愿望币";
+      animateHit("monsterEmoji");sound("correct");setTimeout(()=>sound("attack"),100);
+      floatText(critical?`暴击 x2！\n${roleOf(p).skill}`:`${roleOf(p).skill}！`);
+      if(battle.combo===5){addCoins(5,p);unlockBadge(p,"combo5");floatText("连对5题 +5愿望币！");}
+      unlockBadge(p,"firstCorrect");
+    }else{
+      el.classList.add("wrong");battle.combo=0;battle.playerHp=Math.max(battle.curriculumBattle?1:0,battle.playerHp-(battle.curriculumBattle?10:22));
+      recordWrong(q,p);document.getElementById("feedback").textContent=rand(encouragement.wrong)+" 怪物反击";
+      animateHit("playerEmoji");sound("wrong");floatText("怪物反击！");
+    }
+    document.getElementById("comboText").textContent=`连对 ${battle.combo}`;
+    updateBattleBars();checkBadges(p);speak(document.getElementById("feedback").textContent);
+    document.getElementById("nextBtn").textContent=battle.answered>=battle.target?"查看挑战成绩 →":battle.monsterHp<=0&&!battle.curriculumBattle?"领取通关奖励 →":battle.playerHp<=0?"查看结果 →":"继续冒险 →";
+    document.getElementById("nextBtn").classList.remove("hidden");save();
+  };
+  function finishQuestionChallenge(){
+    if(!battle.curriculumBattle){winBattle();return;}
+    const p=profile(),score=Math.round(battle.correct/battle.target*100),passed=score>=70,key=battle.unitExam?progressKey():lessonKey(learningSelection.unit,selectedLesson);
+    const pr=p.curriculumProgress[key]||{attempts:0,best:0,passed:false,totalAnswered:0};
+    pr.attempts++;pr.best=Math.max(pr.best,score);pr.passed=pr.passed||passed;pr.totalAnswered+=battle.target;p.curriculumProgress[key]=pr;
+    if(battle.unitExam){
+      const history=p.examHistory[key]||(p.examHistory[key]=[]);
+      history.push({score,correct:battle.correct,total:battle.target,passed,date:Date.now()});
+    }
+    if(passed){battle.monsterHp=0;addCoins(5,p);addXp(10,p);unlockBadge(p,"firstWin");sound("celebrate");}
+    save();
+    openModal(`<div class="modal-icon ${passed?"levelup":""}">${passed?"🎊":"📘"}</div><h2>${passed?(battle.unitExam?"单元考试通过！":"本课学习完成！"):`完成${battle.target}题挑战`}</h2>
+      <div class="curriculum-tag">${subjectInfo[learningSelection.subject].version} · ${gradeName(learningSelection.grade)}${learningSelection.term} · ${escapeHtml(selectedUnit().name)}${battle.unitExam?" · 单元考试":` · ${escapeHtml(selectedUnit().lessons[selectedLesson][0])}`}</div>
+      <div class="stats"><div class="stat"><b>${battle.correct}/${battle.target}</b><small>答对题数</small></div><div class="stat"><b>${score}%</b><small>本次正确率</small></div></div>
+      <p class="center">${passed?"正确率达到70%，获得通关奖励 +5愿望币。":"正确率还差一点。错题已进入训练营，复习后再来挑战吧！"}</p>
+      <button class="btn" style="width:100%" onclick="finishCurriculumBattle()">返回课程目录</button>
+      ${!passed?`<button class="btn green" style="width:100%;margin-top:8px" onclick="closeModal();openReview()">复习本次错题</button>`:""}`);
+  }
+  window.finishCurriculumBattle=()=>{closeModal();battle=null;renderLessons();showScreen("lessonScreen");};
+  function updateBattleBars(){
+    if(!battle)return;
+    document.getElementById("playerHp").style.width=battle.playerHp/battle.playerMax*100+"%";
+    document.getElementById("monsterHp").style.width=battle.monsterHp/battle.monsterMax*100+"%";
+    document.getElementById("playerHpText").textContent=`${battle.playerHp} / ${battle.playerMax}`;
+    document.getElementById("monsterHpText").textContent=`${battle.monsterHp} / ${battle.monsterMax}`;
+    document.getElementById("battleCoin").textContent=`🪙 ${profile()?.balance||0}`;
+  }
+  function animateHit(id){
+    const el=document.getElementById(id);el.classList.remove("shake","hit");void el.offsetWidth;
+    el.classList.add(id==="monsterEmoji"?"shake":"hit");document.body.classList.add("flash");
+    setTimeout(()=>document.body.classList.remove("flash"),260);
+  }
+  function floatText(t){
+    const d=document.createElement("div");d.className="float-text";d.innerText=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1000);
+  }
+  function addCoins(n,p){
+    p.balance+=n;p.totalEarned+=n;p.contribution+=n;todayFor(p.id).coins+=n;if(battle)battle.earned+=n;
+    if(p.balance>=p.wish.cost)sound("celebrate");
+  }
+  function addXp(n,p){
+    if(p.level>=10)return;p.xp+=n;
+    while(p.level<10&&p.xp>=xpNeed(p.level)){
+      p.xp-=xpNeed(p.level);p.level++;todayFor(p.id).levels++;sound("level");
+      setTimeout(()=>floatText("升级啦！ LV"+p.level),200);
+      if(p.level===10)unlockBadge(p,"level10");
+    }
+  }
+  function recordWrong(q,p){
+    if(q.isReview){
+      const old=p.wrongBook.find(w=>w.id===q.wrongId);if(old){old.errors++;old.correctStreak=0;old.reviewStep=0;old.nextReviewAt=Date.now();old.lastWrong=Date.now();old.mastered=false;}return;
+    }
+    const signature=q.subject+"|"+q.question;
+    let old=p.wrongBook.find(w=>w.signature===signature);
+    if(old){old.errors++;old.correctStreak=0;old.reviewStep=0;old.nextReviewAt=Date.now();old.lastWrong=Date.now();old.mastered=false;}
+    else{
+      p.wrongBook.push({id:"w"+Date.now()+questionSerial++,signature,question:{subject:q.subject,question:q.question,options:q.options,answer:q.answer,explanation:q.explanation,source:q.source||"",importance:q.importance,type:q.type,difficulty:q.difficulty},errors:1,correctStreak:0,reviewStep:0,nextReviewAt:Date.now(),mastered:false,lastWrong:Date.now()});
+      todayFor(p.id).newWrong++;
+    }
+  }
+  function markReviewCorrect(id,p){
+    const w=p.wrongBook.find(x=>x.id===id);if(!w)return;
+    w.correctStreak++;w.reviewStep=(w.reviewStep||0)+1;
+    if(w.reviewStep===1)w.nextReviewAt=Date.now()+24*60*60*1000;
+    if(w.reviewStep===2)w.nextReviewAt=Date.now()+7*24*60*60*1000;
+    if(w.reviewStep>=3&&!w.mastered){w.mastered=true;p.stats.mastered++;todayFor(p.id).mastered++;unlockBadge(p,"review1");if(p.stats.mastered>=10)unlockBadge(p,"review10");}
+  }
+  function winBattle(){
+    const p=profile(),isBoss=battle.stageNo===12;
+    if(!battle.review){
+      const reward=isBoss?10:5;addCoins(reward,p);addXp(isBoss?15:8,p);
+      if(!p.cleared.includes(battle.stageNo))p.cleared.push(battle.stageNo);
+      p.unlocked=Math.min(12,Math.max(p.unlocked,battle.stageNo+1));
+      unlockBadge(p,"firstWin");if(isBoss)unlockBadge(p,"boss");
+    }
+    save();sound("celebrate");
+    openModal(`<div class="modal-icon levelup">${battle.review?"📚":"🎊"}</div><h2>${battle.review?"复习完成！":"通关成功！"}</h2>
+      <p class="center">${battle.review?"错题正在变成你的经验！":`击败了 ${escapeHtml(stages[battle.stageNo-1][2])}`}</p>
+      <div class="stats"><div class="stat"><b>+${battle.earned}</b><small>本局愿望币</small></div><div class="stat"><b>${battle.answered}</b><small>完成题目</small></div></div>
+      <button class="btn" style="width:100%;margin-top:15px" onclick="finishBattle()">${battle.review?"返回错题训练营":"返回冒险地图"}</button>`);
+  }
+  function loseBattle(){
+    save();openModal(`<div class="modal-icon">💪</div><h2>这次差一点点！</h2><p class="center">已经获得的愿望币都会保留。休息一下，再来挑战吧！</p>
+      <button class="btn" style="width:100%" onclick="retryBattle()">重新挑战本关</button>
+      <button class="btn light" style="width:100%;margin-top:8px" onclick="finishBattle()">返回地图</button>`);
+  }
+  window.retryBattle=()=>{const n=battle.stageNo,r=battle.review,c=battle.curriculumBattle,e=battle.unitExam;closeModal();startBattle(n,r,c,e);};
+  window.finishBattle=()=>{
+    const wasReview=!!battle?.review;
+    closeModal();battle=null;
+    if(wasReview){openReview();return;}
+    renderMap();showScreen("mapScreen");
+  };
+  window.confirmLeaveBattle=()=>{
+    openModal(`<div class="modal-icon">🚪</div><h2>要离开本局吗？</h2><p class="center">本局已获得的愿望币会保留，怪物血量不会保存。</p><div class="grid2"><button class="btn light" onclick="closeModal()">继续战斗</button><button class="btn danger" onclick="leaveBattle()">离开</button></div>`);
+  };
+  window.leaveBattle=()=>{
+    const wasReview=!!battle?.review,wasCurriculum=!!battle?.curriculumBattle;
+    closeModal();battle=null;
+    if(wasReview){openReview();return;}
+    if(wasCurriculum){renderLessons();showScreen("lessonScreen");return;}
+    renderMap();showScreen("mapScreen");
+  };
+
+  function unlockBadge(p,id){
+    if(!p.badges.includes(id)){p.badges.push(id);const b=badgeDefs.find(x=>x[0]===id);if(b)setTimeout(()=>toast(`获得徽章：${b[1]} ${b[2]}`),300);}
+  }
+  function unlockFamilyBadge(id){
+    if(!state.familyBadges.includes(id)){state.familyBadges.push(id);const b=familyBadgeDefs.find(x=>x[0]===id);if(b)toast(`家庭徽章：${b[1]} ${b[2]}`);}
+  }
+  function checkBadges(p){
+    if(p.contribution>=100)unlockBadge(p,"coins100");
+    const needed=p.grade<=2?["语文","数学","道德与法治"]:["语文","数学","英语","道德与法治"];
+    if(needed.every(s=>(p.stats.subjects[s]||0)>=10))unlockBadge(p,"allSubjects");
+  }
+  function checkFamilyBadges(){
+    const contributors=state.profiles.filter(p=>todayFor(p.id).coins>0);
+    if(contributors.length>=2)contributors.forEach(p=>unlockBadge(p,"team"));
+  }
+  window.openBadges=()=>{
+    const p=profile();
+    if(!p){toast("请先选择小冒险家");return;}
+    openModal(`<h2>🏅 ${escapeHtml(p.name)}的徽章</h2><div class="badge-grid">${badgeDefs.map(b=>`<div class="badge ${p.badges.includes(b[0])?"":"locked"}"><i>${b[2]}</i><b>${b[1]}</b><br><span>${b[3]}</span></div>`).join("")}</div>
+      <button class="btn light" style="width:100%;margin-top:15px" onclick="closeModal()">关闭</button>`);
+  };
+
+  window.openReview=()=>{
+    const p=profile();if(!p){toast("请先选择小冒险家");return;}
+    const active=p.wrongBook.filter(w=>!w.mastered),mastered=p.wrongBook.filter(w=>w.mastered);
+    document.getElementById("reviewCount").textContent=`待掌握 ${active.length}`;
+    const due=active.filter(w=>(w.nextReviewAt||0)<=Date.now());
+    document.getElementById("reviewEmpty").innerHTML=active.length?`<div style="font-size:45px">📚</div><b>按“当天、次日、第7天”安排复习</b><p class="tiny">完成三次间隔复习才算稳定掌握，不用当天机械重复。</p>`:`<div style="font-size:50px">🌟</div><b>暂时没有待复习错题</b><p class="tiny">继续冒险，保持好奇！</p>`;
+    document.getElementById("reviewList").innerHTML=[...active,...mastered].slice(0,30).map(w=>{const ready=(w.nextReviewAt||0)<=Date.now();return `<div class="review-item"><b>${w.mastered?"✅":ready?"📝":"⏳"} [${w.question.subject}] ${escapeHtml(w.question.question)}</b><span class="${w.mastered?"mastered":""}">${w.mastered?"已掌握":ready?`现在可复习 · 阶段 ${(w.reviewStep||0)+1}/3 · 曾错 ${w.errors} 次`:`等待下次复习 · 已完成 ${w.reviewStep||0}/3`}</span></div>`}).join("");
+    document.getElementById("reviewStart").disabled=!due.length;showScreen("reviewScreen");
+  };
+  window.startReviewBattle=()=>startBattle(1,true);
+
+  window.openSettlement=()=>{
+    const day=ensureDaily(),entries=state.profiles.map(p=>({p,d:day.profiles[p.id]}));
+    const total=entries.reduce((s,x)=>s+x.d.coins,0),answered=entries.reduce((s,x)=>s+x.d.answered,0),correct=entries.reduce((s,x)=>s+x.d.correct,0);
+    openModal(`<div class="modal-icon">📊</div><h2>今日冒险结算</h2>
+      <div class="stats"><div class="stat"><b>${total}</b><small>全家今日获得</small></div><div class="stat"><b>${answered?Math.round(correct/answered*100):0}%</b><small>今日综合正确率</small></div></div>
+      ${entries.length?entries.map(x=>`<div class="review-item"><b>${roleOf(x.p).emoji} ${escapeHtml(x.p.name)} · ${gradeName(x.p.grade)}</b>个人余额 ${x.p.balance}　今日 +${x.d.coins}<br>答题 ${x.d.answered}　掌握错题 ${x.d.mastered}</div>`).join(""):`<p class="center">今天还没有冒险记录。</p>`}
+      <button class="btn" style="width:100%;margin-top:14px" onclick="closeModal()">收下今日成长</button>`);
+  };
+
+  window.openSettings=()=>requestParentAccess(renderSettings,"打开家长设置");
+  function requestParentAccess(action,purpose="管理家庭档案"){
+    const settings=state.settings;
+    if(!settings.parentPinHash){
+      let first="";
+      pinAction=pin=>{
+        if(!first){first=pin;pinBuffer="";refreshPinDots();document.querySelector("#modal h2").textContent="请再次输入家长密码";return;}
+        if(pin!==first){first="";pinBuffer="";refreshPinDots();document.querySelector("#modal h2").textContent="两次不同，请重新设置";return;}
+        settings.parentPinSalt=pinSalt();settings.parentPinHash=hashPin(pin,settings.parentPinSalt);save();closeModal();toast("家长密码设置成功");action();
+      };
+      openModal(pinMarkup("首次设置家长管理密码",`本次用于${purpose}。家长密码只管理档案，不是孩子进入学习空间的密码`));
+      return;
+    }
+    pinAction=pin=>{
+      if(hashPin(pin,settings.parentPinSalt)!==settings.parentPinHash){pinBuffer="";refreshPinDots();toast("家长密码不正确");return;}
+      closeModal();action();
+    };
+    openModal(pinMarkup(`家长验证：${purpose}`,"请输入4位家长管理密码，通过后再进行下一步"));
+  }
+  function renderSettings(){
+    const p=profile();
+    openModal(`<h2>⚙️ 家长设置</h2>
+      ${p?`<div class="form"><label>${escapeHtml(p.name)}的个人愿望</label><input class="input" id="setWish" maxlength="20" value="${escapeHtml(p.wish.name)}">
+      <label>需要个人愿望币</label><input class="input" id="setCost" type="number" min="10" max="99999" value="${p.wish.cost}"></div>`:`<p class="center tiny">选择并解锁一个孩子后，可以设置该孩子的个人愿望。</p>`}
+      <div class="toggle-row"><span>🔊 游戏音效</span><button class="switch ${state.settings.sound?"on":""}" onclick="toggleSetting('sound',this)"><i></i></button></div>
+      <div class="toggle-row"><span>🗣️ 鼓励语音</span><button class="switch ${state.settings.voice?"on":""}" onclick="toggleSetting('voice',this)"><i></i></button></div>
+      <div class="toggle-row"><span>⏰ 学习时长提醒</span><button class="switch ${state.settings.reminder?"on":""}" onclick="toggleSetting('reminder',this)"><i></i></button></div>
+      <button class="btn green" style="width:100%;margin-top:14px" onclick="saveSettings()">保存设置</button>
+      ${p&&p.balance>=p.wish.cost?`<button class="btn yellow" style="width:100%;margin-top:8px" onclick="redeemWish()">🎁 兑换${escapeHtml(p.name)}的愿望</button>`:""}
+      <h2 style="font-size:17px;margin-top:20px">儿童档案管理</h2>
+      ${state.profiles.map(child=>`<div class="review-item"><b>${roleOf(child).emoji} ${escapeHtml(child.name)} · ${gradeName(child.grade)} · 🪙${child.balance}</b><div class="grid2"><button class="pill" onclick="closeModal();openProfileForm('${child.id}')">编辑档案</button><button class="pill" onclick="resetChildPin('${child.id}')">重置密码</button></div><button class="btn danger" style="width:100%;margin-top:7px" onclick="deleteProfile('${child.id}')">删除档案</button></div>`).join("")}
+      <h2 style="font-size:17px;margin-top:20px">本地存档</h2>
+      <div class="grid2"><button class="btn light" onclick="exportSave()">导出存档</button><button class="btn light" onclick="document.getElementById('importFile').click()">导入存档</button></div>
+      <button class="btn danger" style="width:100%;margin-top:10px" onclick="resetAll()">重置全部数据</button>
+      <p class="tiny center">数据仅保存在当前浏览器。建议定期导出存档。</p>`);
+  }
+  window.toggleSetting=(key,el)=>{state.settings[key]=!state.settings[key];el.classList.toggle("on",state.settings[key]);save();if(key==="sound"&&state.settings.sound)sound("correct");};
+  window.saveSettings=()=>{
+    const p=profile();
+    if(p){
+      const name=document.getElementById("setWish").value.trim(),cost=+document.getElementById("setCost").value;
+      if(!name||cost<10){toast("请填写愿望名称，目标至少 10 枚");return;}
+      p.wish={name,cost:Math.round(cost)};
+    }
+    save();closeModal();renderHome();toast("设置已保存");
+  };
+  window.redeemWish=()=>{
+    const p=profile();if(!p||p.balance<p.wish.cost)return;
+    if(!confirm(`确认兑换${p.name}的“${p.wish.name}”并扣除 ${p.wish.cost} 枚愿望币吗？`))return;
+    p.balance-=p.wish.cost;p.redemptions.push({name:p.wish.name,cost:p.wish.cost,date:Date.now()});unlockBadge(p,"wish");save();closeModal();renderHome();sound("celebrate");toast("个人愿望兑换成功！🎉");
+  };
+  window.resetChildPin=id=>{
+    const p=state.profiles.find(x=>x.id===id);if(!p)return;
+    p.pinHash="";p.pinSalt="";save();closeModal();openCreateChildPin(p,false,renderSettings);
+  };
+  window.deleteProfile=id=>{
+    const p=state.profiles.find(x=>x.id===id);if(!p||!confirm(`确定删除 ${p.name} 的全部学习记录吗？`))return;
+    state.profiles=state.profiles.filter(x=>x.id!==id);if(selectedId===id)selectedId="";save();renderSettings();
+  };
+  window.resetAll=()=>{
+    if(!confirm("确定重置全部数据吗？此操作无法撤销，建议先导出存档。"))return;
+    if(!confirm("再次确认：所有孩子档案、愿望币和错题都会清空。"))return;
+    state=freshState();selectedId="";save();closeModal();renderHome();toast("数据已重置");
+  };
+  window.exportSave=()=>{
+    const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download=`学习大陆存档-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(a.href);toast("存档已导出");
+  };
+  document.getElementById("importFile").addEventListener("change",e=>{
+    const file=e.target.files[0];if(!file)return;
+    const reader=new FileReader();reader.onload=()=>{
+      try{
+        const data=JSON.parse(reader.result);if(!Array.isArray(data.profiles))throw new Error();
+        if(confirm("导入会覆盖当前存档，确定继续吗？")){
+          storage.set(KEY,JSON.stringify(data));state=loadState();selectedId="";save();closeModal();showScreen("homeScreen");toast("存档导入成功，请重新选择孩子");
+        }
+      }catch(err){toast("存档文件无效");}
+    };reader.readAsText(file);e.target.value="";
+  });
+
+  function curriculumSource(label){
+    return `${subjectInfo[learningSelection.subject].version} · 三年级${learningSelection.term} · ${selectedUnit().name} · ${label}`;
+  }
+  function q(subject,text,correct,wrong,explanation,point,source){
+    const item=pack(subject,text,correct,wrong,explanation);
+    item.point=point;item.source=source;item.importance="核心必练";item.type="选择题";item.difficulty="中等";item.verified=true;return item;
+  }
+  function buildLessonQuestions(){
+    const lesson=selectedUnit().lessons[selectedLesson],subject=learningSelection.subject;
+    const list=subject==="语文"?buildChineseLesson(lesson):subject==="数学"?buildMathLesson(lesson):buildEnglishLesson(lesson);
+    return validateQuestionSet(list,15,`${subject}-${lesson[0]}`);
+  }
+  function buildUnitExamQuestions(){
+    const all=selectedUnit().lessons.flatMap((_,i)=>{
+      const old=selectedLesson;selectedLesson=i;const set=buildLessonQuestions();selectedLesson=old;return set;
+    });
+    if(learningSelection.subject==="英语"&&learningSelection.term==="下册"&&learningSelection.unit<6){
+      all.push(...buildEnglishUnitExamExtras(learningSelection.unit));
+    }
+    if(learningSelection.subject==="数学"&&learningSelection.term==="下册"&&learningSelection.unit<8&&all.length<50){
+      all.push(...buildMathUnitExamExtras(50-all.length));
+    }
+    if(learningSelection.subject==="语文"&&learningSelection.term==="下册"&&learningSelection.unit<8&&all.length<50){
+      all.push(...buildChineseUnitExamExtras(50-all.length));
+    }
+    const chosen=[];
+    for(let round=0;chosen.length<50;round++){
+      for(let li=0;li<selectedUnit().lessons.length&&chosen.length<50;li++){
+        const candidates=all.filter(x=>x.lessonIndex===li||x.source.includes(selectedUnit().lessons[li][0]));
+        const pick=candidates[round%candidates.length];if(pick&&!chosen.some(x=>x.question===pick.question))chosen.push({...pick,source:curriculumSource("单元考试")});
+      }
+      if(round>20)break;
+    }
+    for(const item of all)if(chosen.length<50&&!chosen.some(x=>x.question===item.question))chosen.push({...item,source:curriculumSource("单元考试")});
+    if(chosen.length<50)throw new Error(`精校题库不足50题，当前只有${chosen.length}题`);
+    return validateQuestionSet(chosen.slice(0,50),50,`${learningSelection.subject}-${selectedUnit().name}-单元考试`);
+  }
+  function validateQuestionSet(list,expected,label){
+    const seenQ=new Set(),seenPoint=new Set();
+    list.forEach((item,i)=>{
+      if(!item||!item.question||item.options?.length!==4||item.answer<0||item.answer>3)throw new Error(`${label} 第${i+1}题结构无效`);
+      if(seenQ.has(item.question))throw new Error(`${label} 存在重复题干：${item.question}`);
+      if(new Set(item.options).size!==4)throw new Error(`${label} 第${i+1}题选项重复`);
+      if(seenPoint.has(item.point))throw new Error(`${label} 存在重复考点：${item.point}`);
+      seenQ.add(item.question);seenPoint.add(item.point);
+    });
+    if(list.length!==expected)throw new Error(`${label} 题量应为${expected}，实际${list.length}`);
+    return shuffle(list);
+  }
+  const chineseFactBanks={
+    "1 古诗三首":[
+      ["《绝句》的作者是谁？","杜甫",["苏轼","白居易","曾几"],"《绝句》是唐代诗人杜甫的作品。"],
+      ["“迟日江山丽”中的“迟日”指什么？","春日",["落日","冬日","雨天"],"“迟日”出自《诗经》，这里指春日。"],
+      ["“泥融飞燕子，沙暖睡鸳鸯”描写的是哪个季节？","春天",["夏天","秋天","冬天"],"泥土融化、燕子飞来、沙滩温暖，都是春天景象。"],
+      ["《惠崇春江晚景》的作者是谁？","苏轼",["杜甫","曾几","叶绍翁"],"这首题画诗由宋代诗人苏轼创作。"],
+      ["“竹外桃花三两枝”的下一句是？","春江水暖鸭先知",["小溪泛尽却山行","泥融飞燕子","正是河豚欲上时"],"诗句写鸭子最先感知江水变暖。"],
+      ["“蒌蒿满地芦芽短”中的“芦芽”是什么？","芦苇的嫩芽",["芦苇的花","竹子的嫩芽","水草的根"],"“芦芽”指芦苇刚长出的嫩芽。"],
+      ["《三衢道中》的作者是谁？","曾几",["苏轼","杜牧","王安石"],"《三衢道中》是宋代诗人曾几的作品。"],
+      ["“绿阴不减来时路，添得黄鹂四五声”表现了什么？","山路绿荫浓密又有黄鹂鸣叫",["山路积雪很深","夜晚十分安静","秋叶全部落尽"],"诗人写返程中绿荫未减，又听到黄鹂声。"]
+    ],
+    "3 荷花":[
+      ["《荷花》的作者是谁？","叶圣陶",["冰心","法布尔","汪曾祺"],"《荷花》是叶圣陶写的一篇写景散文。"],
+      ["清早，作者到公园玩，刚进门先闻到了什么？","一阵清香",["泥土气味","雨水气味","青草苦味"],"课文从闻到荷花清香写起。"],
+      ["“荷叶挨挨挤挤的，像一个个碧绿的大圆盘”把荷叶比作什么？","碧绿的大圆盘",["绿色的小伞","圆圆的月亮","漂亮的裙子"],"比喻突出荷叶又绿、又大、又圆。"],
+      ["白荷花是怎样从荷叶间长出来的？","冒出来",["跳出来","挤下去","藏起来"],"“冒”字写出荷花蓬勃生长、引人注目的样子。"],
+      ["课文写了白荷花的哪三种姿态？","才展开两三片、全展开、花骨朵儿",["红花、黄花、紫花","早晨、中午、晚上","水中、岸上、空中"],"作者按开放程度描写三种姿态。"],
+      ["作者为什么觉得眼前是一大幅活的画？","荷花姿态美丽并充满生命力",["荷花是画家画的","公园里挂着图画","作者正在看画册"],"“活的画”赞美大自然创造的生动美景。"],
+      ["作者想象自己变成了什么？","一朵荷花",["一片荷叶","一只蜻蜓","一条小鱼"],"作者沉醉其中，想象自己穿着雪白衣裳站在阳光里。"],
+      ["蜻蜓和小鱼分别告诉“我”什么？","清早飞行的快乐和昨夜做的好梦",["天气预报和回家路线","荷花数量和池水深度","公园开门时间和门票价格"],"这些想象表现人与自然和谐、快乐。"]
+    ],
+    "4* 昆虫备忘录":[
+      ["蜻蜓的眼睛有什么特点？","由许多小眼睛合成，是复眼",["只有一只眼睛","眼睛长在翅膀上","夜里完全看不见"],"课文介绍蜻蜓的复眼由许多小眼睛合成。"],
+      ["复眼给蜻蜓带来什么优势？","视觉很灵敏，能看到多个方向",["能闻到很远的气味","能在水下呼吸","能发出很大的声音"],"复眼使蜻蜓的视觉范围广而灵敏。"],
+      ["花大姐指的是哪种昆虫？","瓢虫",["独角仙","蜻蜓","蚂蚱"],"“花大姐”是人们对瓢虫的俗称。"],
+      ["瓢虫的硬翅上通常有什么明显特征？","颜色鲜艳并有圆点",["长满羽毛","没有任何颜色","覆盖透明鳞片"],"课文根据硬翅上的圆点介绍不同瓢虫。"],
+      ["七星瓢虫对人类有什么益处？","吃蚜虫，是益虫",["啃食马铃薯嫩叶","传播植物种子","给花朵授粉"],"七星瓢虫捕食蚜虫，能保护庄稼。"],
+      ["独角仙最突出的特点是什么？","体形较大、力气很大",["身体透明","翅膀像纱","不会飞行"],"独角仙在甲虫中个头大，能拉动很重的东西。"],
+      ["土蚂蚱的身体是什么颜色？","黑色",["雪白色","天蓝色","透明色"],"课文把土蚂蚱与尖头蚂蚱进行区别。"],
+      ["“昆虫备忘录”采用小标题有什么好处？","分类清楚，便于查找不同昆虫特点",["让文章只剩标题","省去所有观察内容","使昆虫名称更难理解"],"小标题让不同昆虫的资料一目了然。"]
+    ],
+    "语文园地一":[
+      ["读描写小燕子的句子时，应重点体会什么？","动作和外形描写的生动",["数字计算过程","通知格式","人物对话语气"],"本单元交流平台重在体会优美生动的语句。"],
+      ["观察一种小动物的外形，较合理的顺序是？","从整体到局部",["想到哪里写到哪里","只写一种颜色","先写结尾再写题目"],"按顺序观察能把外形特点写清楚。"],
+      ["“援、掷、捞”三个字大多与什么有关？","手的动作",["水的声音","植物生长","天气变化"],"这些字含提手旁或与手部动作有关。"],
+      ["“缚、缭、络”三个字为什么多是绞丝旁？","字义多与丝线、缠绕有关",["都表示动物名称","都表示方向","都表示数字"],"偏旁常能提示字义类别。"],
+      ["“有的才展开两三片花瓣儿”中的“才”能删掉吗？","不能，它说明花瓣刚展开不久",["能，删掉意思完全相同","能，删后更能表示全部开放","不能，因为它表示数量很多"],"“才”准确写出荷花刚开放的状态。"],
+      ["《忆江南》的作者是谁？","白居易",["杜甫","苏轼","曾几"],"《忆江南》是唐代诗人白居易的词。"],
+      ["“日出江花红胜火”的下一句是？","春来江水绿如蓝",["春风花草香","沙暖睡鸳鸯","添得黄鹂四五声"],"这两句用鲜明色彩描绘江南春景。"],
+      ["“能不忆江南？”是什么句式？","反问句",["陈述句","祈使句","感叹句"],"反问加强了作者对江南的赞美和怀念。"]
+    ],
+    "5 守株待兔":[
+      ["“宋人有耕者”中的“耕者”指什么人？","种田的人",["打猎的人","做陶罐的人","赶车的人"],"“耕”是耕田，“耕者”就是农夫。"],
+      ["“兔走触株”中的“走”是什么意思？","跑",["行走","离开","逃跑成功"],"古文中的“走”在这里是跑的意思。"],
+      ["“株”在文中指什么？","树桩",["庄稼","木桥","竹林"],"兔子撞在田边的树桩上。"],
+      ["农夫第一次得到兔子的原因是什么？","兔子奔跑时偶然撞死在树桩上",["农夫设下陷阱","兔子主动送上门","农夫每天认真打猎"],"兔子撞死是偶然事件。"],
+      ["农夫后来为什么放下农具？","希望再捡到撞死的兔子",["田地已经收完","农具坏了","他要帮助邻居"],"“因释其耒而守株”写他不再耕作，只守树桩。"],
+      ["“冀复得兔”中的“冀”是什么意思？","希望",["害怕","忘记","命令"],"“冀”是希望、盼望。"],
+      ["农夫最后的结果怎样？","兔子没再得到，自己被宋国人嘲笑",["每天得到许多兔子","庄稼获得丰收","成为有名的猎人"],"偶然的好运不能代替劳动。"],
+      ["这则寓言主要告诉我们什么？","不能把偶然当必然，要靠劳动获得收获",["做事一定要等待机会","农具没有用处","兔子总会撞树"],"寓言讽刺不主动努力、只想侥幸成功的人。"]
+    ],
+    "6 陶罐和铁罐":[
+      ["铁罐为什么常常奚落陶罐？","它认为自己坚硬，陶罐容易破碎",["陶罐偷了它的东西","国王命令它这样做","陶罐拒绝盛水"],"铁罐只看到自己的长处和陶罐的短处。"],
+      ["面对铁罐的奚落，陶罐的态度怎样？","谦虚、克制而有礼貌",["骄傲自大","暴跳如雷","沉默后逃走"],"陶罐承认自己易碎，但并不懦弱。"],
+      ["“我确实不敢碰你，但并不是懦弱”是谁说的？","陶罐",["铁罐","国王","考古人员"],"陶罐用平和的语言回应铁罐。"],
+      ["多年以后，陶罐发生了什么变化？","仍然光洁、朴素、美观，成为有价值的文物",["完全锈烂消失","变成铁罐","碎成了泥土"],"陶罐被人们从废墟中发现并珍藏。"],
+      ["多年以后，铁罐到哪里去了？","氧化锈蚀，消失得无影无踪",["被放进博物馆","变成金罐","回到国王身边"],"铁容易氧化，铁罐最终消失。"],
+      ["陶罐被发现后首先想到什么？","让人们找找它的兄弟铁罐",["炫耀自己的价值","责怪国王","要求离开"],"陶罐没有记恨，表现出宽容善良。"],
+      ["故事中陶罐和铁罐最大的性格差异是什么？","陶罐谦虚宽容，铁罐傲慢无礼",["陶罐懒惰，铁罐勤快","陶罐胆小，铁罐勇敢","陶罐粗心，铁罐细心"],"人物对话鲜明表现两种不同性格。"],
+      ["这则寓言告诉我们什么？","人人各有长处和短处，要正确看待自己和别人",["坚硬的东西永远最好","不能使用陶制品","只要谦虚就不会破碎"],"不能只看到自己的长处，也不能嘲笑别人的短处。"]
+    ],
+    "7 鹿角和鹿腿":[
+      ["鹿在池塘边最先欣赏自己的什么？","美丽的角",["有力的腿","明亮的眼睛","柔软的尾巴"],"鹿看到水中倒影，认为角精美别致。"],
+      ["鹿把自己的角比作什么？","美丽的珊瑚",["弯弯的月亮","坚硬的树枝","锋利的宝剑"],"比喻突出鹿角匀称、漂亮。"],
+      ["鹿为什么抱怨自己的腿？","腿太细，配不上美丽的角",["腿跑得太快","腿上有伤","腿颜色太深"],"鹿只从外表评价腿，忽视了腿的作用。"],
+      ["狮子追来时，鹿腿发挥了什么作用？","有力的腿让鹿迅速逃跑",["把狮子吓走","把树枝撞断","帮助鹿游过大海"],"原本被嫌弃的腿在危险中救了鹿。"],
+      ["鹿角为什么险些让鹿送命？","角被树枝挂住了",["角折断流血","角挡住了眼睛","角太重不能下水"],"美丽的角在灌木丛中妨碍逃生。"],
+      ["鹿脱险后对角和腿的看法有什么变化？","明白美丽的角差点害死自己，难看的腿却救了自己",["仍只喜欢角","决定不要腿","认为角和腿都没用"],"经历危险后，鹿重新认识事物的价值。"],
+      ["课文主要通过什么推动故事发展？","鹿对角和腿前后不同的评价",["狮子的外形变化","池塘水位变化","森林季节变化"],"态度变化揭示寓意。"],
+      ["故事告诉我们什么？","事物各有长短，不能只凭外表判断价值",["外表美丽最重要","腿越细越好","遇到狮子只能躲起来"],"美与实用各有价值，要全面看问题。"]
+    ],
+    "8* 池子与河流":[
+      ["池子为什么羡慕自己的生活？","它不用奔流，认为安闲舒适",["它能灌溉田地","它能推动船只","它受到人们尊敬"],"池子以不劳动、少操心为满足。"],
+      ["池子怎样看待河流忙碌的生活？","认为河流背着沉重货船、不断奔流太辛苦",["认为河流很快乐","希望马上加入河流","认为河流没有作用"],"池子只看到河流的辛劳。"],
+      ["河流为什么不停地流动？","它遵循水要流动的自然规律，并为人们做贡献",["它害怕池子","它无法停下来休息","它要寻找金子"],"河流认为不断流动才能保持清洁和价值。"],
+      ["河流为人们做了哪些事？","行船、灌溉，给人们带来利益",["只供动物照镜子","把田地冲坏","让池子变深"],"河流因有用而受到尊敬。"],
+      ["池子最后怎样了？","完全干枯",["变成大海","比河流更清澈","流向远方"],"停滞不动的池水最终干枯。"],
+      ["河流为什么长流不断？","不断用源源不绝的清洁水补充自己",["每天有人倒水","池子把水送给它","雨永远不停"],"流动使河流保持活力。"],
+      ["池子和河流分别象征哪两种生活态度？","贪图安逸和积极进取",["勇敢和胆小","聪明和愚笨","节约和浪费"],"作品用对比表现两种不同的人生态度。"],
+      ["这篇寓言诗的道理是什么？","才能不利用就会衰退，勤奋进取才能创造价值",["休息越多越成功","河流一定比池子深","做事不要帮助别人"],"生命在于活动，不能贪图安逸、虚度年华。"]
+    ],
+    "语文园地二":[
+      ["学习寓言时，怎样理解故事中的道理？","联系人物行为、结果和生活实际",["只记住人物名字","只数文章段落","不看结局"],"寓意常藏在人物选择与结果之间。"],
+      ["“邯郸学步”比喻什么？","模仿别人不成，反而丢掉自己原有的本领",["走路速度很快","学习态度认真","到远方旅行"],"成语讽刺生搬硬套地模仿。"],
+      ["“滥竽充数”比喻什么？","没有真才实学的人混在行家中充数",["乐器数量很多","演奏十分整齐","学习音乐很辛苦"],"故事中的南郭先生不会吹竽却混在队伍中。"],
+      ["“掩耳盗铃”中的人错在哪里？","以为捂住自己的耳朵别人也听不见",["没有找到铃","走错了方向","不认识铃的主人"],"自欺欺人不能改变客观事实。"],
+      ["通知正文必须写清哪些内容？","时间、地点、参加人和事情",["只写标题","只写天气","只写发布者姓名"],"通知要让读者明确什么时候、在哪里、做什么。"],
+      ["通知的署名和日期通常写在哪里？","正文右下方",["标题上方","正文中间","纸张左上角"],"先写署名，下一行写日期。"],
+      ["“源源不断”是什么结构的词语？","AABC式",["ABAC式","AABB式","ABCC式"],"前两个字相同，后两个字不同。"],
+      ["班干部轮流制讨论时，较合理的发言方式是？","说清观点和理由，并认真听取别人意见",["只重复自己的结论","打断所有反对者","嘲笑不同意见"],"口语交际既要表达清楚，也要尊重他人。"]
+    ],
+    "9 古诗三首":[
+      ["《元日》的作者是谁？","王安石",["杜牧","王维","白居易"],"《元日》是宋代诗人王安石的作品。"],
+      ["“爆竹声中一岁除”中的“除”是什么意思？","过去",["打扫","除法","去掉爆竹"],"这里写旧的一年已经过去。"],
+      ["“千门万户曈曈日”中的“曈曈”是什么意思？","太阳刚出来时光辉灿烂的样子",["夜色深沉","大雨不停","灯火熄灭"],"诗句描写新年清晨明亮温暖的阳光。"],
+      ["“总把新桃换旧符”写的是哪种习俗？","春节更换桃符",["清明扫墓","重阳登高","端午赛龙舟"],"桃符是古代新年悬挂在门上的辟邪物。"],
+      ["《清明》的作者是谁？","杜牧",["王安石","王维","苏轼"],"《清明》是唐代诗人杜牧的作品。"],
+      ["“路上行人欲断魂”表现了行人怎样的心情？","悲伤低落",["欢欣鼓舞","愤怒急躁","轻松自豪"],"清明细雨与祭扫氛围使行人心情凄迷。"],
+      ["《九月九日忆山东兄弟》中的“山东”指哪里？","华山以东的故乡蒲州",["现在的山东省","泰山脚下","长江以南"],"王维当时在华山以西的长安，称故乡为山东。"],
+      ["“每逢佳节倍思亲”表达了什么感情？","节日里更加思念亲人",["喜欢独自旅行","赞美山河壮丽","庆祝获得丰收"],"重阳节触发诗人浓浓的思乡思亲之情。"]
+    ],
+    "10 纸的发明":[
+      ["造纸术发明以前，古人把文字刻写在哪里？","龟甲、兽骨和青铜器上",["塑料板上","玻璃上","电子屏上"],"早期文字材料笨重，书写和携带不方便。"],
+      ["后来人们为什么把文字写在竹片和木片上？","这些材料比龟甲兽骨更容易取得和加工",["它们非常轻便","它们可以折叠","它们不会腐烂"],"竹简木牍仍然十分笨重。"],
+      ["帛的主要缺点是什么？","价钱太贵，不能普及",["不能写字","颜色太深","遇水会变成铁"],"帛轻便但成本高，只有少数人能用。"],
+      ["西汉时代，人们已经懂得用什么造纸？","麻",["石头","铁片","玻璃"],"早期麻纸比较粗糙，不便书写。"],
+      ["谁改进了造纸术？","蔡伦",["李春","张择端","法布尔"],"东汉蔡伦吸收经验，改进造纸方法。"],
+      ["蔡伦造纸使用了哪些原料？","树皮、麻头、破布等",["金银和宝石","竹简和铜器","泥土和石块"],"这些原料容易得到，价格便宜。"],
+      ["蔡伦改进的纸有什么优点？","轻便、好用、原料易得而且便宜",["非常笨重","只能刻字","只能皇帝使用"],"改进后的纸便于大量制造和普及。"],
+      ["造纸术传播到世界各地有什么意义？","促进了人类社会进步和文化发展",["让竹简更加流行","使文字消失","只改变了中国绘画"],"造纸术是中国对世界文明的伟大贡献。"]
+    ],
+    "11 赵州桥":[
+      ["赵州桥位于哪里？","河北省赵县的洨河上",["河南省黄河上","北京市永定河上","江苏省长江上"],"课文开头交代赵州桥的位置。"],
+      ["赵州桥是谁设计并参加建造的？","隋朝石匠李春",["东汉蔡伦","北宋张择端","法国法布尔"],"李春是赵州桥的设计者。"],
+      ["赵州桥距今大约多少年？","一千四百多年",["四百多年","两千多年","一百多年"],"它建于隋朝，是世界闻名的古代石拱桥。"],
+      ["赵州桥桥面下面为什么只有一个拱形大桥洞？","这种设计能承受较大重量",["为了装饰彩灯","为了养鱼","为了让桥变短"],"大拱结构使桥坚固。"],
+      ["大桥洞顶上的四个小桥洞有什么作用？","发大水时减轻流水冲击，还能节省石料",["专门供人行走","用来储存粮食","让桥显得更高"],"这种设计是建桥史上的创举。"],
+      ["课文从哪两方面突出赵州桥的特点？","坚固和美观",["高大和遥远","便宜和轻巧","崭新和宽阔"],"第二段写坚固，第三段写美观。"],
+      ["桥栏板上雕刻了什么图案？","各种姿态的龙",["梅兰竹菊","十二生肖全部","山水人物画"],"龙有相互缠绕、回首遥望、双龙戏珠等姿态。"],
+      ["“这座桥不但坚固，而且美观”在文中有什么作用？","承上启下",["总结全文","点明时间","提出疑问"],"“坚固”承接上文，“美观”引出下文。"]
+    ],
+    "12* 一幅名扬中外的画":[
+      ["《清明上河图》的作者是谁？","张择端",["李春","蔡伦","王安石"],"张择端是北宋时期画家。"],
+      ["《清明上河图》描绘的是哪座城市的生活场景？","北宋都城汴京",["唐代长安","明代北京","隋朝洛阳"],"画卷生动记录北宋汴京的繁荣景象。"],
+      ["为什么说画上的人物众多？","有各行各业的人物，数量达五百多个",["只有几个商人","全部是官员","只画了儿童"],"人物多且身份各异，是画卷重要特点。"],
+      ["画中街市有什么特点？","店铺林立、招牌众多、形态各异",["十分冷清","没有任何商店","只卖一种商品"],"热闹街市反映汴京商业繁荣。"],
+      ["桥北头发生了什么惊险场面？","一乘轿子和骑马人差点相撞，引起周围人反应",["桥突然倒塌","大船沉入水中","商店全部关门"],"这一细节表现画面生动传神。"],
+      ["画家为什么能把五百多个人物画得清清楚楚？","观察细致，绘画技艺高超",["人物都一动不动","画卷只有一小块","人物完全相同"],"不同人物虽小，却各有动作和神态。"],
+      ["“名扬中外”是什么意思？","在中国和外国都很有名",["只在家乡有名","名字写在画外","画面声音很大"],"“中外”指中国和外国。"],
+      ["这幅画为什么具有历史价值？","让我们看到八九百年前古都的生活风貌",["记录了现代城市交通","说明画纸很便宜","只展示绘画颜色"],"画卷为研究北宋社会生活提供珍贵资料。"]
+    ],
+    "综合性学习：中华传统节日":[
+      ["春节最有代表性的习俗之一是什么？","贴春联、吃年夜饭",["赏菊登高","赛龙舟","扫墓祭祖"],"春节习俗寄托辞旧迎新、团圆祝福。"],
+      ["元宵节常见的活动是什么？","赏花灯、猜灯谜",["插茱萸","包粽子","踏青扫墓"],"元宵节又叫灯节。"],
+      ["清明节的主要传统活动是什么？","扫墓祭祖、踏青",["吃月饼","赛龙舟","贴春联"],"清明既是节气，也是传统节日。"],
+      ["端午节与哪位历史人物的传说有关？","屈原",["李白","孔子","蔡伦"],"端午节有纪念屈原的传说。"],
+      ["中秋节最能体现什么主题？","团圆和思念",["劳动竞赛","尊师重教","体育锻炼"],"赏月、吃月饼寄托团圆愿望。"],
+      ["重阳节常见的习俗是什么？","登高、赏菊、敬老",["贴窗花","吃汤圆","赛龙舟"],"农历九月初九是重阳节。"],
+      ["搜集传统节日资料时，应记录哪些信息？","节日时间、来历、习俗和文化意义",["只记录名称","只记录天气","只记录食物价格"],"完整资料能帮助全面了解节日文化。"],
+      ["写自己过节的过程时，怎样安排内容更清楚？","按时间顺序写清活动和感受",["把所有事情混在一起","只抄节日介绍","不写亲身经历"],"习作既要写活动过程，也要表达真实感受。"]
+    ],
+    "13 花钟":[
+      ["课文第一自然段主要写什么？","不同的花开放时间不同",["所有花都在清晨开放","花朵只在夜晚开放","昆虫决定花的颜色"],"作者列举多种花开放的具体时间。"],
+      ["“凌晨四点，牵牛花吹起了紫色的小喇叭”运用了什么修辞？","拟人和比喻",["排比和反问","夸张和设问","对偶和引用"],"“吹起”赋予花人的动作，“小喇叭”写出花形。"],
+      ["为什么植物开花的时间不同？","与温度、湿度、光照和昆虫活动有关",["只与花盆颜色有关","只与人的作息有关","只与土壤名称有关"],"第二自然段说明影响开花时间的多种因素。"],
+      ["昙花为什么适合在晚上九点左右开放？","白天阳光强、温度高，深夜又过于寒冷",["因为晚上没有空气","因为它只喜欢月亮","因为昆虫全部睡着"],"晚上九点左右的温度和湿度适合昙花开放。"],
+      ["需要昆虫传播花粉的花，开放时间往往与什么吻合？","昆虫活动的时间",["人们吃饭的时间","太阳落山的方向","钟表走动的速度"],"长期适应形成花与传粉昆虫的时间配合。"],
+      ["植物学家怎样修建“花钟”？","把不同时间开放的花种在一起",["给每朵花装钟表","每天人工打开花瓣","只种一种花"],"看哪种花开放，就能大致判断时间。"],
+      ["“欣然怒放”写出了花怎样的状态？","愉快而盛大地开放",["快要枯萎","含苞未放","被风吹落"],"“怒放”指盛开，“欣然”带有愉悦意味。"],
+      ["课文用“左右”“大致”等词有什么作用？","使说明更准确，符合实际情况",["让句子更夸张","表示作者不知道答案","使时间完全确定"],"花开放受环境影响，时间不是绝对固定。"]
+    ],
+    "14 蜜蜂":[
+      ["法布尔做实验想验证什么？","蜜蜂是否有辨认方向的能力",["蜜蜂是否会酿蜜","蜜蜂能飞多高","蜜蜂有几条腿"],"实验目的在第一自然段明确提出。"],
+      ["实验前，法布尔从哪里捉来蜜蜂？","自家草料棚的蜂窝",["邻居花园","树林深处","市场蜂箱"],"使用自家蜜蜂便于观察它们是否回巢。"],
+      ["法布尔为什么给蜜蜂做白色记号？","便于把实验蜜蜂与其他蜜蜂区分开",["让蜜蜂更漂亮","帮助蜜蜂看路","防止蜜蜂蜇人"],"做记号是保证实验可靠的重要步骤。"],
+      ["为什么让小女儿等在蜂窝旁？","记录飞回来的蜜蜂数量和时间",["给蜜蜂喂糖","把蜂窝搬走","阻止蜜蜂回家"],"有人在蜂窝旁观察，能及时取得实验结果。"],
+      ["法布尔把蜜蜂带到多远的地方放飞？","大约四公里外",["四十米外","一百公里外","就在蜂窝旁"],"较远距离和陌生地点增加实验难度。"],
+      ["放飞时刮着狂风，法布尔作出了什么推测？","蜜蜂可能找不到家",["蜜蜂一定马上回来","蜜蜂会飞往大海","蜜蜂不会离开纸袋"],"逆风和陌生环境会增加辨认方向的困难。"],
+      ["实验结果说明了什么？","蜜蜂确实有辨认方向的能力",["蜜蜂靠记号认路","蜜蜂只在晴天回巢","所有蜜蜂同时回来"],"多只蜜蜂陆续返回蜂窝，支持实验结论。"],
+      ["法布尔为什么没有断言蜜蜂靠什么认路？","实验只能证明能力存在，不能解释本能的原因",["他忘记了实验结果","蜜蜂没有回来","小女儿不肯记录"],"科学结论要严谨，不能超过证据范围。"]
+    ],
+    "15* 小虾":[
+      ["作者在哪里养小虾？","一口闲置的缸里",["大海里","玻璃瓶外","河岸树上"],"作者和阿成哥从小溪捉虾放进缸中。"],
+      ["才长大的小虾是什么样子？","通体透明，像玻璃似的",["全身黑色","背上长满青苔","有红色长毛"],"课文用比喻写小虾透明的外形。"],
+      ["稍大的虾身体有什么特点？","灰黑色，甚至背上、尾巴上积着泥和青苔",["雪白发亮","没有尾巴","全身透明"],"较老的虾颜色更深。"],
+      ["小虾吃食物前先做什么？","用钳子轻轻碰一下食物",["马上吞下去","跳出水面","和同伴搏斗"],"小虾先试探，再后退，确认安全后进食。"],
+      ["小虾吃饱后有哪些活动？","游来游去、互相追逐或贴在缸壁休息",["一直沉在水底","全部跳出缸外","马上睡在泥里"],"排比句写出小虾自在有趣的活动。"],
+      ["小虾受到惊扰时怎样表现？","立即向别的安静角落蹦去",["一动不动","慢慢爬上岸","钻进作者口袋"],"“蹦”写出动作迅速。"],
+      ["小虾搏斗时有什么特点？","蹦出水面，甚至蹦到缸外",["互相躲避不接触","发出巨大叫声","身体颜色变白"],"搏斗动作表现小虾脾气不好。"],
+      ["作者写小虾外形、吃食和搏斗，表达了什么？","对小虾的喜爱",["对小虾的厌恶","对溪水的害怕","对阿成哥的批评"],"细致观察和生动描写体现喜爱之情。"]
+    ],
+    "语文园地四":[
+      ["概括一段话主要意思时，可以重点寻找什么？","关键句",["生字数量","标点个数","纸张颜色"],"关键句往往直接提示一段话的主要内容。"],
+      ["关键句一定在段落开头吗？","不一定，也可能在中间或结尾",["一定在开头","一定在结尾","只会出现在标题中"],"需要通读段落，判断最能概括内容的句子。"],
+      ["写实验过程时，怎样安排步骤更清楚？","按先后顺序写，并使用表示顺序的词",["打乱所有步骤","只写实验结果","省略操作过程"],"“先、接着、然后、最后”等词能使过程清楚。"],
+      ["修改文章时，调换前后内容应使用什么符号？","调换符号",["删除符号","改正符号","增补符号"],"调换符号表示交换两个部分的位置。"],
+      ["删去多余的词语应使用什么符号？","删除符号",["对调符号","增补符号","连接符号"],"删除符号用于去掉重复或多余内容。"],
+      ["补上遗漏的词句应使用什么符号？","增补符号",["删除符号","调换符号","句号"],"增补符号用于添加缺少的内容。"],
+      ["《滁州西涧》的作者是谁？","韦应物",["白居易","王安石","杜牧"],"《滁州西涧》是唐代诗人韦应物的作品。"],
+      ["“春潮带雨晚来急”的下一句是？","野渡无人舟自横",["上有黄鹂深树鸣","独怜幽草涧边生","春来江水绿如蓝"],"傍晚春潮夹着雨水上涨，渡口小舟独自横着。"]
+    ],
+    "16 宇宙的另一边":[
+      ["“我”为什么认为宇宙另一边可能有另一个自己？","星光洒进眼睛，引发了关于倒影世界的想象",["老师讲了科学结论","妈妈带回一面镜子","同学告诉了答案"],"课文从夜晚看星空自然展开想象。"],
+      ["宇宙另一边的“我”在做什么时，这边的“我”可能正在上楼？","正在下楼",["正在睡觉","正在写字","正在吃饭"],"倒影世界里的方向和动作常与这里相反。"],
+      ["当这边下雪时，作者想象另一边可能发生什么？","正在下雨",["正在刮沙尘暴","一定是晴天","太阳永不落下"],"课文用相反或对应的自然现象展开想象。"],
+      ["宇宙另一边的石头会怎样？","像花朵一样开放，或像人一样行走",["永远静止不动","全部变成水","只会从天上掉落"],"作者打破现实规则，赋予石头奇妙变化。"],
+      ["宇宙另一边的数学课有什么奇妙之处？","数字和自然景物结合，乘法变成有趣的想象",["只背乘法口诀","不允许发言","整节课没有数字"],"课文把枯燥的计算变成富有画面的想象。"],
+      ["“早春二月乘以竹外桃花三两枝”等于什么？","春雨贵如油",["夏日荷花开","秋风落叶多","冬雪压青松"],"课文借诗句和季节景象进行想象性计算。"],
+      ["“我”为什么趴在窗台上想宇宙另一边？","现实景物触发了自由而大胆的联想",["为了完成老师罚写","因为看不懂课本","为了寻找真的入口"],"想象来源于生活，又超越现实。"],
+      ["这篇课文给写想象故事什么启发？","可以从熟悉事物出发，大胆改变规则并保持内在联系",["越离奇越好，不需逻辑","必须照抄课文","只能写宇宙"],"好想象既奇特又有一定关联和逻辑。"]
+    ],
+    "17 我变成了一棵树":[
+      ["英英为什么想变成一棵树？","不想在玩得高兴时被妈妈叫回去吃饭",["想给森林遮雨","想变成木头","想离开家乡"],"故事从孩子贪玩的真实愿望展开想象。"],
+      ["英英变成的树有什么奇特之处？","树上长满各种形状的鸟窝",["树上只长苹果","树会在水里游","树叶全部是金属"],"三角形、正方形、长方形等鸟窝体现想象奇特。"],
+      ["哪些小动物住进了鸟窝？","小兔、小刺猬、小松鼠、小鸭子、小鳄鱼和小狐狸",["狮子和老虎","鲸鱼和鲨鱼","燕子和鸳鸯"],"课文列举多种小动物住进鸟窝。"],
+      ["妈妈是怎样来到树上的？","提着一个大包，坐进三角形鸟窝",["爬梯子上来","变成一只鸟","从云里飞来"],"妈妈自然进入想象世界，并带来食物。"],
+      ["妈妈带来的食物香味产生了什么影响？","小动物们馋得流口水，英英也饿了",["鸟窝全部掉落","树马上枯萎","动物全睡着了"],"香味推动情节发展并引出英英的秘密。"],
+      ["树干上滴下的水珠其实是什么？","英英馋得流下的口水",["清晨的露水","下雨的雨滴","树流出的汁液"],"有趣误会表现英英饥饿又不好意思承认。"],
+      ["妈妈为什么早就知道这棵树是英英？","妈妈最了解自己的孩子",["树上写着英英名字","小动物告诉了她","英英恢复了原形"],"结尾表现妈妈对孩子细致的关爱。"],
+      ["故事表达了怎样的感情？","孩子丰富想象和母亲温暖的爱",["对树木的恐惧","对动物的责怪","对食物的浪费"],"奇特情节背后仍是熟悉的亲情。"]
+    ],
+    "交流平台与习作例文":[
+      ["大胆想象可以让现实中的事物发生什么变化？","拥有新的本领、身份或经历",["完全失去特点","只能保持原样","全部变成数字"],"想象可以改变事物的功能和处境。"],
+      ["想象故事只要奇怪就可以吗？","不可以，还要围绕一个愿望或线索展开",["可以，越乱越好","必须全部真实","不能出现变化"],"奇特想象也需要前后联系和完整情节。"],
+      ["《一支铅笔的梦想》中，铅笔为什么会产生许多梦想？","它想离开抽屉，到不同地方发挥作用",["它不想写字","它害怕小主人","它要寻找橡皮"],"铅笔的梦想围绕自身细长特点展开。"],
+      ["铅笔到菜园里最适合做什么？","为豆角搭架、让丝瓜攀爬",["变成水井","给汽车加油","制作电脑"],"想象联系铅笔细长的外形，既奇特又合理。"],
+      ["《尾巴它有一只猫》为什么题目很新奇？","把通常的“猫有尾巴”反过来说",["猫真的被尾巴养着","题目没有主语","尾巴是一种动物"],"反向思考能产生意想不到的表达。"],
+      ["尾巴为什么认为自己有一只猫？","它走到哪里，猫就跟到哪里",["它给猫喂食","猫住在尾巴家","猫听尾巴命令"],"作品从尾巴的视角重新解释两者关系。"],
+      ["写想象故事时，怎样让情节更具体？","写清角色做了什么、遇到什么和结果怎样",["只写一个题目","只列一串词语","省略所有动作"],"完整情节需要起因、经过和结果。"],
+      ["检查想象习作时，最应关注什么？","想象是否奇特合理、前后是否连贯",["每句字数是否相同","是否全部使用成语","是否没有任何人物"],"评价想象习作既看创意，也看表达逻辑。"]
+    ],
+    "18 童年的水墨画":[
+      ["《童年的水墨画》由哪三幅生活画面组成？","溪边、江上、林中",["田野、校园、海边","春天、夏天、秋天","早晨、中午、夜晚"],"组诗用三个小标题描绘儿童生活。"],
+      ["《溪边》中，垂柳把溪水当作什么？","梳妆的镜子",["透明的玻璃","绿色的丝带","宽阔的舞台"],"诗句用拟人和比喻写溪边景色。"],
+      ["《溪边》中，钓竿上立着一只什么？","红蜻蜓",["小燕子","花蝴蝶","绿蚂蚱"],"红蜻蜓立在钓竿上，使画面安静而鲜明。"],
+      ["《溪边》最后为什么“草地上蹦跳着鱼儿和笑声”？","孩子钓到鱼后欢快地跳跃欢笑",["鱼儿在草地生活","孩子正在放风筝","溪水突然干涸"],"诗句把鱼儿和儿童的欢乐融在一起。"],
+      ["《江上》中的孩子们在水里做什么？","像鸭群一样戏水、钻入水中又突然出现",["安静地读书","排队捉蜻蜓","坐船去远方"],"比喻和动作描写表现孩子戏水的快乐。"],
+      ["《江上》中“水葫芦”指什么？","钻出水面的孩子",["水面上的植物","装水的葫芦","一只绿色小船"],"“水葫芦”借外形和动作比喻水中的孩子。"],
+      ["《林中》中孩子们采到的是什么？","蘑菇",["桃子","荷花","麦穗"],"雨后的松林里，孩子们戴着斗笠采蘑菇。"],
+      ["三首小诗共同表现了什么？","儿童生活的自由、快乐和纯真",["成人劳动的辛苦","城市交通的繁忙","科学实验的严谨"],"三幅画面都充满童趣和生活气息。"]
+    ],
+    "19 剃头大师":[
+      ["小沙最害怕做什么？","剃头",["洗澡","上学","游泳"],"小沙胆小，特别怕去理发。"],
+      ["给小沙剃头的老师傅有什么外号？","害人精",["剃头大师","神剪手","急性子"],"小沙嫌老师傅推剪老、动作不舒服，叫他“害人精”。"],
+      ["“我”为什么自称“剃头大师”？","觉得自己剪头发比老师傅更熟练、更随意",["已经获得理发证书","开了一家理发店","老师傅正式拜我为师"],"这个称呼带有儿童自信和幽默色彩。"],
+      ["小沙为什么愿意让“我”给他剪头发？","既不用付钱，又不会被推剪弄疼",["妈妈命令他这样做","老师傅不在家","他想把头发染色"],"小沙相信表哥能让自己少受罪。"],
+      ["“我”剪头发时最大的失误是什么？","随意乱剪，把头发剪得长短不一",["只剪掉一根头发","忘记使用剪刀","把头发洗得太干净"],"“我”没有理发技术，只顾快速下剪。"],
+      ["剪完后，小沙的头发变成什么样？","坑坑洼洼，层层梯田似的",["整齐漂亮","一根也没少","变成长辫子"],"比喻突出头发被剪得极不整齐。"],
+      ["课题“剃头大师”为什么有趣？","“我”其实技术很差，称号与结果形成反差",["老师傅真是全国冠军","小沙自己会理发","课文是一份广告"],"反语式题目制造幽默效果。"],
+      ["课文主要表现了怎样的童年生活？","天真、调皮而充满趣味",["严肃沉重","危险恐怖","枯燥乏味"],"人物语言和意外结果表现儿童生活的趣味。"]
+    ],
+    "20 肥皂泡":[
+      ["《肥皂泡》的作者是谁？","冰心",["叶圣陶","萧红","汪曾祺"],"《肥皂泡》是冰心回忆童年游戏的散文。"],
+      ["下雨时，孩子们为什么适合在廊子上吹肥皂泡？","阴雨天气肥皂泡不容易破裂",["雨水能把泡泡染红","廊子里没有空气","只有下雨才有肥皂"],"潮湿环境能让泡泡保持得更久。"],
+      ["制作肥皂水时要怎样做？","把碎肥皂放在水里和弄，使它融化",["把肥皂直接点燃","只用清水搅拌","把肥皂放进土里"],"课文先写制作肥皂水的方法。"],
+      ["吹出泡泡后，为什么要轻轻一提软管？","让轻圆的网球大小的泡儿落下来",["把泡泡吸回管里","让肥皂水全部洒掉","使泡泡马上破裂"],"“慢慢吹起、轻轻一提”表现动作轻柔。"],
+      ["“轻清透明”中的“轻清”主要写泡泡什么特点？","轻盈、清亮",["沉重、浑浊","坚硬、粗糙","炎热、刺眼"],"词语准确写出肥皂泡轻而透明。"],
+      ["太阳光下的肥皂泡呈现怎样的色彩？","五色的浮光在清球面上乱转",["始终只有黑色","完全没有颜色","表面覆盖泥土"],"光线使泡泡色彩斑斓、不断变化。"],
+      ["孩子们扇送肥皂泡时为什么悬着心？","既希望泡泡飞高飞远，又担心它破裂",["担心忘记回家","害怕软管丢失","担心天下大雨"],"“希望”和“担心”共同表现孩子的专注与喜爱。"],
+      ["作者由飞起的泡泡产生了哪些美好想象？","飞过大海、山巅，落到熟睡婴儿头发上",["变成石头砸向地面","把房屋全部吹走","钻进地下不再出现"],"想象寄托了孩子美好、轻柔的愿望。"]
+    ],
+    "21* 我不能失信":[
+      ["宋庆龄一家原本准备去哪里？","伯伯家",["小珍家","学校","公园"],"一家人准备去一位伯伯家，伯伯家还有她喜欢的鸽子。"],
+      ["宋庆龄为什么突然停住脚步？","想起约好教小珍叠花篮",["忘了带帽子","不喜欢伯伯家的鸽子","身体不舒服"],"她想起当天与小珍有约。"],
+      ["爸爸建议宋庆龄怎样处理约定？","向小珍解释，改天再教",["假装忘记","让别人代替她","不再和小珍来往"],"爸爸认为可以先去伯伯家，以后再解释。"],
+      ["宋庆龄为什么坚持留在家里？","她认为答应别人的事必须做到",["她想独自在家玩","她害怕坐车","妈妈不让她出门"],"守信比一次外出更重要。"],
+      ["小珍最后来了吗？","没有来",["按时来了","提前来了","带着同学来了"],"虽然小珍没有来，宋庆龄仍认为自己做得对。"],
+      ["妈妈回来后怎样评价宋庆龄？","称赞她是个守信用的孩子",["批评她浪费时间","命令她去找小珍","认为她不该守约"],"妈妈肯定了她诚实守信的品质。"],
+      ["“失信”在课题中是什么意思？","不履行答应别人的事情",["丢失书信","没有收到消息","忘记写名字"],"课题直接点明故事的诚信主题。"],
+      ["故事告诉我们的道理是什么？","答应别人的事要尽力做到，做人要守信",["只要等待就会成功","外出一定要带朋友","养鸽子最重要"],"宋庆龄用实际行动维护自己的承诺。"]
+    ],
+    "语文园地六":[
+      ["遇到难懂的句子，可以先怎样理解？","联系上下文和生活经验",["只看句子长度","跳过整篇文章","随意猜一个答案"],"上下文、生活经验和资料都是理解句子的有效途径。"],
+      ["理解“水葫芦一下钻入水中”时，最有帮助的内容是什么？","前后文写一群孩子在江中戏水",["课本价格","作者姓名的笔画","段落标点数量"],"联系前后文可知“水葫芦”比喻孩子。"],
+      ["同一个词语在不同句子中，意思一定相同吗？","不一定，要结合具体语境判断",["一定完全相同","只看第一个字","只按字面拆开"],"多义词的具体意思由语境决定。"],
+      ["“味道”在“这本书越看越有味道”中是什么意思？","趣味、意味",["舌头尝到的滋味","难闻的气味","食物的温度"],"这里的“味道”不是食物滋味，而是阅读的趣味。"],
+      ["围绕“他们高兴极了”写一段话，应重点写什么？","能表现高兴的动作、语言和神态",["与高兴无关的天气","一串随机数字","课本封面的颜色"],"围绕中心意思选取具体表现，段落才集中。"],
+      ["下面哪句话能具体表现“雨下得真大”？","雨点密密地砸下来，街道很快积满了水",["今天是星期二","我有一本书","小鸟飞过天空"],"具体景象能把中心意思写清楚。"],
+      ["“见善则迁”的下一句是？","有过则改",["近墨者黑","耳听为虚","人心齐"],"这句话告诫人们见到好榜样要学习，有错误要改正。"],
+      ["“过而不改，是谓过矣”强调什么？","有错不改才是真正的错误",["犯错后要隐瞒","任何人都不能犯错","只要道歉就不用改"],"名言强调正视并改正错误。"]
+    ],
+    "22 我们奇妙的世界":[
+      ["课文从哪两个方面介绍世界的奇妙？","天空和大地",["城市和乡村","过去和未来","白天和夜晚"],"文章先写天空，再写大地。"],
+      ["清晨，太阳升起时天空发生什么变化？","天空由粉红色慢慢变成蔚蓝色",["立刻变成黑色","飘起大雪","所有云彩消失"],"日出颜色变化表现天空的奇妙。"],
+      ["雨后水洼为什么像有趣的镜子？","它映射着我们的脸",["里面装着玻璃","水洼会发光","它能说话"],"普通水洼因倒影显得奇妙。"],
+      ["一天结束时，落日的余晖给什么镀上金色？","云彩",["海底矿石","教室黑板","夜空星星"],"落日使云彩呈现金色光辉。"],
+      ["黑夜降临时，天空出现什么奇妙景象？","群星闪烁，像千千万万支极小的蜡烛",["太阳更加明亮","云彩全部落地","雨水变成石头"],"比喻写出星光闪烁。"],
+      ["秋风劲吹时，树枝上的叶子怎样？","像蝴蝶一样翩翩起舞",["像石头一样沉入海底","永远停在枝头","变成小鸟飞走"],"比喻生动写出落叶姿态。"],
+      ["冬天房檐上垂下的冰柱像什么？","一把把锋利的刀剑",["一朵朵荷花","一串串葡萄","一张张白纸"],"作者抓住冰柱形状进行比喻。"],
+      ["作者认为发现世界奇妙之处需要什么？","仔细观察、寻找",["只看昂贵物品","离开日常生活","等待别人告诉答案"],"普通事物中也有美，关键在于观察。"]
+    ],
+    "23 海底世界":[
+      ["课文开头用什么问题引出全文？","你可知道，大海深处是怎样的吗？",["海边有多少游客？","谁发明了潜水艇？","海水为什么是甜的？"],"设问引起读者兴趣并统领全文。"],
+      ["海面波涛澎湃时，海底依然怎样？","宁静",["喧闹","炎热","明亮"],"海底与海面形成对比。"],
+      ["阳光为什么很难射到海底？","海水越深光线越暗，阳光到达不了很深处",["海底没有太阳","鱼群挡住全部阳光","海水是黑色颜料"],"海水深度影响光线。"],
+      ["海底动物常常在做什么？","窃窃私语",["大声唱歌","完全没有声音","敲锣打鼓"],"水中听音器能听到动物各种声音。"],
+      ["有些深水鱼为什么能发光？","自身有发光器官",["吞下了灯泡","太阳照在身上","身体贴着火焰"],"课文介绍深水鱼具有发光器官。"],
+      ["海参怎样活动？","靠肌肉伸缩爬行，每小时只能前进四米",["像梭子鱼一样快速游","靠翅膀飞行","一动不动"],"列数字说明海参行动缓慢。"],
+      ["梭子鱼有什么活动特点？","游速很快，每小时能游几十千米",["只能后退","总在海底爬行","靠喷水移动"],"梭子鱼与海参形成速度对比。"],
+      ["课文最后怎样评价海底？","景色奇异、物产丰富的世界",["没有生命的荒地","只有鱼类的地方","十分普通的水底"],"结尾概括海底世界的主要特点。"]
+    ],
+    "24 火烧云":[
+      ["火烧云通常出现在什么时候？","晚饭过后",["清晨日出前","半夜","正午"],"课文写晚饭过后火烧云上来了。"],
+      ["火烧云上来后，地面上的人和动物为什么变色？","云霞的红光映照在他们身上",["他们换了衣服","天气突然变冷","所有事物真的改变颜色"],"霞光使周围景物染上不同色彩。"],
+      ["课文写火烧云颜色变化有什么特点？","颜色多、变化快",["只有红色","颜色少且不变","先变黑再消失"],"连续列举颜色并用“一会儿”表现变化快。"],
+      ["“葡萄灰、梨黄、茄子紫”这类词有什么特点？","用常见事物名称形象说明颜色",["都表示水果味道","都表示动物动作","都是时间词"],"事物加颜色的构词方式具体可感。"],
+      ["火烧云先后变成了哪些动物形状？","马、狗、狮子",["燕子、荷花、蜜蜂","鱼、虾、螃蟹","兔、鹿、老虎"],"课文按出现顺序描写三种形状。"],
+      ["火烧云变成“马”后为什么很快模糊？","云的形状变化极快",["马跑到了地面","作者闭上眼睛","天空突然下雨"],"形状还没看清就改变，突出变化快。"],
+      ["“恍恍惚惚”在课文中说明什么？","看不真切、形状模糊",["声音十分响亮","颜色特别单一","动作非常缓慢"],"云彩不断变化，使人看得不清楚。"],
+      ["文章表达了作者怎样的感情？","对火烧云绚丽、奇妙景象的喜爱和赞叹",["对晚饭的不满","对动物的害怕","对天气预报的怀疑"],"细致描写表现作者热爱自然。"]
+    ],
+    "语文园地七":[
+      ["介绍一种事物时，怎样写得更清楚？","从几个不同方面有顺序地介绍",["只反复写一个词","把内容全部打乱","不观察就下结论"],"分方面写能让说明更完整清楚。"],
+      ["课文中生动优美的语句可以怎样积累？","分类摘抄并经常朗读运用",["只看一遍就忘掉","全部撕下来收藏","只抄标点符号"],"摘抄、分类和运用能帮助语言积累。"],
+      ["寻物启事必须写清楚什么？","丢失物品、时间地点、特征和联系方式",["只写自己的心情","只写一个标题","只写天气"],"信息完整才能帮助别人寻找。"],
+      ["寻物启事最后通常要写什么？","署名和日期",["文章中心句","诗人朝代","数学算式"],"应用文末尾要注明发布者和日期。"],
+      ["“兵来将挡”的下一句是？","水来土掩",["耳听为虚","近朱者赤","不入虎穴"],"成语表示根据具体情况采取对应办法。"],
+      ["“不入虎穴”的下一句是？","焉得虎子",["水来土掩","近墨者黑","眼见为实"],"比喻不经历艰险就不能取得成功。"],
+      ["《大林寺桃花》的作者是谁？","白居易",["杜甫","王安石","韦应物"],"《大林寺桃花》是唐代诗人白居易的作品。"],
+      ["“人间四月芳菲尽”的下一句是？","山寺桃花始盛开",["春来江水绿如蓝","野渡无人舟自横","添得黄鹂四五声"],"山地气温较低，桃花开放比山下晚。"]
+    ],
+    "25 慢性子裁缝和急性子顾客":[
+      ["故事发生在什么季节？","冬天",["春天","夏天","秋天"],"冬天里，急性子顾客来到慢性子裁缝店做棉袄。"],
+      ["急性子顾客最初想做什么衣服？","棉袄",["夹袄","短袖衬衫","春装"],"第一次要求是做一件冬天穿的新棉袄。"],
+      ["顾客第二天把棉袄改成什么？","夹袄",["短袖衬衫","春装","帽子"],"他觉得等到冬天太慢，想改成秋天穿的夹袄。"],
+      ["顾客第三天又要求改成什么？","短袖衬衫",["棉袄","雨衣","长袍"],"急性子顾客不断提前穿衣时间。"],
+      ["顾客最后要求把衣服改成什么？","春装",["冬装","校服","睡衣"],"他最后希望第二年春天就能穿。"],
+      ["裁缝每次为什么都爽快答应修改？","衣料还在柜子里，根本没有开始裁剪",["他一天能做十件衣服","衣服已经全部做好","顾客送来很多布料"],"结尾揭示裁缝慢到尚未裁料。"],
+      ["急性子顾客和慢性子裁缝的特点怎样推动故事？","一个不断改要求，一个迟迟不动手，形成连续冲突",["两人性格完全相同","两人从不说话","只有裁缝在改变要求"],"鲜明对比制造幽默情节。"],
+      ["复述这个故事最适合依据什么顺序？","按四天中顾客要求的变化顺序",["按人物年龄顺序","按衣服颜色顺序","倒着随机讲"],"时间和要求变化是故事的主要线索。"]
+    ],
+    "26* 方帽子店":[
+      ["方帽子店从来只做什么帽子？","方帽子",["圆帽子","斗笠","草帽"],"店里的人坚持祖传做法，不肯改变。"],
+      ["人们戴方帽子有什么感受？","又奇怪又不舒服",["轻松舒适","冬暖夏凉","完全没有感觉"],"方帽子不合头形，戴着不舒服。"],
+      ["大人为什么仍坚持戴方帽子？","认为方帽子才是好帽子，祖祖辈辈都是这样",["圆帽子太贵","不会制作其他帽子","法律规定只能戴方帽"],"他们盲目守旧，不愿接受新事物。"],
+      ["孩子们最先用什么做圆帽子？","纸",["铁","玻璃","石头"],"孩子们用纸做出圆的、尖的、香蕉形的帽子。"],
+      ["后来孩子们又做出了哪些更舒服的帽子？","布制的圆帽子，冬天用呢绒、夏天用布",["全是木头方帽","只能下雨戴的帽子","没有帽檐的铁帽"],"孩子们根据季节和需要不断改进。"],
+      ["方帽子店主看到儿子戴圆帽子时怎样？","非常吃惊和生气",["马上称赞","完全没发现","也换上圆帽"],"店主不能接受儿子改变传统。"],
+      ["方帽子最后为什么成了古董？","舒服实用的新帽子取代了不合理的旧帽子",["方帽子全部飞走","人们不再需要帽子","圆帽子变成了方形"],"不适应需要的旧事物会被改进。"],
+      ["故事告诉我们什么？","不能因循守旧，要勇于创新和改进",["所有传统都必须丢掉","帽子只能做成圆形","孩子不应听大人意见"],"应根据实际需要判断并接受合理创新。"]
+    ],
+    "27 漏":[
+      ["老婆婆说最怕“漏”，她实际指什么？","屋顶漏雨",["一只怪兽","老虎的名字","偷驴的贼"],"老虎和贼误解了老婆婆的话。"],
+      ["老虎和贼晚上都来到老婆婆家做什么？","老虎想吃驴，贼想偷驴",["一起修屋顶","给老婆婆送粮食","寻找丢失的帽子"],"两者目的不同，却因误会碰到一起。"],
+      ["贼为什么会骑到老虎背上？","天黑看不清，把老虎当成驴",["老虎主动邀请他","老婆婆让他骑","贼知道老虎很温顺"],"黑暗和慌乱推动误会发展。"],
+      ["老虎为什么拼命往前跑？","把背上的贼当成可怕的“漏”",["想参加赛跑","后面有猎人追赶","急着回家睡觉"],"老虎误以为“漏”抓住了自己。"],
+      ["贼为什么从老虎背上摔下来？","想逃命时蹿上树，老虎继续跑使他掉下",["被老婆婆推下","驴把他踢下","天亮后自己跳下"],"动作过程造成两者暂时分开。"],
+      ["老虎和贼在歪脖老树前为什么又撞到一起？","都想回去找驴，再次相遇并误认对方是“漏”",["约好在那里见面","一起寻找老婆婆","都来树下睡觉"],"两者相同的贪念让误会继续。"],
+      ["最后老虎和贼怎样了？","吓昏过去",["一起偷走了驴","成为好朋友","帮助修好房屋"],"他们被自己的想象和恐惧吓倒。"],
+      ["故事产生幽默效果的主要原因是什么？","老虎和贼因误解“漏”而互相害怕",["老婆婆会变魔术","驴会说话","屋顶永远不漏"],"同音误解和人物心理推动一连串笑料。"]
+    ],
+    "28* 枣核":[
+      ["孩子为什么叫“枣核”？","他只有枣核那么大",["他喜欢吃枣","出生在枣树下","衣服上绣着枣核"],"人物名字直接表现身材特别小。"],
+      ["父母起初为什么为枣核发愁？","担心他太小，什么也做不了",["他不愿意说话","他总是睡觉","他不会认字"],"父母只看到他的身材小。"],
+      ["枣核平时表现怎样？","很勤快，能扶犁、赶驴，样样活都干",["什么都不会","只会玩耍","天天需要别人照顾"],"事实证明身材小不等于本领小。"],
+      ["衙役为什么牵走村里的牛、驴？","县官借口收官粮，抢走牲口",["牲口自己迷路","村民主动赠送","带牲口去治病"],"县官和衙役仗势欺人。"],
+      ["枣核怎样把牲口赶回村里？","趁夜跳进县衙院子，解开缰绳并学驴叫引走牲口",["正面打败所有衙役","花钱买回牲口","请县官主动归还"],"他利用身材小和机智完成营救。"],
+      ["衙役来抓枣核时，枣核躲在哪里？","驴耳朵里",["屋顶上","水井里","大树洞中"],"枣核利用小巧身体巧妙藏身。"],
+      ["县官审问时，枣核怎样惩罚县官？","从大堂柱子蹦到县官胡子上，让衙役误打县官",["把县官关进牢房","拿走县官所有钱","请村民围攻县衙"],"枣核用智慧让坏人自食其果。"],
+      ["枣核最突出的品质是什么？","勤劳、聪明、勇敢",["懒惰、胆小、自私","骄傲、粗心、浪费","沉默、冷漠、守旧"],"人物虽小，却凭勤劳和智慧帮助乡亲。"]
+    ],
+    "语文园地八":[
+      ["复述长故事时，怎样避免遗漏主要内容？","按时间或事情发展顺序列提纲",["逐字背诵全文","只讲最后一句","想到哪里讲到哪里"],"提纲能帮助梳理起因、经过和结果。"],
+      ["复述故事时，对人物对话可以怎样处理？","抓住关键意思，用自己的话转述",["必须一字不差背诵","全部删除","改成与原文相反的意思"],"复述不是背诵，应保留关键信息。"],
+      ["转述别人说的话时，首先要注意什么？","弄清时间、地点、人物和事情，转换人称",["增加自己的猜测","删掉所有要求","故意改变原意"],"转述必须准确，尤其要注意人称和情境变化。"],
+      ["“裁缝说：‘我还没开始裁料呢。’”转述正确的是？","裁缝说，他还没开始裁料",["裁缝说，我还没开始裁料","顾客说，他已经裁完料","裁缝问，谁没有布料"],"转述时第一人称“我”要根据说话人改为“他”。"],
+      ["“咳嗽、呕吐、唠叨”这组字多是什么偏旁？","口字旁",["提手旁","三点水","木字旁"],"这些词都与口部动作或声音有关。"],
+      ["“谚语、谣言、告诫”中的字多与什么有关？","语言和说话",["金属器具","植物生长","水流方向"],"言字旁常提示与语言表达有关。"],
+      ["“见善则迁”的下一句是？","有过则改",["水来土掩","耳听为虚","焉得虎子"],"名言强调学习优点、改正过错。"],
+      ["“人谁无过”的下一句是？","过而能改，善莫大焉",["近朱者赤，近墨者黑","兵来将挡，水来土掩","眼见为实，耳听为虚"],"人人可能犯错，能改正就是很好的事情。"]
+    ]
+  };
+  function buildChineseUnitExamExtras(needed){
+    const unit=selectedUnit(),src=curriculumSource("单元考试综合题");
+    const banks={
+      4:[
+        ["第五单元的课文共同重点训练什么能力？","大胆想象并把奇特经历写清楚",["说明实验步骤","按方位介绍路线","制作统计表"],"本单元是想象习作单元，强调奇特而合理的想象。"],
+        ["《宇宙的另一边》和《我变成了一棵树》的共同点是什么？","都从生活愿望出发展开奇妙想象",["都介绍科学实验","都讲古代寓言","都描写海底动物"],"两篇文章都以儿童视角改变现实规则。"],
+        ["写想象故事时，下面哪种做法更好？","让角色围绕一个愿望经历有联系的事件",["每句话写互不相关的内容","只换题目不写经过","完全照抄课文情节"],"有线索、有经过和结果，想象才完整。"],
+        ["“尾巴它有一只猫”主要运用了哪种想象方法？","转换视角，反向思考",["列数字说明","按地点写景","引用历史资料"],"从尾巴的视角看猫，产生了新奇表达。"],
+        ["评价一篇想象习作，最重要的两项标准是什么？","想象新奇合理，情节完整连贯",["字数越多越好","生字越难越好","必须没有人物"],"创意与逻辑是想象故事的核心。"]
+      ]
+    };
+    const bank=banks[learningSelection.unit]||[];
+    return bank.slice(0,needed).map((x,i)=>({
+      ...q("语文",`【${unit.name}·单元综合${i+1}】${x[0]}`,x[1],x[2],x[3],`${unit.name}|综合${i+1}`,src),
+      lessonIndex:-1,type:"单元综合",difficulty:i<2?"基础":"中等",importance:"核心必练",verified:true,
+      evidence:"部编版三年级下册单元语文要素、习作要求与单元检测卷"
+    }));
+  }
+  function buildChineseFactLesson(l,bank){
+    const [title,summary,genre,wordsRaw]=l,src=curriculumSource(title),words=wordsRaw.split("、"),unit=selectedUnit().name,items=[];
+    const add=(text,correct,wrong,exp,point,type="课文理解",difficulty="中等")=>items.push({
+      ...q("语文",`【${title}】${text}`,correct,wrong,exp,`${title}|${point}`,src+" · 同步练习精校"),
+      lessonIndex:selectedLesson,type,difficulty,importance:"核心必练",verified:true,
+      evidence:"部编版三年级下册对应课时练、知识小结与单元检测卷"
+    });
+    bank.forEach((x,i)=>add(x[0],x[1],x[2],x[3],`教材事实${i+1}`,i<2?"基础识记":"课文理解",i<3?"基础":"中等"));
+    add("下面哪一项最准确地概括了本课主要内容？",summary,["只介绍课本的页码和插图颜色","只要求抄写题目，不需要理解","内容与本单元主题完全无关"],`本课围绕“${summary}”展开。`,"内容概括","内容理解");
+    add("从文体或学习类型看，本课属于哪一类？",genre,["数学应用题","新闻通知","实验说明书"],`教材把本课编排为${genre}。`,"文体辨析","文体选择","基础");
+    add("下面哪组词语都直接来自本课重点？",words.slice(0,4).join("、"),["键盘、屏幕、鼠标、网络","机场、地铁、火车、轮船","足球、球门、裁判、观众"],`本课重点词语包括：${wordsRaw}。`,"重点词语","词语选择");
+    add(`“${words[0]}”出现在本课中，理解它最有效的方法是？`,"联系课文具体句子和描写对象",["只看它在第几行","不读上下文直接猜","把它换成任意数字"],"联系上下文才能准确理解词语在课文中的意思。","语境理解","阅读方法");
+    add("本课属于本册哪个单元？",unit,["第二单元 寓言故事","第五单元 大胆想象","第八单元 有趣故事"].filter(x=>x!==unit),`本课编排在“${unit}”。`,"单元归属","教材结构","基础");
+    add("复述或背诵本课内容时，最应该抓住什么？",`围绕“${summary}”梳理关键词和顺序`,["只记答案所在位置","只数一共有多少个标点","跳过重点句，只看标题"],"抓住主要内容、关键词和表达顺序，才能真正理解。","复述方法","综合应用","提高");
+    add("学完本课后进行拓展表达，哪种做法最合适？",`结合“${words[0]}”等课文要点，用自己的话说明理解`,["照抄与本课无关的句子","只回答一个选项字母","不读课文就随意编造"],"表达必须以课文事实为依据，并使用自己的语言。","迁移表达","综合应用","提高");
+    return items;
+  }
+  function buildChineseLesson(l){
+    const [title,summary,genre,wordsRaw]=l,words=wordsRaw.split("、"),src=curriculumSource(title);
+    if(title==="期末高频考点"&&learningSelection.unit===8)return buildChineseFinalReview(src);
+    if(title==="2 燕子"&&learningSelection.term==="下册")return buildSwallowSample(src);
+    if(chineseFactBanks[title])return buildChineseFactLesson(l,chineseFactBanks[title]);
+    const unit=selectedUnit().name,main=summary.split("，")[0],ending=summary.split("，").slice(-1)[0];
+    const groups=[
+      [words[0],words[1]||words[0],words[2]||words[0]],
+      [words[2]||words[0],words[3]||words[1],words[4]||words[0]]
+    ];
+    const items=[
+      q("语文",`《${title.replace(/^\\d+\\s*|\\*\\s*/g,"")}》主要学习内容最准确的是？`,summary,["只介绍一个生字的写法","只记录作者一天的作息","与自然和生活完全无关"],`本文核心内容是：${summary}。`,"内容概括",src),
+      q("语文",`从表达形式看，本课更接近哪一类文章？`,genre,["应用文","新闻报道","说明书"],`本课的主要体裁或学习类型是“${genre}”。`,"体裁辨析",src),
+      q("语文",`下面哪组词与本课内容联系最紧密？`,groups[0].join("、"),["机场、火车、轮船","电脑、键盘、鼠标","足球、球门、裁判"],`这些词直接来自本课重点：${wordsRaw}。`,"重点词语组",src),
+      q("语文",`学习本课时，哪一个词最值得结合上下文理解？`,words[3]||words[0],["星期","数字","姓名"],`“${words[3]||words[0]}”与课文具体语境联系紧密。`,"语境解词",src),
+      q("语文",`复述本课时，首先应该抓住哪条主线？`,main,["课本页码的先后","插图颜色的多少","每个标点的名称"],`复述要围绕主要人物、景物或事件，本课开篇核心是“${main}”。`,"复述主线",src),
+      q("语文",`下面哪项理解更符合本课表达重点？`,ending,["文章只要求记住所有标点","课文没有表达任何感受","只需背诵题目不用理解"],`课文的重要落脚点是：${ending}。`,"表达重点",src),
+      q("语文",`如果给本课内容制作关键词卡片，最不应该删掉的是？`,words[0],["打印机","遥控器","停车场"],`“${words[0]}”是理解本课内容的重要词。`,"核心关键词",src),
+      q("语文",`阅读《${title.replace(/^\\d+\\s*|\\*\\s*/g,"")}》时，比较有效的方法是？`,`边读边联系“${words[0]}”等关键词梳理内容`,["跳过不懂的地方且不回看","只数文章共有多少行","只看插图不读文字"],"抓关键词并联系上下文，能帮助理解课文。","阅读方法",src),
+      q("语文",`本课的内容属于本册哪个学习单元？`,unit,[learningSelection.term==="上册"?"第九单元 机械世界":"第九单元 太空旅行","课外阅读随机单元","数学计算单元"],`本课编排在“${unit}”。`,"单元归属",src),
+      q("语文",`围绕本课写一段读后感，开头最合适的是？`,`读完本课，我对“${words[0]}”以及文章表达的内容有了新的理解。`,["今天我只想讨论一道乘法题。","这篇课文与题目没有关系。","我没有阅读课文，但知道答案。"],"读后感要紧扣课文内容和真实感受。","读后表达",src),
+      q("语文",`下列做法中，最能证明自己真正读懂本课的是？`,`能用自己的话说明“${summary}”`,["只记住课文页码","只背出第一个字","只看别人选择答案"],"能概括并解释课文内容，才是理解而非机械记忆。","理解证据",src),
+      q("语文",`如果把本课内容画成思维导图，中心词应写什么？`,title.replace(/^\\d+\\s*|\\*\\s*/g,""),["三年级数学","今日天气预报","电脑使用说明"],"思维导图中心应围绕课题和核心内容。","思维导图",src),
+      q("语文",`下面哪句话适合作为本课学习笔记？`,`课文围绕${summary}，重点词有${groups[1].join("、")}。`,["这篇课文不需要阅读。","所有课文表达的意思都完全一样。","只要记住答案字母就算学会。"],"学习笔记应包含内容概括和重点词语。","笔记整理",src),
+      q("语文",`根据本课内容提出问题，哪一个问题最有学习价值？`,`作者怎样围绕“${words[0]}”把${genre}内容写清楚？`,["课本封面有多重？","教室共有几把扫帚？","今天几点放学？"],"有价值的问题应指向课文内容和表达方法。","问题意识",src),
+      q("语文",`完成本课后，进行稍深一步的学习，最合适的是？`,`联系课文细节，解释${ending}`,["把全文内容换成无关故事","不看课文直接猜中心","重复抄写题目十五遍"],"提高题应建立在课文细节和理解基础上。","迁移提高",src)
+    ];
+    return items.map(x=>({...x,point:`${title}|${x.point}`,lessonIndex:selectedLesson}));
+  }
+  function buildSwallowSample(src){
+    const add=(text,correct,wrong,explanation,point,type,difficulty)=>({
+      ...q("语文",text,correct,wrong,explanation,`2 燕子|${point}`,src+" · 精校样板"),
+      lessonIndex:selectedLesson,type,difficulty,evidence:"《燕子》课文内容、课后学习要求与三年级同步训练常见题型"
+    });
+    return [
+      add("下列加点字的读音全部正确的是哪一组？","伶俐（líng）　翼尖（yì）　荡漾（yàng）",["伶俐（lín）　翼尖（jì）　荡漾（yáng）","伶俐（lǐng）　翼尖（yì）　荡漾（ràng）","伶俐（níng）　翼尖（jī）　荡漾（yàng）"],"“伶”读líng，“翼”读yì，“漾”读yàng。读准生字是理解课文的基础。","字音辨析","拼音选择","基础"),
+      add("看拼音选词：春风吹来，湖面泛起一圈圈 dànɡ yànɡ。","荡漾",["挡样","荡洋","宕漾"],"“荡漾”指水波一起一伏地动，注意“漾”右下部分的写法。","看拼音写词","拼音选词","基础"),
+      add("“一身乌黑的羽毛，一对轻快有力的翅膀，加上剪刀似的尾巴，凑成了那样可爱的活泼的小燕子。”这句话没有写燕子的哪一部分？","眼睛",["羽毛","翅膀","尾巴"],"这句话依次写了羽毛、翅膀和尾巴，没有描写眼睛。","外形信息提取","课文选择","基础"),
+      add("课文描写燕子外形时，作者为什么只选羽毛、翅膀和尾巴来写？","抓住最有特点的部分，写出燕子的可爱活泼",["作者忘记了其他部位","燕子只有这三个部位","为了把句子写得越长越好"],"描写外形不必面面俱到，应选择最能表现事物特点的部分。","外形写法理解","写法理解","提高"),
+      add("“千条万条的柔柳，红的白的黄的花，青的草，绿的叶，都像赶集似的聚拢来。”其中“赶集似的聚拢来”说明什么？","春天的景物多而热闹，充满生机",["所有植物都去了市场","花草树木会像人一样走路","春天的景物十分安静稀少"],"作者用拟人的写法，把春日万物竞相生长写得热闹而有生命力。","拟人句理解","修辞理解","理解"),
+      add("下面哪一组景物最符合课文第二自然段描写的春天？","微风、细雨、柔柳、鲜花、青草、绿叶",["寒风、冰雪、枯枝、落叶","烈日、蝉鸣、荷花、雷雨","稻谷、菊花、枫叶、秋霜"],"课文选取微风、细雨、柔柳、花、草、叶等典型春景。","春景信息整合","内容填空","基础"),
+      add("“小燕子带了它的剪刀似的尾巴，在阳光满地时，斜飞于旷亮无比的天空。”句中“剪刀似的尾巴”运用了什么修辞？","比喻",["排比","反问","夸张"],"句子把燕子的尾巴比作剪刀，形象写出尾巴的形状。","比喻辨析","修辞选择","基础"),
+      add("把“燕子飞过湖面”换成“燕子的翼尖或剪尾，偶尔沾了一下水面”，好在哪里？","“沾”写出动作轻而快，表现燕子飞行灵巧",["说明燕子掉进水里了","说明湖水把燕子粘住了","只是为了增加句子字数"],"“沾”表示轻轻接触，准确表现燕子飞行的轻快敏捷。","动词赏析","词句理解","理解"),
+      add("“另有几只却在波光粼粼的湖面上横掠着。”联系句意，“横掠”最接近哪种动作？","贴近湖面快速飞过",["停在湖面一动不动","钻入水底慢慢游动","在高空垂直落下"],"“横掠”写燕子横向、迅速地从湖面飞过。","联系语境解词","词语理解","理解"),
+      add("燕子休憩时，作者把“嫩蓝的春天、几支木杆、几痕细线和小黑点”组合成了一幅怎样的画面？","像五线谱上的音符，构成春天的赞歌",["像夜空中的闪电","像海底游动的鱼群","像冬天飘落的雪花"],"电线像五线谱，停着的燕子像音符，这一想象表现了春日画面的和谐美好。","休憩画面理解","比喻理解","理解"),
+      add("课文为什么把电线写成“几痕细线”，而不是“几根粗线”？","远处的电线看起来细淡，“痕”字符合观察距离",["电线真的变成了画痕","作者不知道电线是什么","为了说明电线已经损坏"],"“痕”写出了远望时电线细而淡的视觉效果，用词准确。","关键词赏析","用词赏析","提高"),
+      add("按照课文内容，正确的描写顺序是哪一项？","燕子外形→春日景色→燕子飞行→燕子休憩",["春日景色→燕子休憩→燕子外形→燕子飞行","燕子飞行→燕子外形→燕子休憩→春日景色","燕子休憩→春日景色→燕子飞行→燕子外形"],"课文先写外形，再写春景中的燕子，接着写飞行，最后写休憩。","篇章顺序","排序选择","理解"),
+      add("下面哪句话最能概括课文表达的感情？","赞美活泼可爱的燕子和光彩夺目的春天",["批评燕子飞得太快","表达对春雨的害怕","说明电线影响了风景"],"作者通过外形、飞行和休憩画面，表达对燕子和春天的喜爱。","中心情感","中心理解","理解"),
+      add("仿照课文“有的……有的……”描写燕子飞行，哪一句最恰当？","有的斜飞于天空，有的横掠过湖面，还有的轻沾水面。",["燕子很好看，燕子很好看，燕子很好看。","燕子一会儿是春天，一会儿是电线。","有的燕子，因为所以但是湖面。"],"分写不同飞行动作，句意完整，也能表现燕子的轻快灵活。","句式迁移","仿写选择","提高"),
+      add("学习《燕子》后，如果观察一种小动物并写外形，最值得借鉴的方法是什么？","按一定顺序，抓住最有特点的部位，用准确词语描写",["把所有部位不分重点地全部罗列","只写“它很可爱”而不举例","直接照抄《燕子》的句子并替换动物名字"],"课文的写法价值在于有顺序、有重点，并通过准确词语写出特点。","写法迁移","综合应用","提高")
+    ];
+  }
+  function buildMathLesson(l){
+    const [title]=l,src=curriculumSource(title);
+    if(title==="期末高频考点"&&learningSelection.unit===8)return buildMathFinalReview(src);
+    return buildMathTopicQuestions(l,15,0,false);
+  }
+  function buildMathTopicQuestions(l,count,offset=0,exam=false){
+    const [title,focus]=l,src=curriculumSource(exam?"单元考试综合":title),items=[];
+    const add=(text,correct,wrong,exp,type="计算选择",difficulty="中等")=>items.push({
+      ...q("数学",`【${title}${exam?"·综合":""}】${text}`,correct,wrong,exp,`${title}|${exam?"综合":"课时"}${offset+items.length+1}`,src),
+      lessonIndex:exam?-1:selectedLesson,type,difficulty,importance:"核心必练",verified:true,
+      evidence:"人教版三年级下册对应课时练、分层作业与单元检测卷"
+    });
+    const directions={
+      "认识东、南、西、北":[
+        ["地图通常按什么规则绘制？","上北下南，左西右东",["上南下北，左东右西","上东下西，左北右南","方向任意"],"地图一般遵循上北下南、左西右东。"],
+        ["早晨面向太阳，左手边是什么方向？","北",["南","东","西"],"太阳从东方升起，面东时左边是北。"],
+        ["学校在书店东面，书店在学校哪面？","西面",["东面","南面","北面"],"东和西互为相反方向。"],
+        ["傍晚影子朝东，太阳大致在哪边？","西边",["东边","北边","南边"],"傍晚太阳在西边，影子朝相反方向。"],
+        ["指南针红色指针通常指向？","北方",["南方","东方","西方"],"指南针可帮助辨认南北。"]
+      ],
+      "认识东北、东南、西北、西南":[
+        ["东北位于哪两个方向之间？","东和北",["东和南","西和北","西和南"],"东北在东与北之间。"],
+        ["西南的相反方向是？","东北",["东南","西北","正北"],"西南与东北互为相反方向。"],
+        ["先向南再向东，终点大致在起点哪边？","东南",["东北","西南","西北"],"南与东合成东南。"],
+        ["公园在学校西北面，学校在公园哪面？","东南面",["西南面","东北面","西北面"],"西北与东南互为相反方向。"],
+        ["方向板上北和西之间是？","西北",["东北","东南","西南"],"北和西之间为西北。"]
+      ],
+      "描述简单路线图":[
+        ["完整描述路线通常需要什么？","起点、方向、距离和终点",["只说终点","只说距离","只说步数"],"路线表达要明确起点、行进方向、距离和终点。"],
+        ["从学校向东到路口，再向北到图书馆，第二段向哪走？","北",["南","东","西"],"题目明确第二段向北。"],
+        ["从A点向西走300米到B点，返回A点应怎样走？","向东走300米",["向西走300米","向北走300米","向南走600米"],"返回路线方向相反、距离相同。"],
+        ["哪种指路表达最清楚？","向南走200米到路口，再向东到医院",["一直走","往那边走","看到哪算哪"],"清楚指路要有方向、距离和标志物。"],
+        ["画校园路线图首先应确定什么？","方向标和主要地点",["颜色数量","人物姓名","天气情况"],"方向标和地点是路线图基础。"]
+      ]
+    };
+    if(directions[title]){
+      const bank=directions[title];
+      for(let i=0;i<count;i++){const x=bank[(i+offset)%bank.length],round=Math.floor((i+offset)/bank.length);add(round?`情境${round+1}：${x[0]}`:x[0],x[1],x[2],x[3],"方向判断",i%5===4?"提高":"基础");}
+      return items;
+    }
+    for(let i=0;i<count;i++){
+      const n=i+offset+2,a=12+(n%8)*3,b=2+(n%6),c=3+(n%5);
+      if(title==="口算除法"){const dividend=b*(20+n);add(`${dividend}÷${b}等于多少？`,dividend/b,[dividend/b+10,dividend/b-1,b*10],`把${dividend}看成${dividend/10}个十，平均分成${b}份。`);}
+      else if(title==="两位数除以一位数"){const qv=12+n%15,div=qv*b;add(`${div}÷${b}的商是多少？`,qv,[qv+1,qv-1,b],`用一位数除两位数，${b}×${qv}=${div}。`);}
+      else if(title==="三位数除以一位数"){const qv=105+n%40,div=qv*b;add(`${div}÷${b}等于多少？`,qv,[qv+10,qv-10,qv+1],`从最高位除起，并可用乘法验算：${qv}×${b}=${div}。`,"笔算选择");}
+      else if(title==="商中间或末尾有0"){const qv=(20+n%8)*10,div=qv*b;add(`${div}÷${b}的商是？`,qv,[qv+10,qv-10,qv/10],`当被除数相应数位不够商1时要商0占位，结果为${qv}。`,"笔算易错","提高");}
+      else if(title==="解决问题"&&learningSelection.unit===1){const total=b*(15+n%9)+(n%3+1),base=Math.floor(total/b);if(i%2===0)add(`${total}本书，每${b}本装一盒，至少需要几盒？`,base+1,[base,base+2,b],`${total}÷${b}=${base}余${total%b}，余下还需1盒。`,"进一法","提高");else add(`${total}米布，每${b}米做一套，最多做几套？`,base,[base+1,base-1,b],`只计算完整套数，余数舍去。`,"去尾法","提高");}
+      else if(title==="复式统计表"){const boys=8+n%7,girls=9+(n*2)%7;switch(i%5){case 0:add(`统计表记录：男生${boys}人、女生${girls}人，共多少人？`,boys+girls,[boys+girls+1,boys+girls-1,Math.abs(boys-girls)],"把两类人数相加。","读表计算");break;case 1:add(`某项目男生${boys}人、女生${girls}人，哪组人数更多？`,boys>girls?"男生":"女生",[boys>girls?"女生":"男生","一样多","无法判断"],"比较统计表中两个数据。","读表比较");break;case 2:add(`男生${boys}人、女生${girls}人，相差多少人？`,Math.abs(boys-girls),[boys+girls,Math.abs(boys-girls)+1,1],"求相差用较大数减较小数。","数据差");break;case 3:add(`一班${boys}人、二班${girls}人选择足球，复式表合并时应放在哪一行？`,"足球项目所在行",["人数合计行","日期行","标题外"],"复式统计表按同一项目横向比较。","表格结构");break;default:add(`根据男生${boys}人、女生${girls}人的数据，最合理的结论是？`,boys>girls?"男生比女生多":"女生比男生多",[boys>girls?"女生比男生多":"男生比女生多","两组一定相等","无法比较"],"结论必须由表中数据支持。","数据结论");}}
+      else if(title==="口算乘法"){const x=10*(2+n%8);add(`${x}×${b}等于多少？`,x*b,[x+b,x*b+10,x*(b+1)],`先算${x/10}×${b}，再在积末尾添1个0。`);}
+      else if(title==="不进位笔算乘法"){const x=11+n%19,y=11+(n*3)%19;add(`${x}×${y}等于多少？`,x*y,[x*y+x,x*y-y,x+y],`分别用个位和十位去乘，再把两次部分积相加。`,"笔算乘法");}
+      else if(title==="进位笔算乘法"){const x=23+n%17,y=14+(n*3)%16;add(`${x}×${y}等于多少？`,x*y,[x*y+10,x*y-10,x*(y-1)],"两位数乘两位数，进位数字要加到前一位。","进位计算","提高");}
+      else if(title==="解决问题"&&learningSelection.unit===3){const price=12+n%9,rows=4+n%5,each=5+n%6;add(`每盒${price}元，每箱${each}盒，买${rows}箱共多少元？`,price*each*rows,[price*(each+rows),price*each,each*rows],`先算每箱${price*each}元，再乘${rows}箱。`,"连乘应用","提高");}
+      else if(title==="面积和面积单位"){const samples=[["邮票","平方厘米"],["橡皮表面","平方厘米"],["手机屏幕","平方厘米"],["练习本封面","平方厘米"],["银行卡正面","平方厘米"],["课桌面","平方分米"],["椅子座面","平方分米"],["黑板","平方分米"],["电脑桌面","平方分米"],["小窗户","平方分米"],["教室地面","平方米"],["操场","平方米"],["客厅地面","平方米"],["花坛","平方米"],["篮球场","平方米"]],sample=samples[(i+offset)%samples.length];add(`测量${sample[0]}的面积，较合适的单位是？`,sample[1],["平方厘米","平方分米","平方米"].filter(x=>x!==sample[1]).concat("厘米"),"面积单位要与物体表面的实际大小匹配。","单位选择","基础");}
+      else if(title==="长方形和正方形面积"){const len=6+n,wid=3+Math.floor(n/2);if(i%2===0)add(`长方形长${len}米、宽${wid}米，面积是多少？`,`${len*wid}平方米`,[`${2*(len+wid)}平方米`,`${len+wid}平方米`,`${len*wid}米`],"长方形面积=长×宽。","面积计算");else add(`正方形边长${wid}分米，面积是多少？`,`${wid*wid}平方分米`,[`${wid*4}平方分米`,`${wid*2}平方分米`,`${wid*wid}分米`],"正方形面积=边长×边长。","正方形面积");}
+      else if(title==="面积单位间的进率"){const k=2+n;if(i%2===0)add(`${k}平方米等于多少平方分米？`,k*100,[k*10,k*1000,k],"1平方米=100平方分米。","面积换算");else add(`${k*100}平方厘米等于多少平方分米？`,k,[k*10,k*100,k+1],"1平方分米=100平方厘米。","面积换算");}
+      else if(title==="解决问题"&&learningSelection.unit===4){const len=8+n%8,wid=4+n%5,tile=2;add(`长${len}米、宽${wid}米的地面铺边长1米的方砖，需要多少块？`,len*wid,[2*(len+wid),len+wid,len*wid*tile],"先求地面面积，每块方砖面积1平方米。","铺砖应用","提高");}
+      else if(title==="年、月、日"){const year=2016+n,months=[4,6,9,11];switch(i%3){case 0:add(`${year}年是平年还是闰年？`,year%4===0&&year%100!==0||year%400===0?"闰年":"平年",[year%4===0&&year%100!==0||year%400===0?"平年":"闰年","大月","小月"],"普通年份能被4整除通常是闰年，整百年要能被400整除。","平闰年");break;case 1:{const round=Math.floor(i/3),month=months[round%4],monthTasks=[["下面哪个月份有30天？","4月",["1月","3月","8月"]],["6月一共有多少天？","30天",["28天","29天","31天"]],["第三季度中，哪个月是小月？","9月",["7月","8月","10月"]],["11月30日的下一天是？","12月1日",["11月31日","12月2日","10月31日"]],["一年中30天的月份共有几个？","4个",["3个","5个","6个"]]],task=monthTasks[round];add(task[0],task[1],task[2],`4、6、9、11月都有30天，本题对应${month}月知识。`,"大小月");break;}default:{const leap=year%4===0&&year%100!==0||year%400===0;add(`${year}年的2月有多少天？`,leap?"29天":"28天",[leap?"28天":"29天","30天","31天"],`${year}年是${leap?"闰":"平"}年，2月有${leap?29:28}天。`,"二月天数");}}}
+      else if(title==="24时计时法"){const hour=1+n%11,minute=(n*5)%60,mm=String(minute).padStart(2,"0");add(`下午${hour}:${mm}用24时计时法表示是？`,`${hour+12}:${mm}`,[`${hour}:${mm}`,`${hour+11}:${mm}`,`${hour+12}:${String((minute+10)%60).padStart(2,"0")}`],"下午1时到晚上11时，时数加12，分钟不变。","计时法转换");}
+      else if(title==="经过时间"){const start=8+n%8,minute=(n*5)%60,dur=1+n%4,mm=String(minute).padStart(2,"0");add(`活动${start}:${mm}开始，经过${dur}小时，几点结束？`,`${start+dur}:${mm}`,[`${start+dur}:00`,`${start+dur-1}:${mm}`,`${start+dur+1}:${mm}`],"结束时刻=开始时刻+经过时间。","经过时间计算");}
+      else if(title==="认识小数"){const whole=1+n%9,tenth=n%10;add(`${whole}.${tenth}读作？`,`${whole}点${["零","一","二","三","四","五","六","七","八","九"][tenth]}`,["十点几","一点几","整数"+(whole+tenth)],"小数点读作“点”，小数部分依次读数字。","小数读法");}
+      else if(title==="小数大小比较"){const x=(1+n/10).toFixed(1),y=(1+(n+3+(i%2)*5)/10).toFixed(1),ans=Number(x)>Number(y)?x:y;add(`${x}和${y}中较大的数是？`,ans,[ans===x?y:x,(Number(ans)+1).toFixed(1),"两数相等"],"先比较整数部分，再比较十分位。","小数比较");}
+      else if(title==="简单小数加减法"){const x=(2+(n%7)/10),y=(1+((n+2)%6)/10);if(i%2===0)add(`${x.toFixed(1)}+${y.toFixed(1)}等于多少？`,(x+y).toFixed(1),[(x+y+0.1).toFixed(1),(x+y-0.1).toFixed(1),(x+y+1).toFixed(1)],"小数点对齐后相加。","小数加法");else add(`${(x+y).toFixed(1)}-${y.toFixed(1)}等于多少？`,x.toFixed(1),[(x+0.1).toFixed(1),(x-0.1).toFixed(1),y.toFixed(1)],"小数点对齐后相减。","小数减法");}
+      else if(title==="搭配（二)"){/* compatibility fallback */}
+      else if(title==="搭配（二）"){const tops=(offset>=100?10:2)+Math.floor(i/2),bottoms=2+((i+offset)%5);if(i%2===0)add(`${tops}件上衣分别搭配${bottoms}条裤子，共有多少种不同搭配？`,tops*bottoms,[tops+bottoms,tops*bottoms-1,tops*bottoms+1],"每件上衣都能与每条裤子搭配，用乘法。","服装搭配");else{const d1=1+n,d2=3+n,d3=6+n;add(`用数字${d1}、${d2}、${d3}各一次组成没有重复数字的两位数，共有多少个？`,6,[3,4,9],"十位有3种选择，个位剩2种，共3×2=6种。","数字排列","提高");}}
+      else add(`本课“${title}”重点考查什么？`,focus,["方向辨认","英语单词","语文朗读"],`教材本课重点是${focus}。`,"知识点识别");
+    }
+    return items;
+  }
+  function buildMathUnitExamExtras(needed){
+    const unit=selectedUnit(),extras=[];
+    const counts=unit.lessons.map((_,i)=>{
+      const base=Math.floor(needed/unit.lessons.length);
+      return base+(i<needed%unit.lessons.length?1:0);
+    });
+    for(let li=0;li<unit.lessons.length;li++){
+      const generated=buildMathTopicQuestions(unit.lessons[li],counts[li],100+li*50,true);
+      generated.forEach(one=>{
+        one.point=`${unit.name}|单元综合${extras.length+1}`;
+        extras.push(one);
+      });
+    }
+    return extras;
+  }
+  const englishLessonSpecs = {
+    "0|0":{words:[["China","中国"],["UK","英国"],["USA","美国"],["Canada","加拿大"]],target:["Where are you from?","I'm from China.",["I'm nine.","My name is Amy.","It's in the desk."]],scene:["开学时欢迎同学返校，应该说什么？","Welcome back to school!",["Good night!","Have some fruit.","Look at the elephant."]],fill:["I ___ from Canada.","am",["is","are","be"]],grammar:["We have two new ___.","friends",["friend","friendes","China"]],read:["Amy is a new pupil. She is from the UK. Mike is from Canada.",["Where is Amy from?","The UK.",["China.","Canada.","The USA."]],["Who is from Canada?","Mike.",["Amy.","The teacher.","No one."]]],error:["选出正确的句子。","I'm from the USA.",["I'm from USA the.","I from the USA.","I'm the USA from."]]},
+    "0|1":{words:[["student","学生"],["pupil","小学生"],["teacher","教师"],["friend","朋友"]],target:["Who is she?","She's a new student.",["He's my father.","I'm from China.","It's a teacher."]],scene:["把新同学 Amy 介绍给大家，应该说什么？","This is Amy. She's a new student.",["Where is Amy?","Amy has a new student.","Is Amy under the desk?"]],fill:["Mr Jones is a ___.","teacher",["student","girl","Canada"]],grammar:["This ___ my new friend.","is",["am","are","be"]],read:["This is Zhang Peng. He is a pupil. This is Miss White. She is a teacher.",["Who is a pupil?","Zhang Peng.",["Miss White.","Amy.","Mr Jones."]],["Who is a teacher?","Miss White.",["Zhang Peng.","Mike.","Sarah."]]],error:["选出正确的介绍语。","This is my friend, Mike.",["This my is friend, Mike.","This are my friend, Mike.","These is my friend, Mike."]]},
+    "0|2":{words:[["boy","男孩"],["girl","女孩"],["new","新的"],["school","学校"]],target:["Is he a new pupil?","Yes, he is.",["Yes, she is.","No, I don't.","He is from where."]],scene:["欢迎新同学来到学校，最合适的表达是？","Welcome to our school!",["Where is your school?","The school is a boy.","How many schools?"]],fill:["The ___ is my new friend.","girl",["school","Canada","teacher's"]],grammar:["She ___ a new pupil.","is",["am","are","be"]],read:["Lucy is a girl. Tom is a boy. They are new pupils at Green School.",["Who is a girl?","Lucy.",["Tom.","Green.","Mr Jones."]],["Are Lucy and Tom new pupils?","Yes, they are.",["No, they aren't.","Yes, she is.","No, he isn't."]]],error:["选出正确的句子。","The boy is a new pupil.",["The boy are a new pupil.","Boy the is new pupil.","The boy is an new pupil."]]},
+    "1|0":{words:[["father","父亲"],["mother","母亲"],["man","男人"],["woman","女人"]],target:["Who's that man?","He's my father.",["She's my mother.","He's under the desk.","I'm from China."]],scene:["想知道远处那位女士是谁，应怎样问？","Who's that woman?",["Where's that woman?","How many women?","Is that a desk?"]],fill:["That woman is my ___.","mother",["father","man","brother"]],grammar:["Who ___ that man?","is",["am","are","be"]],read:["The man is Chen Jie's father. The woman is her mother. They are a happy family.",["Who is the man?","Chen Jie's father.",["Chen Jie's brother.","Chen Jie's teacher.","Chen Jie's friend."]],["Is the woman Chen Jie's mother?","Yes, she is.",["No, she isn't.","Yes, he is.","No, he isn't."]]],error:["选出正确的问句。","Who's that man?","Who that man is? Who are that man? Where that man? ".split(" ").filter(Boolean).slice(0,3)]},
+    "1|1":{words:[["brother","兄弟"],["sister","姐妹"],["grandfather","祖父或外祖父"],["grandmother","祖母或外祖母"]],target:["Who's that boy?","He's my brother.",["She's my sister.","He's my grandfather.","It's my family."]],scene:["向朋友介绍自己的奶奶，应该说什么？","This is my grandmother.",["This is my brother.","Who's that grandmother?","My grandmother is a boy."]],fill:["My father's father is my ___.","grandfather",["brother","sister","mother"]],grammar:["She is ___ sister.","my",["I","me","mine is"]],read:["Sam is my brother. Lily is my sister. My grandfather and grandmother live with us.",["Who is Sam?","My brother.",["My sister.","My father.","My teacher."]],["Who is Lily?","My sister.",["My brother.","My mother.","My friend."]]],error:["选出正确的句子。","She is my sister.",["She are my sister.","He is my sister.","She my sister is."]]},
+    "1|2":{words:[["family","家庭"],["love","爱"],["photo","照片"],["member","成员"]],target:["Look at my family photo.","Wow! You have a happy family.",["It's under the chair.","I see fifteen.","I'm from Canada."]],scene:["向同学展示家庭照片，应该说什么？","This is a photo of my family.",["This family is a desk.","Where is your pear?","How many teachers do you see?"]],fill:["I ___ my family.","love",["photo","member","under"]],grammar:["There are five ___ in my family.","members",["member","memberes","family"]],read:["This is my family photo. There are four people: my father, my mother, my sister and me. I love my family.",["How many people are in the family?","Four.",["Three.","Five.","Six."]],["Does the writer love the family?","Yes.",["No.","We don't know.","Only on Sunday."]]],error:["选出正确的句子。","I love my family.",["I loves my family.","I my family love am.","I love family my."]]},
+    "2|0":{words:[["tall","高的"],["short","矮的"],["fat","胖的"],["thin","瘦的"]],target:["Look at that giraffe.","It's so tall.",["It's under the desk.","I like pears.","He's my father."]],scene:["描述一只又矮又胖的动物，应怎样说？","It's short and fat.",["It's tall and thin.","It has fifteen.","It's from the UK."]],fill:["The giraffe is ___.","tall",["fat","under","family"]],grammar:["The monkeys ___ thin.","are",["is","am","be"]],read:["The giraffe is tall. The bear is fat. The monkey is thin. The dog is short.",["Which animal is tall?","The giraffe.",["The bear.","The monkey.","The dog."]],["Which animal is fat?","The bear.",["The giraffe.","The monkey.","The dog."]]],error:["选出正确的句子。","The monkey is thin.",["The monkey are thin.","The monkey is a thin.","Monkey the thin is."]]},
+    "2|1":{words:[["long","长的"],["small","小的"],["big","大的"],["tail","尾巴"]],target:["Look at the elephant.","It has a long nose.",["It is under the chair.","It likes apples.","It is my brother."]],scene:["描述兔子的尾巴，最合适的是？","It has a short tail.",["It has a long nose.","It is a tall tail.","Its tail has short."]],fill:["The elephant has ___ ears.","big",["small","under","twelve"]],grammar:["It ___ a long tail.","has",["have","is have","having"]],read:["The elephant has big ears and a long nose. The rabbit has a short tail. The mouse has small eyes.",["What does the elephant have?","Big ears and a long nose.",["A short tail.","Small ears.","A long tail only."]],["Which animal has a short tail?","The rabbit.",["The elephant.","The mouse.","The giraffe."]]],error:["选出正确的句子。","It has small eyes.",["It have small eyes.","It has a small eyes.","It small eyes has."]]},
+    "2|2":{words:[["giraffe","长颈鹿"],["elephant","大象"],["monkey","猴子"],["panda","熊猫"]],target:["Look at the panda.","It's black and white.",["It's a fruit.","It's under my book.","She's my mother."]],scene:["在动物园提醒同伴看长颈鹿，应说什么？","Look at that giraffe!",["Where is my giraffe?","Do you like giraffe juice?","The giraffe is my teacher."]],fill:["The ___ has a long nose.","elephant",["panda","monkey","giraffe's"]],grammar:["Look at ___ monkeys.","the",["a","an","is"]],read:["At the zoo, I see a giraffe, two elephants and three monkeys. My favourite animal is the panda.",["How many monkeys does the writer see?","Three.",["One.","Two.","Four."]],["What is the writer's favourite animal?","The panda.",["The giraffe.","The elephant.","The monkey."]]],error:["选出正确的句子。","I see two elephants.",["I see two elephant.","I sees two elephants.","I two elephants see."]]},
+    "3|0":{words:[["in","在……里面"],["on","在……上面"],["under","在……下面"],["desk","书桌"]],target:["Where is the ruler?","It's under the desk.",["I see a ruler.","Yes, I do.","It's fifteen."]],scene:["书在桌面上，应怎样表达？","The book is on the desk.",["The book is in the desk.","The desk is on the book.","The book on desk."]],fill:["The pencil is ___ the box.","in",["on","under","from"]],grammar:["Where ___ my books?","are",["is","am","be"]],read:["My pencil is in the pencil box. My book is on the desk. My schoolbag is under the chair.",["Where is the book?","On the desk.",["In the box.","Under the chair.","On the bed."]],["Where is the schoolbag?","Under the chair.",["On the desk.","In the box.","Under the bed."]]],error:["选出正确的句子。","The ball is under the desk.",["The ball under the desk.","The ball are under the desk.","Under the desk is ball the."]]},
+    "3|1":{words:[["car","小汽车"],["boat","小船"],["ball","球"],["map","地图"]],target:["Is the car in the toy box?","Yes, it is.",["Yes, I do.","No, she isn't.","It's a car."]],scene:["想知道球是否在椅子下面，应怎样问？","Is the ball under the chair?",["Where the ball under chair?","Do the ball under the chair?","How many chair is the ball?"]],fill:["The boat is ___ the desk.","on",["from","many","family"]],grammar:["Is ___ your car?","it",["they","you are","cars"]],read:["I have a car, a boat and a ball. The car is in the box. The boat is on the desk. The ball is under the chair.",["Where is the car?","In the box.",["On the desk.","Under the chair.","On the bed."]],["What is under the chair?","The ball.",["The car.","The boat.","The map."]]],error:["选出正确的回答。","No, it isn't.",["No, it don't.","No, it aren't.","No, is it not."]]},
+    "3|2":{words:[["toy","玩具"],["box","盒子"],["chair","椅子"],["cap","帽子"]],target:["Where is my cap?","It's on the chair.",["It's a pear.","I have twelve.","She's my sister."]],scene:["玩捉迷藏时询问同伴位置，应说什么？","Where are you?",["Who are you from?","How many are you?","Do you like chairs?"]],fill:["Put your toys in the ___.","box",["cap","chair","fruit"]],grammar:["My toys ___ in the box.","are",["is","am","be"]],read:["Tom keeps his toys in a box. His cap is on the chair. His map is under the book. His room is tidy.",["Where is Tom's cap?","On the chair.",["In the box.","Under the book.","On the desk."]],["Is Tom's room tidy?","Yes, it is.",["No, it isn't.","Yes, he is.","No, he doesn't."]]],error:["选出正确的句子。","My toys are in the box.",["My toys is in the box.","My toy are in the box.","My toys in box are the."]]},
+    "4|0":{words:[["pear","梨"],["apple","苹果"],["orange","橙子"],["banana","香蕉"]],target:["Do you like pears?","Yes, I do.",["Yes, it is.","Yes, I am.","I see pears."]],scene:["想知道朋友是否喜欢苹果，应怎样问？","Do you like apples?",["Are you an apple?","Where are the apples?","How many apple you like?"]],fill:["I like ___ very much.","bananas",["banana is","under","family"]],grammar:["Do you like ___?","oranges",["orange is","an orange are","likes orange"]],read:["I like apples and bananas. My sister likes pears. My father likes oranges. We eat fruit every day.",["What does the writer like?","Apples and bananas.",["Pears only.","Oranges only.","Watermelons."]],["Who likes pears?","The writer's sister.",["The writer's father.","The writer.","The teacher."]]],error:["选出正确的问句。","Do you like bananas?",["Does you like bananas?","Do you likes bananas?","You do like bananas?"]]},
+    "4|1":{words:[["watermelon","西瓜"],["strawberry","草莓"],["grape","葡萄"],["fruit","水果"]],target:["Do you like grapes?","No, I don't.",["No, it isn't.","No, I'm not.","No, she doesn't."]],scene:["表达自己不喜欢西瓜，应怎样说？","I don't like watermelons.",["I not like watermelon.","I doesn't like watermelons.","I am not watermelon."]],fill:["A strawberry is a kind of ___.","fruit",["family","animal","number"]],grammar:["I ___ like grapes.","don't",["doesn't","isn't","aren't"]],read:["Sarah likes strawberries and grapes. Mike likes watermelons, but he doesn't like grapes.",["What fruit does Sarah like?","Strawberries and grapes.",["Watermelons only.","Pears and apples.","Bananas only."]],["Does Mike like grapes?","No, he doesn't.",["Yes, he does.","No, he isn't.","Yes, it is."]]],error:["选出正确的句子。","I don't like grapes.",["I doesn't like grapes.","I don't likes grapes.","I not like grape."]]},
+    "4|2":{words:[["some","一些"],["have","吃或有"],["taste","品尝"],["yummy","美味的"]],target:["Can I have some grapes?","Here you are.",["No, I don't.","It's under the desk.","I see twelve."]],scene:["把水果递给朋友时，应说什么？","Here you are.",["Where are you from?","Who's that man?","How many do you see?"]],fill:["___ some fruit.","Have",["Has","Having","Had"]],grammar:["Can I have ___ apples?","some",["a","an","one is"]],read:["Mum gives me some strawberries. I taste one. It is yummy. I say, \"Thank you, Mum!\"",["What fruit does Mum give?","Strawberries.",["Pears.","Bananas.","Grapes."]],["How does the fruit taste?","Yummy.",["Tall.","Under.","Sixteen."]]],error:["选出正确的请求语。","Can I have some fruit, please?",["Can I has some fruit?","I can have some fruit?","Can some fruit I have?"]]},
+    "5|0":{words:[["eleven","十一"],["twelve","十二"],["thirteen","十三"],["fourteen","十四"]],target:["How many birds do you see?","I see thirteen.",["I have a bird.","It's a bird.","Yes, I do."]],scene:["想知道看见多少只风筝，应怎样问？","How many kites do you see?",["How much kites do you see?","How many kite do you see?","Where are the kites from?"]],fill:["I see ___ apples. (12)","twelve",["twenty","two","thirteen"]],grammar:["How many ___ do you see?","birds",["bird","birdes","a bird"]],read:["I see eleven ducks, twelve birds and fourteen fish near the lake.",["How many ducks are there?","Eleven.",["Twelve.","Thirteen.","Fourteen."]],["How many fish are there?","Fourteen.",["Eleven.","Twelve.","Thirteen."]]],error:["选出正确的问句。","How many books do you see?",["How many book do you see?","How much books do you see?","How books many do you see?"]]},
+    "5|1":{words:[["sixteen","十六"],["seventeen","十七"],["eighteen","十八"],["nineteen","十九"]],target:["How many crayons do you have?","I have eighteen.",["I see a crayon.","It's under the book.","Yes, it is."]],scene:["表达自己有17支铅笔，应怎样说？","I have seventeen pencils.",["I see seven pencil.","I has seventeen pencils.","I have seventeenth pencil."]],fill:["Ten and six is ___.","sixteen",["seventeen","sixty","six"]],grammar:["I have nineteen ___.","crayons",["crayon","crayones","a crayon"]],read:["Lucy has sixteen pencils. Tom has seventeen crayons. Jack has nineteen books.",["How many crayons does Tom have?","Seventeen.",["Sixteen.","Eighteen.","Nineteen."]],["Who has nineteen books?","Jack.",["Lucy.","Tom.","Amy."]]],error:["选出正确的句子。","I have eighteen crayons.",["I has eighteen crayons.","I have eighteen crayon.","Eighteen crayons I has."]]},
+    "5|2":{words:[["many","许多"],["count","数数"],["kite","风筝"],["crayon","蜡笔"]],target:["How many kites do you have?","I have twenty.",["I see a kite.","It's on the desk.","I like pears."]],scene:["请同伴一起数蜡笔，应怎样说？","Let's count the crayons.",["Let's eat the crayons.","Where is the count?","The crayons count us."]],fill:["Please ___ the kites.","count",["many","crayon","under"]],grammar:["How many ___ do you have?","kites",["kite","a kite","kite is"]],read:["We make kites in class. Amy has twelve kites, Mike has eight, so they have twenty kites together.",["How many kites does Amy have?","Twelve.",["Eight.","Twenty.","Eighteen."]],["How many kites do Amy and Mike have together?","Twenty.",["Twelve.","Eight.","Two."]]],error:["选出正确的句子。","Let's count the crayons.",["Let's counts the crayons.","Let's count the crayon is.","Count let's crayons the."]]}
+  };
+  function buildEnglishLesson(l){
+    const [title]=l,src=curriculumSource(title);
+    if(title==="期末高频考点"&&learningSelection.unit===6)return buildEnglishFinalReview(src);
+    if(learningSelection.term==="下册"&&learningSelection.unit===0&&selectedLesson===0)return buildEnglishUnit1PartA(src);
+    const spec=englishLessonSpecs[`${learningSelection.unit}|${selectedLesson}`];
+    if(!spec)throw new Error(`缺少英语专属题库：${learningSelection.unit}|${selectedLesson}`);
+    const prefix=`${selectedUnit().name} · ${title}`,words=spec.words;
+    const add=(text,correct,wrong,explanation,point,type,difficulty="中等",importance="核心必练")=>({
+      ...q("英语",`【${prefix}】${text}`,correct,wrong,explanation,`${prefix}|${point}`,src+" · PEP同步练习精校"),
+      lessonIndex:selectedLesson,type,difficulty,importance,verified:true,
+      evidence:"人教PEP三年级下册对应课时练、单元检测卷与教材核心词句"
+    });
+    const spelling=words[2][0],wrongSpell=[spelling+"e",spelling.slice(0,-1),spelling.split("").reverse().join("")];
+    return [
+      add(`“${words[0][0]}”的中文意思是？`,words[0][1],words.slice(1).map(x=>x[1]),"该词是本课核心词汇。","词义1","词汇选择","基础"),
+      add(`“${words[1][1]}”对应哪个英文单词？`,words[1][0],[words[0][0],words[2][0],words[3][0]],"根据本课词汇表选择正确英文。","词义2","中译英","基础"),
+      add(`下面哪个是“${words[2][1]}”的正确拼写？`,spelling,wrongSpell,`正确拼写是 ${spelling}。`,"拼写","拼写辨析","基础"),
+      add(`“${words[3][0]}”的中文意思是？`,words[3][1],words.slice(0,3).map(x=>x[1]),"该词直接来自本课词汇。","词义3","词汇选择","基础"),
+      add("下面哪组全部是本课核心词汇？",words.map(x=>x[0]).join(", "),["pear, apple, orange, banana","father, mother, brother, sister","in, on, under, desk"],"正确选项中的词全部属于当前课程。","词汇归类","词汇选择"),
+      add(spec.target[0],spec.target[1],spec.target[2],"问句和答句必须在人称、内容与语境上匹配。","核心问答","问答匹配"),
+      add(spec.scene[0],spec.scene[1],spec.scene[2],"应根据具体交际情境选择教材中的常用表达。","情景交际","情景选择"),
+      add(spec.fill[0],spec.fill[1],spec.fill[2],"把核心词汇或语法形式放回句子判断。","句型填空","语法选择"),
+      add(spec.grammar[0],spec.grammar[1],spec.grammar[2],"根据人称、单复数或固定搭配选择正确形式。","语法易错","语法选择","中等","易错重点"),
+      add(`下面哪一句最符合“${title}”的学习内容？`,spec.target[1],[spec.error[2][0],spec.error[2][1],spec.error[2][2]],"正确句使用了本课核心句型。","整句理解","句子选择"),
+      add(`把“${spec.target[1]}”理解成中文，最准确的是？`,englishToChinese(spec.target[1]),["这句话在询问天气。","这句话在谈论昨天的旅行。","这句话表示完全无关的意思。"],"结合本单元语境理解核心句。","句意理解","英译中"),
+      add(`阅读：${spec.read[0]} ${spec.read[1][0]}`,spec.read[1][1],spec.read[1][2],"答案可从短文第一处关键信息中找到。","阅读细节1","阅读理解"),
+      add(`阅读：${spec.read[0]} ${spec.read[2][0]}`,spec.read[2][1],spec.read[2][2],"答案可从短文人物、数量或位置关系中判断。","阅读细节2","阅读理解","提高"),
+      add(`下面哪个词与“${words[0][0]}、${words[1][0]}、${words[2][0]}”不属于同一课词汇？`,"yesterday",[words[0][0],words[1][0],words[2][0]],"yesterday 不属于本课要求掌握的词汇组。","不同类","词汇分类"),
+      add(spec.error[0],spec.error[1],spec.error[2],"正确句符合本课句型和英语语序。","句子纠错","语法辨析","提高","易错重点")
+    ];
+  }
+  function englishToChinese(sentence){
+    const map={
+      "I'm from China.":"我来自中国。","She's a new student.":"她是一名新学生。","Yes, he is.":"是的，他是。",
+      "He's my father.":"他是我的爸爸。","He's my brother.":"他是我的兄弟。","Wow! You have a happy family.":"哇！你有一个幸福的家庭。",
+      "It's so tall.":"它真高。","It has a long nose.":"它有一个长鼻子。","It's black and white.":"它是黑白相间的。",
+      "It's under the desk.":"它在桌子下面。","Yes, it is.":"是的，它在。","It's on the chair.":"它在椅子上。",
+      "Yes, I do.":"是的，我喜欢。","No, I don't.":"不，我不喜欢。","Here you are.":"给你。",
+      "I see thirteen.":"我看见十三个。","I have eighteen.":"我有十八个。","I have twenty.":"我有二十个。"
+    };
+    return map[sentence]||"这是本课核心句型的正确中文意思。";
+  }
+  function buildEnglishUnitExamExtras(unit){
+    const src=curriculumSource("单元考试综合题"),unitName=selectedUnit().name;
+    const banks=[
+      [["China、Canada、USA、UK 都属于哪一类词？","国家名称",["家庭成员","水果","方位词"]],["再次见到老师时说什么最恰当？","Nice to see you again.",["Nice to meet you for the first time.","Good night.","Have some pears."]],["“pupil”的意思是？","小学生",["教师","父亲","朋友们"]],["Where are you from? 询问的是？","来自哪里",["物品位置","水果喜好","物品数量"]],["介绍新朋友可使用哪个句型？","This is my new friend.",["It has a long tail.","I see thirteen.","It's under the desk."]]],
+      [["father、mother、brother、sister 都是什么？","家庭成员",["国家名称","动物特征","水果名称"]],["Who's that woman? 最合适的回答是？","She's my mother.",["He's my father.","It's a woman.","I'm from China."]],["grandmother 指的是？","祖母或外祖母",["姐妹","女教师","小女孩"]],["“这是我的家庭照片。”正确表达是？","This is my family photo.",["This photo my family.","This is family of photo.","My photo is a family."]],["There are five ___ in my family.","members",["member","family","photo is"]]],
+      [["描述大象外形最恰当的是？","It has big ears and a long nose.",["It is under the desk.","It likes pears.","It is my teacher."]],["tall 的反义词是？","short",["fat","long","big"]],["big 的反义词是？","small",["thin","short","long"]],["“猴子很瘦。”正确表达是？","The monkey is thin.",["The monkey are thin.","The monkey has thin.","Thin is monkey the."]],["哪一个是动物名称？","giraffe",["under","seventeen","strawberry"]]],
+      [["in、on、under 都用于表示什么？","位置",["数量","国家","家庭关系"]],["Where is the ball? 应如何回答？","It's under the chair.",["I see twelve.","Yes, I do.","She's my sister."]],["Is it in the box? 的否定回答是？","No, it isn't.",["No, I don't.","No, she isn't.","No, it not."]],["哪组都是玩具或物品？","car, boat, ball, cap",["pear, apple, grape, fruit","father, mother, sister, man","tall, short, fat, thin"]],["“帽子在地图上。”正确表达是？","The cap is on the map.",["The map is on the cap.","The cap in the map.","On cap the map is."]]],
+      [["pear、apple、banana 都是什么？","水果",["动物","方位","数字"]],["Do you like watermelons? 的肯定回答是？","Yes, I do.",["Yes, it is.","Yes, I am.","Yes, she does."]],["表达不喜欢葡萄，应说什么？","I don't like grapes.",["I doesn't like grapes.","I not like grape.","I am not grapes."]],["请求吃一些水果的礼貌说法是？","Can I have some fruit, please?",["Do I fruit?","Where is some fruit?","How many fruit from?"]],["别人递给你水果时，你应说什么？","Thank you.",["I'm from China.","Under the desk.","Seventeen."]]],
+      [["eleven 后面的数是？","twelve",["ten","thirteen","twenty"]],["nineteen 后面的数是？","twenty",["eighteen","seventeen","twelve"]],["How many 后面应接？","可数名词复数",["不可数名词单数","动词过去式","国家名称前的the"]],["“我看见十五只鸟。”正确表达是？","I see fifteen birds.",["I sees fifteen bird.","I see fifteenth birds.","Fifteen bird I see."]],["How many crayons do you have? 最合适的回答是？","I have sixteen.",["I see a crayon.","It's a crayon.","Yes, it is."]]]
+    ];
+    return banks[unit].map((x,i)=>({
+      ...q("英语",`【${unitName}·单元综合${i+1}】${x[0]}`,x[1],x[2],"本题综合考查本单元词汇、句型与情景交际。",`${unitName}|综合${i+1}`,src),
+      lessonIndex:-1,type:"单元综合",difficulty:i<2?"基础":"中等",importance:"核心必练",verified:true,
+      evidence:"人教PEP三年级下册单元检测卷与课时练交叉核验"
+    }));
+  }
+  function buildEnglishUnit1PartA(src){
+    const add=(text,correct,wrong,explanation,point,type,difficulty,importance="核心必练")=>({
+      ...q("英语",text,correct,wrong,explanation,`Unit1 PartA|${point}`,src+" · 同步练习精校"),
+      lessonIndex:selectedLesson,type,difficulty,importance,verified:true,
+      evidence:"人教PEP三年级下册 Unit 1 Part A 同步练习、教材核心词句与解析"
+    });
+    return [
+      add("Welcome back ___ school.","to",["for","in","at"],"Welcome back to school. 是“欢迎回到学校”的固定表达。","welcome搭配","句型填空","基础"),
+      add("What ___ you?","about",["for","to","from"],"What about you? 表示“你呢？”。","what about","句型填空","基础"),
+      add("Nice ___ meet you.","to",["too","two","at"],"Nice to meet you. 用于初次见面。","nice to meet","易混词选择","基础"),
+      add("I ___ from China.","am",["is","are","be"],"主语 I 与 am 搭配：I am from China.","be动词","语法选择","基础"),
+      add("“我来自加拿大。”正确的英文表达是？","I'm from Canada.",["I'm Canada.","I'm from the Canada.","You are from Canada."],"国家名称 Canada 前不用 the，介绍自己用 I'm from ...","国家介绍","中译英选择","基础"),
+      add("开学后再次见到熟悉的同学，最合适的表达是？","Nice to see you again.",["Nice to meet you.","Good night.","You're welcome."],"熟人再次见面用 Nice to see you again；初次见面常用 Nice to meet you.","再次见面","情景交际","中等","易错重点"),
+      add("老师在新学期开学时欢迎同学们，应说什么？","Welcome back to school!",["You are welcome.","Where are you from?","Goodbye!"],"Welcome back to school! 符合开学返校的情境。","返校情境","情景交际","中等"),
+      add("Amy says: “I'm from the UK.” 她来自哪里？","英国",["美国","加拿大","中国"],"the UK 是 the United Kingdom 的简称，表示英国。","国家理解","阅读理解","基础"),
+      add("Mike is from Canada. 下面哪面国旗对应 Canada？","加拿大国旗上有红色枫叶",["红底五颗黄色星","星条旗","蓝白红三色米字图案"],"加拿大国旗中央有红色枫叶。","国家文化","图文知识","中等"),
+      add("选择正确的连词成句结果：from / the UK / I'm / .","I'm from the UK.",["From I'm the UK.","The UK from I'm.","I'm the UK from."],"陈述句语序为主语+be动词+from+地点。","连词成句1","语序选择","中等"),
+      add("选择正确的连词成句结果：Welcome / back / to / school / .","Welcome back to school.",["Back welcome school to.","To school welcome back.","School to back welcome."],"固定句型为 Welcome back to school.","连词成句2","语序选择","中等"),
+      add("We have two new ___.","friends",["friend","teacher","China"],"two 后接可数名词复数，friend 要变为 friends。","名词复数","语法选择","中等","易错重点"),
+      add("A: Where are you from? B: ___","I'm from China.",["I'm nine.","My name is Chen Jie.","Nice to meet you."],"Where are you from? 询问来自哪里，应使用 I'm from ... 回答。","问答匹配","对话选择","中等"),
+      add("下面哪组词都与本课“国家和自我介绍”有关？","China, Canada, UK, USA",["apple, pear, banana, grape","father, mother, brother, sister","desk, chair, car, ball"],"China、Canada、UK、USA 都是本课国家词汇。","词汇归类","词汇选择","中等"),
+      add("新同学说“I'm from Australia.”，下面哪种理解正确？","Australia 前通常不加 the",["必须说 the Australia","from 后不能接国家","I'm 只能介绍姓名"],"国家名 Australia 单独使用时前面通常不加 the。","冠词辨析","语法理解","提高","易错重点")
+    ];
+  }
+  function buildChineseFinalReview(src){
+    const add=(text,correct,wrong,explanation,point,type,difficulty,importance="核心必练")=>({
+      ...q("语文",text,correct,wrong,explanation,`期末语文|${point}`,src+" · 期末卷精校"),
+      lessonIndex:selectedLesson,type,difficulty,importance,verified:true
+    });
+    return [
+      add("下列词语书写全部正确的是哪一项？","欧洲　瑞士　舒适",["欧州　瑞士　舒服","欧洲　端士　舒适","欧州　瑞土　舒适"],"“欧洲”的“洲”是三点水；“瑞士”的“瑞”是王字旁。","字形辨析","字词选择","基础"),
+      add("“陶罐还是那样光洁、朴素、美观”中，“朴素”的近义词是？","朴实",["华丽","骄傲","坚硬"],"“朴素”和“朴实”都可表示不华丽、质朴。","近义词","词语理解","基础"),
+      add("海面上波涛澎湃的时候，海底（　）很（　）。","依然　宁静",["仍然　安静","忽然　热闹","果然　喧闹"],"《海底世界》中用“依然宁静”突出海面与海底的不同。","选词填空1","课文填空","中等"),
+      add("“我（　）蜜蜂（　）找不到家了。”最恰当的一组词是？","推测　可能",["推算　一定","推测　必须","计算　果然"],"实验结果尚未出现时，只能根据情况“推测”，用“可能”更准确。","选词填空2","词语运用","中等","易错重点"),
+      add("“一定是乌云遮住了他们的眼睛。”改成“把”字句正确的是？","一定是乌云把他们的眼睛遮住了。",["他们的眼睛把乌云遮住了。","一定把乌云是他们的眼睛遮住了。","乌云一定是他们的眼睛把遮住了。"],"把动作对象“他们的眼睛”放在“把”后，句意不能改变。","把字句","句式转换","基础"),
+      add("“难道蜻蜓不是我们的朋友吗？”换成陈述句是？","蜻蜓是我们的朋友。",["蜻蜓不是我们的朋友。","蜻蜓可能是朋友吗？","我们的朋友不是蜻蜓。"],"反问句表达肯定意思，改写后去掉反问词和否定词。","反问改陈述","句式转换","中等"),
+      add("“这是一个景色优美、风景秀丽的地方。”病因是什么？","“景色优美”和“风景秀丽”意思重复",["缺少主语","词序颠倒","关联词使用错误"],"两个短语意思相近，应删去其中一个。","病句重复","修改病句","中等","易错重点"),
+      add("“我们要养成讲究卫生。”应怎样修改？","在句末加上“的好习惯”",["删去“我们”","把“养成”改为“参加”","把“卫生”改为“环境”"],"“养成”需要搭配“习惯”，原句成分残缺。","病句成分残缺","修改病句","中等","易错重点"),
+      add("《小虾》中，才长大的小虾有什么特点？","通体透明，像玻璃似的",["背上长满青苔","全身雪白","总是蹦到缸外"],"课文用“通体透明，像玻璃似的”描写才长大的小虾。","小虾外形","课内阅读","基础"),
+      add("小虾吃东西时，最先做什么？","先用钳子轻轻碰一下食物",["马上把食物吞下","先和同伴搏斗","先蹦出水面"],"小虾先试探食物，再后退，确认安全后才吃。","小虾吃食顺序","课内阅读","中等"),
+      add("“有的独自游来游去，有的互相追逐，有的紧贴在缸壁上休息”运用了什么句式？","排比",["反问","夸张","设问"],"三个“有的……”结构相同、内容并列，构成排比。","排比辨析","修辞选择","基础"),
+      add("《小虾》主要表达了作者怎样的感情？","对小虾的喜爱",["对小虾的害怕","对溪水的厌恶","对邻居的批评"],"作者细致观察小虾的外形和活动，表现出喜爱之情。","中心情感","课内阅读","中等"),
+      add("《蜜蜂》中，法布尔给蜜蜂做记号的主要目的是什么？","把实验用的蜜蜂与其他蜜蜂区分开",["让蜜蜂飞得更快","让蜜蜂变得更漂亮","防止蜜蜂采花粉"],"做记号是实验步骤，便于确认返回蜂窝的是放飞的蜜蜂。","蜜蜂实验步骤","课文理解","中等"),
+      add("《赵州桥》主要从哪两方面写桥的特点？","坚固和美观",["高大和宽阔","古老和遥远","便宜和轻巧"],"课文先写赵州桥坚固，再通过栏板图案写它美观。","赵州桥特点","课文理解","基础"),
+      add("观察小动物并仿照教材写一段话，最有效的方法是？","按顺序抓住外形和动作特点，用准确动词描写",["只写“很可爱”","把所有课文句子照抄下来","不观察，直接想象答案"],"三年级观察类文章强调真实观察、抓特点和准确表达。","观察表达","综合应用","提高")
+    ];
+  }
+  function buildMathFinalReview(src){
+    const add=(text,correct,wrong,explanation,point,type,difficulty,importance="核心必练")=>({
+      ...q("数学",text,correct,wrong,explanation,`期末数学|${point}`,src+" · 期末模拟卷精校"),
+      lessonIndex:selectedLesson,type,difficulty,importance,verified:true
+    });
+    return [
+      add("下面哪个算式的商末尾是0？","690÷3",["630÷6","870÷5","480÷4"],"690÷3=230，商的末尾是0。","商末尾有0","计算选择","中等","易错重点"),
+      add("明明家在学校西面，红红家在明明家南面。红红家在学校的哪一方向？","西南",["南","西北","东南"],"从学校先向西再向南，合起来是西南方向。","复合方向","位置判断","中等"),
+      add("48+12÷3 与 60÷3 比较，结果怎样？","前者大于后者",["前者等于后者","前者小于后者","无法比较"],"先算除法：48+4=52，60÷3=20，所以52>20。","混合运算比较","计算选择","中等"),
+      add("26×30的积末尾有几个0？","1个",["2个","3个","没有0"],"26×30=780，积的末尾有1个0。","乘法末尾0","计算选择","基础"),
+      add("一个正方形面积是64平方厘米，边长是多少？","8厘米",["16厘米","12厘米","32厘米"],"正方形面积=边长×边长，8×8=64。","正方形边长","面积应用","中等"),
+      add("测量教室的占地面积，使用哪个单位最合适？","平方米",["平方厘米","平方分米","千米"],"教室面积较大，通常用平方米。","面积单位选择","单位选择","基础"),
+      add("航班20:00起飞，飞行2小时25分，计划几点到达？","22:25",["22:35","18:35","21:25"],"20:00+2小时25分=22:25。","经过时间","时间计算","中等"),
+      add("9元1角9分写成以“元”为单位的小数是？","9.19元",["91.9元","0.919元","9.91元"],"1角=0.1元，9分=0.09元，合计9.19元。","元角分与小数","单位换算","中等","易错重点"),
+      add("4位朋友见面，每两人握一次手，一共握几次？","6次",["8次","12次","4次"],"不重复的两人组合共有4×3÷2=6组。","握手搭配","搭配问题","提高"),
+      add("下午5时25分用24时计时法表示是？","17时25分",["15时25分","5时25分","18时25分"],"下午时间除12时外要加12，5+12=17。","24时计时法","时间换算","基础"),
+      add("一个8分米长、5分米宽的长方形中剪最大的正方形，正方形面积是多少？","25平方分米",["40平方分米","64平方分米","13平方分米"],"最大正方形边长等于长方形的短边5分米，面积5×5=25。","最大正方形","面积应用","提高"),
+      add("843个物品，每8个装一盒，至少需要多少盒？","106盒",["105盒","104盒","107盒"],"843÷8=105盒余3个，余下物品还需1盒，共106盒。","进一法","除法应用","提高","易错重点"),
+      add("805名学生平均乘5辆车，每辆坐多少人？","161人",["160人","165人","151人"],"805÷5=161。","三位数除法","计算应用","中等"),
+      add("13.5分米加0.5分米等于多少米？","1.4米",["14米","0.14米","1.35米"],"13.5+0.5=14分米，10分米=1米，所以14分米=1.4米。","小数与长度","小数应用","中等"),
+      add("70×36与69×36比较，哪一个更大？","70×36更大",["69×36更大","两者相等","无法确定"],"乘数36相同，另一个乘数70>69，所以70×36更大。","积的比较","规律判断","基础")
+    ];
+  }
+  function buildEnglishFinalReview(src){
+    const add=(text,correct,wrong,explanation,point,type,difficulty,importance="核心必练")=>({
+      ...q("英语",text,correct,wrong,explanation,`期末英语|${point}`,src+" · 期末评价卷精校"),
+      lessonIndex:selectedLesson,type,difficulty,importance,verified:true
+    });
+    return [
+      add("Which one is different: fruit, apple, orange or pear?","fruit",["apple","orange","pear"],"Apple, orange and pear are kinds of fruit; fruit is the category word.","不同类1","词汇分类","基础"),
+      add("Which one is different: thirteen, three, many or twenty?","many",["thirteen","three","twenty"],"The other three words are numbers; many means “许多”。","不同类2","词汇分类","基础"),
+      add("Which one is different: boy, girl, thin or woman?","thin",["boy","girl","woman"],"Boy, girl and woman name people; thin describes appearance.","不同类3","词汇分类","中等"),
+      add("Which one is different: family, father, mother or brother?","family",["father","mother","brother"],"Father, mother and brother are family members; family means the whole family.","不同类4","词汇分类","中等"),
+      add("“你喜欢苹果吗？”应该怎么问？","Do you like apples?",["Do you like pears?","I like apples.","Can I have apples?"],"Do you like ...? is used to ask about likes.","询问喜好","情景交际","基础"),
+      add("把新朋友Mike介绍给妈妈，应说什么？","This is my new friend, Mike.",["Nice to meet you, Mike.","How are you, Mike?","Mike is from where?"],"This is ... is used to introduce a person.","介绍朋友","情景交际","基础"),
+      add("想知道对面的男人是谁，应怎样问？","Who's that man?",["Who's that girl?","Who's that woman?","Where is that man?"],"Who’s that man? means “那个男人是谁？”","询问人物","情景交际","基础"),
+      add("在朋友家想吃一个香蕉，应怎样礼貌表达？","Can I have a banana, please?",["Do you like bananas?","I have a banana.","Where is the banana?"],"Can I have ..., please? is a polite request.","请求食物","情景交际","中等"),
+      add("想知道John来自哪个国家，应问什么？","Where are you from?",["What's your name?","How old are you?","Where is your car?"],"Where are you from? asks about a person’s country or hometown.","询问来源","情景交际","基础"),
+      add("A: Where is the ball? B: ___","Under the desk.",["I'm eleven.","Yes, I do.","No, it isn't."],"Where asks about location, so answer with a place phrase.","方位问答","问答匹配","基础"),
+      add("A: How many pictures do you see? B: ___","I see eleven.",["I have a ruler.","It's on the desk.","I'm from China."],"How many ... do you see? is answered with I see + number.","数量问答","问答匹配","中等"),
+      add("A: Is it your ruler? B: ___","No, it isn't.",["No, I don't.","I see twelve.","It's a ruler."],"A yes/no question with Is it ...? uses Yes, it is / No, it isn't.","一般疑问句","问答匹配","中等","易错重点"),
+      add("Look at the elephant. It has a ___ nose.","long",["tall","short","thin"],"An elephant has a long nose. Long describes length.","动物特征","句型填空","基础"),
+      add("Sarah has sixteen crayons. How many crayons does she have?","Sixteen.",["Seven.","Seventeen.","Eleven."],"The passage says: I have sixteen crayons.","短文细节1","阅读理解","基础"),
+      add("Sarah is an American girl. Where is she from?","America.",["China.","Canada.","The UK."],"American means “美国的/美国人”，so she is from America.","短文细节2","阅读理解","中等")
+    ];
+  }
+
+  function generateQuestion(grade,difficulty){
+    const subjects=grade<=2?["数学","语文"]:["数学","语文","英语"];
+    return generators[rand(subjects)](grade,difficulty);
+  }
+  function generateCurriculumQuestion(){
+    const {subject,grade,term,unit}=learningSelection,u=currentUnits()[unit];
+    let q=subject==="数学"?mathUnitQuestion(grade,u):generators[subject](grade,profile().difficulty,u,unit,term);
+    q.source=`${subjectInfo[subject].version} · ${gradeName(grade)}${term} · ${u[0]} · ${learningSelection.mode} · 教材核心`;
+    q.curriculum={subject,grade,term,unit,topic:u[0],core:true};
+    return q;
+  }
+  function pack(subject,question,correct,wrong,explanation){
+    const correctText=String(correct),candidates=[correctText,...wrong.map(String)];
+    const unique=[...new Set(candidates)];
+    for(const fallback of ["以上都不对","条件不足，无法确定","题目中的说法都不成立","需要重新读题"])if(unique.length<4&&!unique.includes(fallback))unique.push(fallback);
+    const opts=shuffle(unique.slice(0,4));
+    return {subject,question,options:opts,answer:opts.indexOf(String(correct)),explanation};
+  }
+  function uniqueNums(correct,candidates){
+    return [...new Set(candidates.map(n=>String(n)).filter(n=>n!==String(correct)))].slice(0,3);
+  }
+  function mathUnitQuestion(grade,u){
+    const t=u.join(""),n=2+Math.floor(Math.random()*8),m=2+Math.floor(Math.random()*8);
+    if(t.includes("人民币"))return pack("数学",`${n}元${m}角等于多少角？`,n*10+m,uniqueNums(n*10+m,[n+m,n*100+m,n*10,m*10+n]),`1元等于10角，所以${n}元是${n*10}角，再加${m}角。`);
+    if(t.includes("时间")||t.includes("时分秒"))return pack("数学",`${n}时整再过${m}小时是几时？`,(n+m)%12||12,uniqueNums((n+m)%12||12,[n+m-1,n+m+1,m,n]),`从${n}时向后数${m}小时。`);
+    if(t.includes("年、月、日"))return pack("数学","下面哪个月份一定有30天？","4月",["1月","2月","3月"],"4、6、9、11月都是30天。");
+    if(t.includes("角的"))return pack("数学","下面哪个角是钝角？","120°",["30°","60°","90°"],"大于90°且小于180°的角叫钝角。");
+    if(t.includes("三角形"))return pack("数学","一个三角形两个内角分别是50°和60°，第三个角是多少？","70°",["80°","90°","110°"],"三角形内角和是180°，180°-50°-60°=70°。");
+    if(t.includes("长方体")||t.includes("正方体"))return pack("数学",`长方体长${n}厘米、宽${m}厘米、高2厘米，体积是多少？`,`${n*m*2}立方厘米`,[`${(n+m)*2}立方厘米`,`${n*m}立方厘米`,`${(n+m+2)*2}立方厘米`],`长方体体积=长×宽×高。`);
+    if(t.includes("圆柱"))return pack("数学","圆柱的体积计算公式是？","V=Sh",["V=Sh÷3","S=πr²","C=2πr"],"圆柱体积等于底面积乘高。");
+    if(t.includes("圆"))return pack("数学","圆的周长计算公式是？","C=2πr",["S=πr²","C=πr²","S=2πr"],"圆的周长等于直径乘π，也就是2πr。");
+    if(t.includes("分数")){
+      const d=4+Math.floor(Math.random()*5),a=1+Math.floor(Math.random()*2),b=1+Math.floor(Math.random()*2);
+      return pack("数学",`${a}/${d} + ${b}/${d} = ?`,`${a+b}/${d}`,[`${a+b}/${d*2}`,`${a*b}/${d}`,`${a+b+1}/${d}`],"同分母分数相加，分母不变，分子相加。");
+    }
+    if(t.includes("小数")){
+      const a=(n/10).toFixed(1),b=(m/10).toFixed(1),c=(n/10+m/10).toFixed(1);
+      return pack("数学",`${a} + ${b} = ?`,c,uniqueNums(c,[(n+m).toFixed(1),(n*m/100).toFixed(2),(n/10+m).toFixed(1),(m/10+n).toFixed(1)]),"小数加法要把小数点对齐。");
+    }
+    if(t.includes("百分数")){
+      const base=20*n,pct=10*m;
+      return pack("数学",`${base}的${pct}%是多少？`,base*pct/100,uniqueNums(base*pct/100,[base+pct,base*pct/10,pct/100,base-pct]),`把${pct}%化成小数，再与${base}相乘。`);
+    }
+    if(t.includes("方程")){
+      const sum=n+m;
+      return pack("数学",`x + ${n} = ${sum}，x = ?`,m,uniqueNums(m,[n,sum,m+1,m-1]),`等式两边同时减去${n}。`);
+    }
+    if(t.includes("除法")||t.includes("表内除法")){
+      const product=n*m;
+      return pack("数学",`${product} ÷ ${n} = ?`,m,uniqueNums(m,[n,n+m,m+1,m-1]),`因为${n}×${m}=${product}，所以商是${m}。`);
+    }
+    if(t.includes("乘法")){
+      return pack("数学",`${n} × ${m} = ?`,n*m,uniqueNums(n*m,[n+m,n*m+n,n*m-m,(n+1)*m]),`乘法表示求${n}个${m}相加的和。`);
+    }
+    return generators.数学(grade,profile().difficulty);
+  }
+  const generators={
+    数学(grade,diff){
+      const hard=diff==="hard"?1:0,easy=diff==="easy"?1:0;
+      if(grade===1){
+        const max=easy?10:hard?50:20,a=1+Math.floor(Math.random()*(max-2)),b=1+Math.floor(Math.random()*(max-a));
+        if(Math.random()<.5)return pack("数学",`${a} + ${b} = ?`,a+b,uniqueNums(a+b,[a+b+1,a+b-1,a+b+2,a+b-2]),`把 ${a} 和 ${b} 合起来，得到 ${a+b}。`);
+        return pack("数学",`${a+b} - ${a} = ?`,b,uniqueNums(b,[b+1,b-1,a,a+b]),`从 ${a+b} 里去掉 ${a}，还剩 ${b}。`);
+      }
+      if(grade===2){
+        if(Math.random()<.55){const a=2+Math.floor(Math.random()*8),b=2+Math.floor(Math.random()*9);return pack("数学",`${a} × ${b} = ?`,a*b,uniqueNums(a*b,[a*b+a,a*b-a,(a+1)*b,a+b]),`${a} 个 ${b} 相加等于 ${a*b}。`);}
+        const a=10+Math.floor(Math.random()*70),b=5+Math.floor(Math.random()*30);return pack("数学",`${a} + ${b} = ?`,a+b,uniqueNums(a+b,[a+b+10,a+b-10,a+b+1,a+b-1]),`先算个位，再算十位，答案是 ${a+b}。`);
+      }
+      if(grade===3){
+        const type=Math.floor(Math.random()*3),a=2+Math.floor(Math.random()*8),b=3+Math.floor(Math.random()*9);
+        if(type===0)return pack("数学",`${a*b} ÷ ${a} = ?`,b,uniqueNums(b,[b+1,b-1,a,a+b]),`因为 ${a} × ${b} = ${a*b}，所以答案是 ${b}。`);
+        if(type===1){const c=2+Math.floor(Math.random()*5);return pack("数学",`每盒彩笔有 ${a} 支，${c} 盒共有多少支？`,a*c,uniqueNums(a*c,[a+c,a*c+a,a*c-c,a*c-1]),`每盒 ${a} 支，共 ${c} 盒，用乘法：${a} × ${c} = ${a*c}。`);}
+        const n=100+Math.floor(Math.random()*700),m=20+Math.floor(Math.random()*100);return pack("数学",`${n} - ${m} = ?`,n-m,uniqueNums(n-m,[n-m+10,n-m-10,n+m,n-m+1]),`列竖式相减，答案是 ${n-m}。`);
+      }
+      if(grade===4){
+        const type=Math.floor(Math.random()*3);
+        if(type===0){const a=10+Math.floor(Math.random()*40),b=2+Math.floor(Math.random()*8);return pack("数学",`${a} × ${b} = ?`,a*b,uniqueNums(a*b,[a*b+b,a*b-b,(a+1)*b,a+b]),`可以把 ${a} 拆开计算，答案是 ${a*b}。`);}
+        if(type===1){const a=2+Math.floor(Math.random()*8),b=2+Math.floor(Math.random()*8);return pack("数学",`长方形长 ${a} 米，宽 ${b} 米，面积是多少？`,`${a*b}平方米`,[`${(a+b)*2}平方米`,`${a+b}平方米`,`${a*b*2}平方米`],`长方形面积 = 长 × 宽，所以是 ${a*b} 平方米。`);}
+        return pack("数学","下面哪个角是钝角？","120°",["30°","60°","90°"],"大于90°且小于180°的角叫钝角。");
+      }
+      if(grade===5){
+        const type=Math.floor(Math.random()*3);
+        if(type===0){const a=(1+Math.floor(Math.random()*9))/10,b=(1+Math.floor(Math.random()*9))/10;const c=(a+b).toFixed(1);return pack("数学",`${a.toFixed(1)} + ${b.toFixed(1)} = ?`,c,uniqueNums(c,[(a+b+0.1).toFixed(1),(a+b-0.1).toFixed(1),(a*b).toFixed(2),a+b+1]),"小数点对齐后，按整数加法计算。");}
+        if(type===1){const x=2+Math.floor(Math.random()*9),a=2+Math.floor(Math.random()*6),sum=x+a;return pack("数学",`x + ${a} = ${sum}，x = ?`,x,uniqueNums(x,[x+1,x-1,sum,a]),`等式两边同时减去 ${a}，x = ${sum} - ${a} = ${x}。`);}
+        return pack("数学","把 1/2 和 1/4 相加，结果是？","3/4",["2/6","1/6","2/4"],"先通分：1/2 = 2/4，所以 2/4 + 1/4 = 3/4。");
+      }
+      const type=Math.floor(Math.random()*3);
+      if(type===0){const a=2+Math.floor(Math.random()*7),b=a+1+Math.floor(Math.random()*6);return pack("数学",`${a}:${b} 的比值是？`,`${a}/${b}`,[`${b}/${a}`,`${a+b}/${b}`,`${a}/${a+b}`],`比值用前项除以后项，即 ${a}÷${b}=${a}/${b}。`);}
+      if(type===1){const base=20*(1+Math.floor(Math.random()*5)),pct=10*(1+Math.floor(Math.random()*5));return pack("数学",`${base} 的 ${pct}% 是多少？`,base*pct/100,uniqueNums(base*pct/100,[base*pct/10,base+pct,pct/100,base-pct]),`${pct}% = ${pct/100}，用 ${base} × ${pct/100}。`);}
+      return pack("数学","圆的周长公式是？","C = 2πr",["C = πr²","S = 2πr","S = a×b"],"圆的周长等于直径乘π，也就是 2πr。");
+    },
+    语文(grade){
+      const banks={
+        1:[
+          ["“山”的正确读音是？","shān",["sān","shāng","shǎn"],"“山”读 shān，第一声。"],
+          ["“大”的反义词是？","小",["多","上","长"],"“大”和“小”意思相反。"],
+          ["“一（ ）小鸟”应填？","只",["本","条","棵"],"小鸟通常用量词“只”。"],
+          ["哪一个是完整的句子？","小猫在睡觉。",["小猫的","在睡","一只"],"完整句子能表达清楚、完整的意思。"]
+        ],
+        2:[
+          ["“春暖花开”描写哪个季节？","春天",["夏天","秋天","冬天"],"春暖花开描写春天气候温暖、花儿开放。"],
+          ["“一（ ）铅笔”应填？","支",["只","本","辆"],"铅笔用量词“支”。"],
+          ["“高兴”的近义词是？","开心",["难过","生气","安静"],"高兴和开心意思相近。"],
+          ["句末表示疑问应使用？","问号",["句号","逗号","感叹号"],"疑问句末尾使用问号。"]
+        ],
+        3:[
+          ["“守株待兔”告诉我们什么？","不能只靠侥幸",["要跑得快","兔子很聪明","树很重要"],"故事讽刺不主动努力、只想靠好运的人。"],
+          ["“五颜六色”的近义词是？","五彩缤纷",["黑白分明","一成不变","安安静静"],"两个词都表示颜色很多、很美。"],
+          ["“清澈的小河像一面镜子”使用了什么修辞？","比喻",["拟人","排比","反问"],"句子把小河比作镜子。"],
+          ["“他跑得像风一样快”主要说明？","跑得很快",["风很大","天气很冷","他会飞"],"比喻突出他跑步速度快。"]
+        ],
+        4:[
+          ["“胸有成竹”比喻什么？","做事前已有完整打算",["喜欢画竹子","心里很害怕","做事很匆忙"],"成语比喻处理事情以前已经有完整的谋划。"],
+          ["“春风又绿江南岸”中“绿”的作用是？","写出春风使江南变绿",["表示一种颜色名称","说明江水很深","说明夜晚来临"],"“绿”字生动表现春天到来、万物复苏。"],
+          ["哪句使用了拟人？","小鸟在枝头唱歌",["天空很蓝","石头像桌子","他跑得很快"],"把小鸟鸣叫写成人的“唱歌”，是拟人。"],
+          ["概括一段话主要内容，首先应？","抓住中心句和关键词",["只看第一个字","数标点符号","跳过全文"],"中心句和关键词能帮助把握段落核心。"]
+        ],
+        5:[
+          ["“明月松间照，清泉石上流”的作者是？","王维",["李白","杜甫","白居易"],"诗句出自王维《山居秋暝》。"],
+          ["下面哪句没有语病？","同学们认真地完成了作业。",["我估计他一定来了。","我们要改进缺点。","秋天的北京是美丽的季节。"],"该句成分完整、搭配恰当。"],
+          ["阅读时理解人物形象，最应关注？","人物的语言、动作和心理",["文章有多少字","标点数量","纸张颜色"],"人物描写是理解人物性格和品质的重要依据。"],
+          ["“不耻下问”中的“耻”意思是？","以……为耻",["羞耻的事","停止","询问"],"这里“耻”作意动用法，意思是以某事为耻。"]
+        ],
+        6:[
+          ["“千磨万击还坚劲，任尔东西南北风”赞美什么品质？","坚韧不屈",["悠闲自在","胆小谨慎","追求速度"],"诗句借竹子赞美面对磨难仍坚定不屈的品质。"],
+          ["下面哪句使用了排比？","书是钥匙，书是阶梯，书是灯塔。",["月亮像圆盘。","花儿笑了。","难道不美吗？"],"三个结构相似的分句连续排列，构成排比。"],
+          ["修改病句“通过努力，使我进步了”应怎样改？","删去“使”",["删去“努力”","加上“非常”","删去“进步”"],"原句缺少主语，删去“使”后“我”成为主语。"],
+          ["写文章围绕中心选材，应选择？","最能表现中心的材料",["所有想到的材料","字数最多的材料","最难理解的材料"],"材料必须服务于文章中心。"]
+        ]
+      };
+      const q=rand(banks[grade]);return pack("语文",q[0],q[1],q[2],q[3]);
+    },
+    英语(grade){
+      const banks={
+        3:[
+          ["“苹果”的英文是？","apple",["orange","banana","book"],"apple 表示苹果。"],
+          ["How are you? 应回答？","I'm fine, thank you.",["My name is Tom.","It's a pen.","Good night."],"How are you? 用于询问近况。"],
+          ["“猫”的英文是？","cat",["dog","bird","fish"],"cat 表示猫。"],
+          ["This ___ my friend.","is",["am","are","be"],"主语 This 是单数，be动词用 is。"]
+        ],
+        4:[
+          ["What time is it? 是询问什么？","时间",["天气","姓名","颜色"],"What time 用来询问时间。"],
+          ["I ___ a student.","am",["is","are","be"],"主语 I 搭配 am。"],
+          ["“图书馆”的英文是？","library",["hospital","schoolbag","kitchen"],"library 表示图书馆。"],
+          ["There ___ two books on the desk.","are",["is","am","be"],"two books 是复数，使用 are。"]
+        ],
+        5:[
+          ["He ___ basketball every day.","plays",["play","playing","played"],"一般现在时中主语 He 是第三人称单数，动词加 s。"],
+          ["What are you doing? 应回答？","I am reading.",["I read yesterday.","I can read.","I like books."],"现在进行时用 be + 动词-ing。"],
+          ["“在……前面”的英文是？","in front of",["next to","behind","between"],"in front of 表示在……前面。"],
+          ["She can ___ English.","speak",["speaks","speaking","spoke"],"情态动词 can 后使用动词原形。"]
+        ],
+        6:[
+          ["I ___ to the park yesterday.","went",["go","goes","going"],"yesterday 表明是过去时，go 的过去式是 went。"],
+          ["Which sentence is correct?","She is taller than me.",["She taller than me.","She is tall than me.","She are taller me."],"比较级句型使用 be + 形容词比较级 + than。"],
+          ["If it rains, we ___ at home.","will stay",["stayed","stays","staying"],"条件状语从句常用主将从现。"],
+          ["“environment” means？","环境",["发展","实验","旅行"],"environment 表示环境。"]
+        ]
+      };
+      const q=rand(banks[grade]);return pack("英语",q[0],q[1],q[2],q[3]);
+    },
+    "道德与法治"(grade,diff,unitData){
+      const topic=unitData?.[0]||"健康成长",points=unitData?.[1]||"规则、责任与友善";
+      const common=[
+        [`在“${topic}”学习中，遇到不同意见时，比较合适的做法是？`,"认真倾听并友好沟通",["马上争吵","嘲笑对方","拒绝合作"],"尊重他人、平等沟通，才能一起解决问题。"],
+        [`学习“${topic}”后，下面哪种行为更值得提倡？`,"遵守规则并主动承担责任",["只考虑自己","把责任推给别人","明知不对仍照做"],`本单元关注${points}，应把正确认识落实到行动中。`],
+        ["在公共场所发现有人需要帮助，我们应该？","在保证安全的前提下主动帮助",["假装没看见","围观取笑","随意传播他人信息"],"关心他人时也要注意方式和安全。"],
+        ["与同学发生小矛盾时，第一步适合怎么做？","冷静下来，了解彼此想法",["立刻动手","到处说坏话","永远不理对方"],"冷静、倾听和沟通是解决矛盾的重要方法。"],
+        ["下面哪一项体现了对自己负责？","按计划完成学习和生活任务",["凡事依赖别人","答应后不行动","犯错后隐瞒"],"对自己负责包括管理时间、兑现承诺和勇于改正。"],
+        ["看到不确定的网络消息时，应该？","先核实来源，不随意转发",["马上转发","只看标题就相信","用它取笑别人"],"网络信息需要辨别，不能传播未经核实的内容。"],
+        ["保护环境可以从哪件小事做起？","节约水电并做好垃圾分类",["随手乱扔垃圾","长流水洗手","破坏花草"],"绿色生活需要落实在每天的小行动中。"],
+        ["面对陌生人的不合理要求，正确做法是？","拒绝并及时向可信任的大人求助",["独自跟随","透露家庭信息","为了礼貌全部答应"],"保护自己要有安全意识，及时寻求可靠帮助。"],
+        ["参与集体活动时，我们应该？","分工合作并完成自己的任务",["只挑轻松的事","影响别人","临时退出不说明"],"集体合作需要每个人承担相应责任。"],
+        ["犯错以后，怎样做更有利于成长？","承认错误、分析原因并改正",["找借口推脱","隐瞒到底","重复同样错误"],"勇于面对并改正错误，是成长的重要表现。"],
+        ["尊重他人主要表现为？","尊重差异，不随意评价和嘲笑",["强迫别人同意自己","传播他人隐私","给同学起侮辱性外号"],"每个人都有特点和尊严，应学会尊重差异。"],
+        ["合理消费应该怎么做？","按实际需要选择并珍惜物品",["盲目攀比","喜欢就必须买","购买后随意浪费"],"消费前要考虑需要和家庭实际，养成节约习惯。"]
+      ];
+      const q=rand(common);return pack("道德与法治",q[0],q[1],q[2],q[3]);
+    }
+  };
+
+  function initAudio(){
+    if(!audioCtx)try{
+      const AudioClass=window.AudioContext||window.webkitAudioContext;
+      if(AudioClass)audioCtx=new AudioClass();
+    }catch(e){}
+    if(audioCtx?.state==="suspended"){
+      const resumed=audioCtx.resume();
+      if(resumed?.catch)resumed.catch(()=>{});
+    }
+  }
+  function tone(freq,duration,type="sine",delay=0,vol=.08){
+    if(!audioCtx||!state.settings.sound)return;
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+delay;
+    o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+duration);
+    o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+duration);
+  }
+  function sound(kind){
+    if(kind==="correct"){tone(660,.12);tone(880,.16,"sine",.1);}
+    if(kind==="wrong"){tone(180,.25,"triangle");}
+    if(kind==="attack"){tone(110,.08,"square",0,.05);tone(70,.12,"sawtooth",.06,.04);}
+    if(kind==="level"){[440,554,659,880].forEach((f,i)=>tone(f,.18,"sine",i*.11));}
+    if(kind==="celebrate"){[523,659,784,1047].forEach((f,i)=>tone(f,.22,"triangle",i*.09));}
+  }
+  function speak(text){
+    if(!state.settings.voice||!("speechSynthesis" in window))return;
+    try{
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(text);u.lang="zh-CN";u.rate=1;u.pitch=1.15;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  window.runQuestionAudit=()=>{
+    const old={...learningSelection},oldLesson=selectedLesson;
+    const report={
+      lessons:0,lessonQuestions:0,uniqueQuestions:0,exams:0,examQuestions:0,
+      subjectStats:{语文:{lessons:0,exams:0},数学:{lessons:0,exams:0},英语:{lessons:0,exams:0}},
+      catalogMissing:[],errors:[]
+    };
+    const globalQuestions=new Map();
+    for(const subject of ["语文","数学","英语"])for(const term of ["上册","下册"]){
+      learningSelection={subject,grade:3,term,mode:"课程学习",unit:0};
+      const units=grade3Books[subject][term];
+      units.forEach((unit,ui)=>{
+        learningSelection.unit=ui;
+        unit.lessons.forEach((lesson,li)=>{
+          if(term==="下册"&&!isLessonVerified(ui,li)){
+            const missing=`${subject}${term}/${unit.name}/${lesson[0]}`;
+            report.catalogMissing.push(missing);
+            report.errors.push(`${missing}: 尚未开放`);
+          }
+          if(!isLessonVerified(ui,li))return;
+          selectedLesson=li;
+          try{
+            const set=buildLessonQuestions();
+            report.lessons++;
+            report.subjectStats[subject].lessons++;
+            report.lessonQuestions+=set.length;
+            set.forEach((item,qi)=>{
+              const signature=item.question.replace(/\s+/g,"").replace(/[，。？！,.?!]/g,"");
+              const location=`${subject}${term}/${unit.name}/${lesson[0]} 第${qi+1}题`;
+              if(globalQuestions.has(signature))report.errors.push(`${location} 与 ${globalQuestions.get(signature)} 题干重复`);
+              else globalQuestions.set(signature,location);
+              if(!item.source||!item.type||!item.difficulty||!item.importance)report.errors.push(`${location} 缺少来源或教学标签`);
+            });
+          }catch(e){report.errors.push(`${subject}${term}/${unit.name}/${lesson[0]}: ${e.message}`);}
+        });
+        const isFinalSprint=/期末冲刺|Final Review/.test(unit.name);
+        const ready=!isFinalSprint&&unit.lessons.every((_,li)=>isLessonVerified(ui,li));
+        if(ready){selectedLesson=0;try{const exam=buildUnitExamQuestions();report.exams++;report.subjectStats[subject].exams++;report.examQuestions+=exam.length;}catch(e){report.errors.push(`${subject}${term}/${unit.name}/单元考试: ${e.message}`);}}
+      });
+    }
+    learningSelection=old;
+    selectedLesson=oldLesson;
+    report.uniqueQuestions=globalQuestions.size;
+    report.ok=report.errors.length===0;
+    return report;
+  };
+  setInterval(()=>{
+    if(!state.settings.reminder||!state.sessionStart)return;
+    const mins=Math.floor((Date.now()-state.sessionStart)/60000);
+    if(mins===20&&!sessionStorage.getItem("remind20")){sessionStorage.setItem("remind20","1");toast("已经学习20分钟，喝口水、活动一下吧！");}
+    if(mins===35&&!sessionStorage.getItem("remind35")){sessionStorage.setItem("remind35","1");toast("今天冒险很充实，可以准备休息啦！");}
+  },30000);
+
+  // Inline click handlers in the single-file page resolve names on window.
+  window.showScreen=showScreen;
+  window.renderCurriculum=renderCurriculum;
+  window.renderLessons=renderLessons;
+  window.backdropClose=backdropClose;
+  window.closeModal=closeModal;
+  document.addEventListener("WeixinJSBridgeReady",()=>{if(audioCtx?.state==="suspended")audioCtx.resume().catch(()=>{});},{once:true});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)save();});
+  window.addEventListener("pagehide",save);
+  ensureDaily();renderHome();save();
+})();
+</script>
+</body>
+</html>
